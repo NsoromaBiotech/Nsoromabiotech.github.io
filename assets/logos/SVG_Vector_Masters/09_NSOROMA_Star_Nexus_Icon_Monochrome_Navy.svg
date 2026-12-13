@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Nsoroma star-nexus monochrome navy icon</title>
+  <desc id="desc">Nsoroma star-nexus identity for a global African-led biotechnology and scientific computing company.</desc>
+  
+  <defs>
+    <linearGradient id="blueRibbon" x1="120" y1="520" x2="550" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="0.58" stop-color="#1476F2"/>
+      <stop offset="1" stop-color="#0B2D58"/>
+    </linearGradient>
+    <linearGradient id="goldRibbon" x1="490" y1="270" x2="950" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD24A"/>
+      <stop offset="0.58" stop-color="#F4B400"/>
+      <stop offset="1" stop-color="#D99100"/>
+    </linearGradient>
+    <linearGradient id="greenRibbon" x1="70" y1="500" x2="520" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#08B96C"/>
+      <stop offset="0.58" stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#0B2D58"/>
+    </linearGradient>
+    <linearGradient id="navyRibbon" x1="930" y1="430" x2="510" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B2D58"/>
+      <stop offset="0.55" stop-color="#113F72"/>
+      <stop offset="1" stop-color="#061F40"/>
+    </linearGradient>
+    <mask id="ribbonCut" x="0" y="0" width="1000" height="1000" maskUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1000" height="1000" fill="white"/>
+      <path d="M500 286 C556 374 632 422 745 448 C646 478 570 525 520 616 C478 532 401 486 286 474 C390 432 460 372 500 286 Z" fill="black"/>
+    </mask>
+    <filter id="badgeShadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#0B2D58" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  
+  <g transform="translate(0 0) scale(1)">
+    <g mask="url(#ribbonCut)">
+      <path fill="#0B2D58" d="M500 54 C460 176 411 276 321 353 C231 430 142 465 55 500 C192 511 332 483 428 407 C505 346 541 245 500 54 Z"/>
+      <path fill="#0B2D58" d="M512 252 C590 326 679 373 945 425 C836 504 723 548 604 535 C525 526 465 499 414 454 C505 469 601 451 686 412 C616 370 557 317 512 252 Z"/>
+      <path fill="#0B2D58" d="M945 425 C808 432 700 466 620 532 C538 599 495 723 507 946 C561 837 610 750 685 675 C755 605 836 528 945 425 Z"/>
+      <path fill="#0B2D58" d="M55 500 C185 524 286 572 360 654 C432 734 473 830 507 946 C532 821 517 706 475 614 C441 539 397 488 343 449 C256 489 163 508 55 500 Z"/>
+    </g>
+    <g fill="none" stroke="#0B2D58" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M500 399 V474"/>
+      <path d="M399 500 H474"/>
+      <path d="M526 500 H601"/>
+      <path d="M500 526 V601"/>
+    </g>
+    <circle cx="500" cy="500" r="30" fill="#0B2D58"/>
+    <circle cx="500" cy="384" r="39" fill="#0B2D58"/>
+    <circle cx="384" cy="500" r="39" fill="#0B2D58"/>
+    <circle cx="616" cy="500" r="39" fill="#0B2D58"/>
+    <circle cx="500" cy="616" r="39" fill="#0B2D58"/></g>
+</svg>

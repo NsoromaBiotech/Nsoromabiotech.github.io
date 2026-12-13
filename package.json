@@ -1,0 +1,10 @@
+{
+  "name": "nsoroma-biotech-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python3 tools/preview.py",
+    "check": "node tools/check-links.mjs",
+    "sync": "node tools/sync.mjs"
+  }
+}

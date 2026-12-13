@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPC &amp; Cloud Infrastructure Consulting · Nsoroma Biotech</title>
+<meta name="description" content="Research computing sized to your science and your building: HPC cluster design, SLURM, GPU nodes, shared storage, AWS cloud bursting and security advice.">
+<meta name="keywords" content="HPC, high-performance computing, cluster, SLURM, job scheduler, Linux server, GPU, AWS, cloud migration, hybrid cloud, storage, BeeGFS, ZFS, backup, Apptainer, Singularity, Lmod, Prometheus, Grafana, UPS, research computing, Ghana, Africa">
+<!-- @head:start -->
+<link rel="canonical" href="https://nsoromabiotech.github.io/services/hpc-cloud.html">
+<meta name="theme-color" content="#0B2D58">
+<meta name="author" content="Nsoroma Biotech">
+<meta property="og:site_name" content="Nsoroma Biotech">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HPC &amp; Cloud Infrastructure Consulting · Nsoroma Biotech">
+<meta property="og:description" content="Research computing sized to your science and your building: HPC cluster design, SLURM, GPU nodes, shared storage, AWS cloud bursting and security advice.">
+<meta property="og:url" content="https://nsoromabiotech.github.io/services/hpc-cloud.html">
+<meta property="og:image" content="https://nsoromabiotech.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HPC &amp; Cloud Infrastructure Consulting · Nsoroma Biotech">
+<meta name="twitter:description" content="Research computing sized to your science and your building: HPC cluster design, SLURM, GPU nodes, shared storage, AWS cloud bursting and security advice.">
+<meta name="twitter:image" content="https://nsoromabiotech.github.io/assets/img/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css?v=fa9b6ef945e9636b1edba9fa">
+<link rel="stylesheet" href="/assets/css/pages/experience.css?v=fa9b6ef945e9636b1edba9fa">
+<link rel="stylesheet" href="/assets/css/pages/visuals.css?v=fa9b6ef945e9636b1edba9fa">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/js/main.js?v=e3ae75f2b81dc811" defer></script>
+<script src="/assets/js/pages/experience.js?v=e3ae75f2b81dc811" defer></script>
+
+<!-- @head:end -->
+<link rel="stylesheet" href="/assets/css/pages/hpc-cloud.css">
+</head>
+<body data-section="services" class="page-hpc-cloud">
+<!-- @header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Nsoroma Biotech home">
+      <img class="brand__mark brand__mark--dark" src="/assets/img/mark-dark.svg" alt="" width="40" height="40">
+      <img class="brand__mark brand__mark--light" src="/assets/img/mark.svg" alt="" width="40" height="40">
+      <span class="brand__word"><span class="brand__name">NSOROMA</span><span class="brand__sub">BIOTECH</span></span>
+    </a>
+    <button class="search-trigger search-trigger--mobile" type="button" data-palette-open aria-label="Search the site"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg class="icon icon--menu" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"></use></svg>
+      <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#i-close"></use></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li class="nav__item has-menu">
+          <button class="nav__link is-current" type="button" aria-expanded="false" data-nav="services">Services <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu">
+            <div class="menu__grid">
+              <a class="menu__link" href="/services/strategic-consulting.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-compass"></use></svg></span><span><span class="menu__title">Strategic Consulting</span><span class="menu__desc">Roadmaps, funding strategy &amp; capacity building</span></span></a>
+              <a class="menu__link" href="/services/bioinformatics.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span><span><span class="menu__title">Bioinformatics &amp; Research Support</span><span class="menu__desc">NGS analysis, pathogen genomics &amp; thesis support</span></span></a>
+              <a class="menu__link" href="/services/cheminformatics.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-molecule"></use></svg></span><span><span class="menu__title">Cheminformatics &amp; Structural Biology</span><span class="menu__desc">AlphaFold, docking, DFT &amp; target discovery</span></span></a>
+              <a class="menu__link" href="/services/pipelines.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg></span><span><span class="menu__title">Pipeline &amp; Resource Development</span><span class="menu__desc">Nextflow, Snakemake, containers &amp; SOPs</span></span></a>
+              <a class="menu__link" href="/services/software-ai.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-ai-chip"></use></svg></span><span><span class="menu__title">Scientific Software, AI &amp; Data</span><span class="menu__desc">LIMS, web &amp; mobile apps, ML and LLMs</span></span></a>
+              <a class="menu__link" href="/services/hpc-cloud.html" aria-current="page"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-server"></use></svg></span><span><span class="menu__title">HPC &amp; Cloud Infrastructure</span><span class="menu__desc">Clusters, schedulers, GPUs &amp; cloud migration</span></span></a>
+              <a class="menu__link" href="/services/training-support.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span><span class="menu__title">Training &amp; Technical Support</span><span class="menu__desc">Bootcamps, workshops &amp; support plans</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Seven pillars, one partner.</span><a class="link-arrow" href="/services.html">All services </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="solutions">Solutions <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow">
+            <div class="menu__grid">
+              <a class="menu__link" href="/solutions/public-health.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-heart-pulse"></use></svg></span><span><span class="menu__title">Public health laboratories</span><span class="menu__desc">Surveillance-ready genomics, owned by your team</span></span></a>
+              <a class="menu__link" href="/solutions/research-academia.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span><span class="menu__title">Research &amp; academia</span><span class="menu__desc">Theses, grants, papers and research computing</span></span></a>
+              <a class="menu__link" href="/solutions/pharma-biotech.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-pill"></use></svg></span><span><span class="menu__title">Pharma &amp; biotech R&amp;D</span><span class="menu__desc">From target to ranked shortlist, faster</span></span></a>
+              <a class="menu__link" href="/solutions/health-tech.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-rocket"></use></svg></span><span><span class="menu__title">Health-tech &amp; startups</span><span class="menu__desc">Scientific software that survives real labs</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Solutions by organisation.</span><a class="link-arrow" href="/solutions.html">All solutions </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="platforms">Platforms <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow">
+            <div class="menu__grid">
+              <a class="menu__link" href="/platforms/fluxlab.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg></span><span><span class="menu__title">FluxLab</span><span class="menu__desc">Lab inventory, sample tracking &amp; management</span></span></a>
+              <a class="menu__link" href="/platforms/genoflow.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span><span><span class="menu__title">GenoFlow</span><span class="menu__desc">Automated pathogen genomics &amp; surveillance</span></span></a>
+              <a class="menu__link" href="/platforms/academy.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span><span><span class="menu__title">Nsoroma Academy</span><span class="menu__desc">Cohort-based &amp; bespoke training portal</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Built from real lab work.</span><a class="link-arrow" href="/platforms.html">All platforms </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="resources">Resources <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--right">
+            <div class="menu__grid">
+              <a class="menu__link" href="/insights.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span><span><span class="menu__title">Insights</span><span class="menu__desc">Field notes on reproducible science</span></span></a>
+              <a class="menu__link" href="/assessment.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-radar"></use></svg></span><span><span class="menu__title">Readiness assessment</span><span class="menu__desc">Score your genomics capacity in 5 minutes</span></span></a>
+              <a class="menu__link" href="/open-science.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg></span><span><span class="menu__title">Open science &amp; tools</span><span class="menu__desc">Pipelines and tools we share openly</span></span></a>
+              <a class="menu__link" href="/research.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span><span><span class="menu__title">Research &amp; publications</span><span class="menu__desc">Peer-reviewed work and talks</span></span></a>
+              <a class="menu__link" href="/glossary.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-text"></use></svg></span><span><span class="menu__title">Glossary</span><span class="menu__desc">Bioinformatics terms, explained plainly</span></span></a>
+              <a class="menu__link" href="/faq.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-help"></use></svg></span><span><span class="menu__title">FAQ</span><span class="menu__desc">Answers before you ask</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Learn, assess, explore.</span><a class="link-arrow" href="/insights.html">Latest insights </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="company">Company <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow menu--right">
+            <div class="menu__grid">
+              <a class="menu__link" href="/about.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-nexus"></use></svg></span><span><span class="menu__title">About Nsoroma</span><span class="menu__desc">Our story, mission and founder</span></span></a>
+              <a class="menu__link" href="/how-we-work.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-map"></use></svg></span><span><span class="menu__title">How we work</span><span class="menu__desc">Method, engagement models, standards</span></span></a>
+              <a class="menu__link" href="/partners.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-handshake"></use></svg></span><span><span class="menu__title">Partner with us</span><span class="menu__desc">Design partners, consortia &amp; grants</span></span></a>
+              <a class="menu__link" href="/careers.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-briefcase"></use></svg></span><span><span class="menu__title">Careers &amp; associates</span><span class="menu__desc">Join the constellation</span></span></a>
+              <a class="menu__link" href="/brand.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-star"></use></svg></span><span><span class="menu__title">Brand &amp; press</span><span class="menu__desc">Logos, colours and boilerplate</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Based in Accra, working worldwide.</span><a class="link-arrow" href="/contact.html">Contact us </a></div>
+          </div>
+        </li>
+      </ul>
+      <div class="nav__actions">
+        <button class="search-trigger" type="button" data-palette-open aria-label="Search the site"><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg>Search <kbd data-palette-kbd>⌘K</kbd></button>
+        <a class="btn btn--gold btn--sm" href="/contact.html">Start a project </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- @header:end -->
+<main id="main">
+
+  <!-- HERO ================================================================ -->
+  <section class="page-hero" aria-labelledby="page-title">
+    <canvas class="page-hero__canvas" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li><a href="/services.html">Services</a></li><li aria-current="page">HPC &amp; Cloud</li></ol></nav>
+      <div class="page-hero__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Service 06</p>
+          <h1 id="page-title" data-reveal data-reveal-delay=".06">Compute that keeps up with <span class="text-gradient">your science.</span></h1>
+          <p class="lead" data-reveal data-reveal-delay=".12">We design, build and tune research computing for labs, universities and sequencing hubs: Linux servers, SLURM clusters, GPU nodes, shared storage and hybrid cloud. Each system is sized to your sequencing throughput, your power supply and your budget, then documented so your own team can run it.</p>
+          <div class="page-hero__actions" data-reveal data-reveal-delay=".18">
+            <a class="btn btn--gold btn--lg" href="/contact.html?topic=hpc-cloud">Start a project </a>
+            <a class="btn btn--ghost btn--lg" href="#approach">See the approach</a>
+          </div>
+          <ul class="chip-list page-hero__meta" data-reveal data-reveal-delay=".24">
+            <li class="chip chip--mono">SLURM</li><li class="chip chip--mono">Apptainer</li><li class="chip chip--mono">Lmod</li><li class="chip chip--mono">Prometheus · Grafana</li><li class="chip chip--mono">AWS</li>
+          </ul>
+        </div>
+
+        <figure class="hc-hero" data-reveal="zoom" data-reveal-delay=".1">
+          <div class="hc-rack" aria-hidden="true">
+            <div class="hc-rack__head"><span>rack-a · research cluster</span><span class="hc-rack__ok"><i></i>8/8 healthy</span></div>
+            <div class="hc-unit"><i class="hc-led"></i><span class="hc-host">login01<small>ssh · lmod</small></span><span class="hc-meter"><span style="--u:18%"></span></span><span class="hc-val">18%</span></div>
+            <div class="hc-unit"><i class="hc-led"></i><span class="hc-host">slurm01<small>scheduler</small></span><span class="hc-meter"><span style="--u:26%"></span></span><span class="hc-val">26%</span></div>
+            <div class="hc-unit"><i class="hc-led" style="animation-delay:-.6s"></i><span class="hc-host">cpu01<small>64 cores</small></span><span class="hc-meter"><span style="--u:92%"></span></span><span class="hc-val">92%</span></div>
+            <div class="hc-unit"><i class="hc-led" style="animation-delay:-1.2s"></i><span class="hc-host">cpu02<small>64 cores</small></span><span class="hc-meter"><span style="--u:78%"></span></span><span class="hc-val">78%</span></div>
+            <div class="hc-unit"><i class="hc-led" style="animation-delay:-1.8s"></i><span class="hc-host">cpu03<small>64 cores</small></span><span class="hc-meter"><span style="--u:85%"></span></span><span class="hc-val">85%</span></div>
+            <div class="hc-unit hc-unit--gpu"><i class="hc-led"></i><span class="hc-host">gpu01<small>4 × GPU</small></span><span class="hc-meter"><span style="--u:67%"></span></span><span class="hc-val">67%</span></div>
+            <div class="hc-unit hc-unit--disk"><i class="hc-led"></i><span class="hc-host">nas01<small>zfs · raidz2</small></span><span class="hc-meter"><span style="--u:61%"></span></span><span class="hc-val">61%</span></div>
+            <div class="hc-unit hc-unit--ups"><i class="hc-led"></i><span class="hc-host">ups01<small>on mains</small></span><span class="hc-meter"><span style="--u:100%"></span></span><span class="hc-val">100%</span></div>
+            <div class="hc-rack__foot"><span>squeue</span><span>41 running</span><span>12 pending</span></div>
+          </div>
+          <span class="token hc-tok hc-tok--1"><i></i>sbatch --gres=gpu:1</span>
+          <span class="token token--green hc-tok hc-tok--2"><i></i>module load nextflow</span>
+          <span class="token token--gold hc-tok hc-tok--3"><i></i>apptainer exec --nv</span>
+          <figcaption class="hc-hero__cap">Illustrative cluster, not live data.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW ============================================================ -->
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="container">
+      <div class="split split--top hc-overview">
+        <div>
+          <p class="eyebrow" data-reveal>The challenge</p>
+          <h2 id="overview-title" data-reveal>Sequencers got faster. The computers behind them often didn't.</h2>
+          <p class="lead" data-reveal>A single sequencing run can produce hundreds of gigabytes. In many labs it is still analysed on a shared workstation, a personal laptop, or a donated server that nobody has had time to configure.</p>
+          <p data-reveal>Jobs queue for days. Disks fill without warning. A power cut at hour nineteen of an assembly means starting again, and the one person who knows the root password is on leave. Buying more hardware rarely fixes this on its own.</p>
+          <p data-reveal>What you need is the right amount of compute for your workloads, a scheduler that shares it fairly, storage that is protected, and people who know how to look after it. We bring all four, and we leave your team able to run the system without us.</p>
+        </div>
+        <aside class="card hc-signs" data-reveal="right" aria-labelledby="signs-title">
+          <p class="eyebrow eyebrow--plain">Self-check</p>
+          <h3 id="signs-title" class="h4">Signs you have outgrown your set-up</h3>
+          <ul class="checklist hc-signs__list">
+            <li>Analyses run on personal laptops and results live on USB drives</li>
+            <li>Long jobs die when the power or the SSH session drops</li>
+            <li>The disk is "full" and nobody knows what can be deleted</li>
+            <li>Installing one tool breaks another tool's dependencies</li>
+            <li>Students wait days for a turn on the one good machine</li>
+            <li>A grant paid for hardware but not for anyone to run it</li>
+          </ul>
+          <p class="small muted mt-3 mb-0">Ticked two or more? A short audit usually pays for itself in recovered time.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES ======================================================== -->
+  <section class="section section--mist" id="deliverables" aria-labelledby="deliverables-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>What we deliver</p>
+          <h2 id="deliverables-title" data-reveal>From a single server to a <span class="text-gradient">departmental cluster.</span></h2>
+        </div>
+        <p class="lead" data-reveal>Bring us in for one piece, such as a SLURM rebuild or a backup strategy, or for the whole lifecycle from sizing to handover. Every engagement ends with documentation and configuration your team owns.</p>
+      </div>
+      <div class="grid grid--4 grid--fixed" data-reveal-stagger=".06">
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-layers"></use></svg></span>
+          <h3 class="card__title">Architecture &amp; sizing</h3>
+          <p class="card__text">Designs based on your sample throughput, data types and growth plans, with vendor-neutral specifications you can take straight to procurement.</p>
+        </div>
+        <div class="card card--ribbon">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-terminal"></use></svg></span>
+          <h3 class="card__title">Linux server set-up</h3>
+          <p class="card__text">Rocky Linux, AlmaLinux or Ubuntu LTS builds with users, groups, SSH keys, firewalls and automated patching, all captured in code.</p>
+        </div>
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-sliders"></use></svg></span>
+          <h3 class="card__title">Job scheduling</h3>
+          <p class="card__text">SLURM partitions, fair-share, quotas and GPU scheduling, so a quick QC job never waits behind a week-long assembly.</p>
+        </div>
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-hard-drive"></use></svg></span>
+          <h3 class="card__title">Distributed storage</h3>
+          <p class="card__text">NFS on ZFS or parallel filesystems such as BeeGFS, laid out as home, project and scratch with quotas, snapshots and tested backups.</p>
+        </div>
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-cpu"></use></svg></span>
+          <h3 class="card__title">GPU &amp; node optimisation</h3>
+          <p class="card__text">Pinned driver and CUDA stacks, GPU-aware containers for ColabFold, basecalling and ML, and profiling that shows where jobs really spend their time.</p>
+        </div>
+        <div class="card card--ribbon">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-cloud"></use></svg></span>
+          <h3 class="card__title">Cloud &amp; hybrid migration</h3>
+          <p class="card__text">AWS designs for burst capacity, archive and collaboration, with budgets, alerts and data-residency rules agreed before the first job runs.</p>
+        </div>
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg></span>
+          <h3 class="card__title">Software environments</h3>
+          <p class="card__text">Lmod modules, Conda and Mamba, Apptainer (Singularity) containers and Nextflow profiles, so a pipeline behaves the same on every node.</p>
+        </div>
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-shield"></use></svg></span>
+          <h3 class="card__title">Security &amp; maintenance</h3>
+          <p class="card__text">Hardening, access reviews, monitoring, incident runbooks and a maintenance calendar, as a one-off audit or an ongoing advisory plan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE: REFERENCE ARCHITECTURE =================================== -->
+  <section class="section section--dark" id="architecture" aria-labelledby="architecture-title">
+    <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Reference architecture</p>
+          <h2 id="architecture-title" data-reveal>Anatomy of a <span class="text-gradient">research cluster.</span></h2>
+        </div>
+        <p class="lead" data-reveal>Ten components, each one a decision. Hover over, tap or tab through the diagram to see what each part does and what we look for when we design it.</p>
+      </div>
+
+      <div class="hc-arch" data-hc-arch>
+        <div class="hc-diagram" data-reveal="zoom">
+          <svg class="hc-svg" viewBox="0 0 640 620" role="group" aria-labelledby="hc-svg-title hc-svg-desc">
+            <title id="hc-svg-title">Reference architecture of a research computing cluster</title>
+            <desc id="hc-svg-desc">Researchers connect to a login node, which submits jobs to a SLURM scheduler. The scheduler places work on CPU and GPU compute nodes. All nodes share central storage, which is backed up to an off-site copy. Monitoring watches every component, a UPS and cooling protect the hardware, and jobs can optionally burst to AWS.</desc>
+
+            <!-- connections -->
+            <g class="hc-links" aria-hidden="true">
+              <path class="hc-link" data-nodes="users login" d="M125 80V124"/>
+              <path class="hc-link" data-nodes="login slurm" d="M210 160H235"/>
+              <path class="hc-link hc-link--metrics" data-nodes="slurm monitor" d="M405 160H430"/>
+              <path class="hc-link hc-link--burst" data-nodes="aws slurm" d="M515 80V100H320V124"/>
+              <path class="hc-link" data-nodes="slurm cpu" d="M320 196V224H172V252"/>
+              <path class="hc-link" data-nodes="slurm gpu" d="M320 224H467V252"/>
+              <path class="hc-link hc-link--metrics" data-nodes="monitor gpu" d="M515 196V252"/>
+              <path class="hc-link" data-nodes="cpu storage" d="M172 392V440"/>
+              <path class="hc-link" data-nodes="gpu storage" d="M467 392V440"/>
+              <path class="hc-link" data-nodes="login storage" d="M40 168H22V472H40"/>
+              <path class="hc-link" data-nodes="storage backup" d="M172 504V548"/>
+              <path class="hc-link hc-link--power" data-nodes="power storage" d="M467 548V504"/>
+            </g>
+            <g class="hc-linklabels" aria-hidden="true">
+              <text x="133" y="107">ssh</text>
+              <text x="330" y="94">cloud burst · optional</text>
+              <text x="182" y="218">jobs</text>
+              <text x="182" y="421">i/o</text>
+              <text x="182" y="531">nightly backup</text>
+              <text x="477" y="531">clean power</text>
+            </g>
+
+            <!-- components -->
+            <g class="hc-node" data-node="users" tabindex="0" role="button" aria-pressed="false" aria-controls="hc-info-users" aria-label="Researchers: how people connect">
+              <rect class="hc-box" x="40" y="16" width="170" height="64" rx="14"/>
+              <use class="hc-ico" href="/assets/img/icons.svg#i-users" x="176" y="27" width="20" height="20"/>
+              <text class="hc-title" x="56" y="44">Researchers</text>
+              <text class="hc-sub" x="56" y="64">ssh · vpn</text>
+            </g>
+            <g class="hc-node" data-node="login" tabindex="0" role="button" aria-pressed="false" aria-controls="hc-info-login" aria-label="Login node">
+              <rect class="hc-box" x="40" y="124" width="170" height="72" rx="14"/>
+              <use class="hc-ico" href="/assets/img/icons.svg#i-terminal" x="176" y="137" width="20" height="20"/>
+              <text class="hc-title" x="56" y="156">Login node</text>
+              <text class="hc-sub" x="56" y="178">login01 · Lmod</text>
+            </g>
+            <g class="hc-node" data-node="slurm" tabindex="0" role="button" aria-pressed="false" aria-controls="hc-info-slurm" aria-label="Scheduler: SLURM controller">
+              <rect class="hc-box" x="235" y="124" width="170" height="72" rx="14"/>
+              <use class="hc-ico" href="/assets/img/icons.svg#i-sliders" x="371" y="137" width="20" height="20"/>
+              <text class="hc-title" x="251" y="156">Scheduler</text>
+              <text class="hc-sub" x="251" y="178">SLURM · slurmdbd</text>
+            </g>
+            <g class="hc-node" data-node="cpu" tabindex="0" role="button" aria-pressed="false" aria-controls="hc-info-cpu" aria-label="CPU compute nodes">
+              <rect class="hc-box" x="40" y="252" width="265" height="140" rx="14"/>
+              <use class="hc-ico" href="/assets/img/icons.svg#i-cpu" x="271" y="265" width="20" height="20"/>
+              <text class="hc-title" x="56" y="282">CPU nodes</text>
+              <text class="hc-sub" x="56" y="302">cpu01 – cpu04</text>
+              <g class="hc-units">
+                <rect class="hc-u" x="56" y="316" width="233" height="11" rx="3"/><circle class="hc-uled" cx="65" cy="321.5" r="2.4"/><rect class="hc-ubar" x="76" y="319.5" width="150" height="4" rx="2"/>
+                <rect class="hc-u" x="56" y="332" width="233" height="11" rx="3"/><circle class="hc-uled" cx="65" cy="337.5" r="2.4"/><rect class="hc-ubar" x="76" y="335.5" width="120" height="4" rx="2"/>
+                <rect class="hc-u" x="56" y="348" width="233" height="11" rx="3"/><circle class="hc-uled" cx="65" cy="353.5" r="2.4"/><rect class="hc-ubar" x="76" y="351.5" width="185" height="4" rx="2"/>
+                <rect class="hc-u" x="56" y="364" width="233" height="11" rx="3"/><circle class="hc-uled" cx="65" cy="369.5" r="2.4"/><rect class="hc-ubar" x="76" y="367.5" width="96" height="4" rx="2"/>
+              </g>
+            </g>
+            <g class="hc-node hc-node--gpu" data-node="gpu" tabindex="0" role="button" aria-pressed="false" aria-controls="hc-info-gpu" aria-label="GPU nodes">
+              <rect class="hc-box" x="335" y="252" width="265" height="140" rx="14"/>
+              <use class="hc-ico" href="/assets/img/icons.svg#i-grid" x="566" y="265" width="20" height="20"/>
+              <text class="hc-title" x="351" y="282">GPU nodes</text>
+              <text class="hc-sub" x="351" y="302">gpu01 – gpu02 · CUDA</text>
+              <g class="hc-units">
+                <rect class="hc-u" x="351" y="316" width="233" height="22" rx="4"/>
+                <circle class="hc-fan" cx="368" cy="327" r="6"/><circle class="hc-fan" cx="386" cy="327" r="6"/><circle class="hc-fan" cx="404" cy="327" r="6"/><circle class="hc-fan" cx="422" cy="327" r="6"/>
+                <rect class="hc-ubar hc-ubar--gold" x="440" y="325" width="120" height="4" rx="2"/>
+                <rect class="hc-u" x="351" y="346" width="233" height="22" rx="4"/>
+                <circle class="hc-fan" cx="368" cy="357" r="6"/><circle class="hc-fan" cx="386" cy="357" r="6"/><circle class="hc-fan" cx="404" cy="357" r="6"/><circle class="hc-fan" cx="422" cy="357" r="6"/>
+                <rect class="hc-ubar hc-ubar--gold" x="440" y="355" width="78" height="4" rx="2"/>
+              </g>
+            </g>
+            <g class="hc-node" data-node="storage" tabindex="0" role="button" aria-pressed="false" aria-controls="hc-info-storage" aria-label="Shared storage">
+              <rect class="hc-box" x="40" y="440" width="560" height="64" rx="14"/>
+              <use class="hc-ico" href="/assets/img/icons.svg#i-hard-drive" x="566" y="451" width="20" height="20"/>
+              <text class="hc-title" x="56" y="468">Shared storage</text>
+              <text class="hc-sub" x="56" y="488">/home · /project · /scratch</text>
+              <g class="hc-bays">
+                <rect x="330" y="456" width="14" height="32" rx="3"/><rect x="350" y="456" width="14" height="32" rx="3"/><rect x="370" y="456" width="14" height="32" rx="3"/><rect x="390" y="456" width="14" height="32" rx="3"/><rect x="410" y="456" width="14" height="32" rx="3"/><rect x="430" y="456" width="14" height="32" rx="3"/><rect x="450" y="456" width="14" height="32" rx="3"/><rect x="470" y="456" width="14" height="32" rx="3"/><rect x="490" y="456" width="14" height="32" rx="3"/><rect x="510" y="456" width="14" height="32" rx="3"/><rect x="530" y="456" width="14" height="32" rx="3"/>
+              </g>
+            </g>
+            <g class="hc-node" data-node="backup" tabindex="0" role="button" aria-pressed="false" aria-controls="hc-info-backup" aria-label="Backup and archive">
+              <rect class="hc-box" x="40" y="548" width="265" height="60" rx="14"/>
+              <use class="hc-ico" href="/assets/img/icons.svg#i-database" x="271" y="559" width="20" height="20"/>
+              <text class="hc-title" x="56" y="574">Backup &amp; archive</text>
+              <text class="hc-sub" x="56" y="594">3-2-1 · off-site copy</text>
+            </g>
+            <g class="hc-node" data-node="monitor" tabindex="0" role="button" aria-pressed="false" aria-controls="hc-info-monitor" aria-label="Monitoring and alerting">
+              <rect class="hc-box" x="430" y="124" width="170" height="72" rx="14"/>
+              <use class="hc-ico" href="/assets/img/icons.svg#i-activity" x="566" y="137" width="20" height="20"/>
+              <text class="hc-title" x="446" y="156">Monitoring</text>
+              <text class="hc-sub" x="446" y="178">Prometheus · Grafana</text>
+            </g>
+            <g class="hc-node hc-node--power" data-node="power" tabindex="0" role="button" aria-pressed="false" aria-controls="hc-info-power" aria-label="Power and cooling">
+              <rect class="hc-box" x="335" y="548" width="265" height="60" rx="14"/>
+              <use class="hc-ico" href="/assets/img/icons.svg#i-zap" x="566" y="559" width="20" height="20"/>
+              <text class="hc-title" x="351" y="574">Power &amp; cooling</text>
+              <text class="hc-sub" x="351" y="594">UPS · generator · AC</text>
+            </g>
+            <g class="hc-node hc-node--cloud" data-node="aws" tabindex="0" role="button" aria-pressed="false" aria-controls="hc-info-aws" aria-label="Optional cloud burst to AWS">
+              <rect class="hc-box" x="430" y="16" width="170" height="64" rx="14"/>
+              <use class="hc-ico" href="/assets/img/icons.svg#i-cloud" x="566" y="27" width="20" height="20"/>
+              <text class="hc-title" x="446" y="44">AWS burst</text>
+              <text class="hc-sub" x="446" y="64">optional · on demand</text>
+            </g>
+          </svg>
+          <ul class="hc-legend" aria-hidden="true">
+            <li><i class="hc-legend__solid"></i>Jobs &amp; data</li>
+            <li><i class="hc-legend__dotted"></i>Metrics &amp; power</li>
+            <li><i class="hc-legend__burst"></i>Optional cloud burst</li>
+          </ul>
+        </div>
+
+        <div class="hc-panel" aria-live="polite" data-reveal="right">
+          <p class="hc-panel__hint"><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/img/icons.svg#i-info"></use></svg>Hover, tap or tab through the diagram</p>
+
+          <article class="hc-info" id="hc-info-users" data-for="users">
+            <p class="hc-info__kicker">01 · Access</p>
+            <h3 class="hc-info__title">Researchers</h3>
+            <p>Your scientists connect over SSH from campus, or through a VPN when they are travelling or in the field. Getting this right decides whether people actually use the cluster or quietly go back to their laptops.</p>
+            <p class="hc-info__label">What we set up</p>
+            <ul class="card__list">
+              <li>Key-based SSH, and multi-factor sign-in where your network allows it</li>
+              <li>VPN or bastion access for remote users</li>
+              <li>Open OnDemand, if you want browser access to Jupyter, RStudio and files</li>
+              <li>A one-page onboarding guide written for biologists</li>
+            </ul>
+            <ul class="chip-list"><li class="chip chip--mono">OpenSSH</li><li class="chip chip--mono">WireGuard</li><li class="chip chip--mono">Open OnDemand</li></ul>
+          </article>
+
+          <article class="hc-info" id="hc-info-login" data-for="login">
+            <p class="hc-info__kicker">02 · Access</p>
+            <h3 class="hc-info__title">Login node</h3>
+            <p>The front door. Users edit scripts, move data and submit jobs here, but never run heavy analysis. We keep it small, hardened and responsive, with limits that stop one runaway process from freezing it for everyone.</p>
+            <p class="hc-info__label">What we set up</p>
+            <ul class="card__list">
+              <li>Per-user CPU and memory limits with cgroups</li>
+              <li>A shared software stack exposed through Lmod modules</li>
+              <li>Data-transfer tools such as rsync and rclone</li>
+              <li>A login message with house rules and where to get help</li>
+            </ul>
+            <ul class="chip-list"><li class="chip chip--mono">Rocky Linux</li><li class="chip chip--mono">Lmod</li><li class="chip chip--mono">cgroups v2</li><li class="chip chip--mono">rclone</li></ul>
+          </article>
+
+          <article class="hc-info" id="hc-info-slurm" data-for="slurm">
+            <p class="hc-info__kicker">03 · Control</p>
+            <h3 class="hc-info__title">SLURM scheduler</h3>
+            <p>The traffic controller. SLURM queues every job and places it on free cores, memory or GPUs. Good partitions and fair-share settings are the difference between a cluster people trust and one they work around.</p>
+            <p class="hc-info__label">What we set up</p>
+            <ul class="card__list">
+              <li>Partitions for short, long, high-memory and GPU work</li>
+              <li>Fair-share and per-group limits, with accounting in slurmdbd</li>
+              <li>GPU scheduling with generic resources (GRES)</li>
+              <li>Efficiency reports so users learn to request what they need</li>
+            </ul>
+            <ul class="chip-list"><li class="chip chip--mono">slurmctld</li><li class="chip chip--mono">slurmdbd</li><li class="chip chip--mono">MariaDB</li><li class="chip chip--mono">GRES</li></ul>
+          </article>
+
+          <article class="hc-info" id="hc-info-cpu" data-for="cpu">
+            <p class="hc-info__kicker">04 · Compute</p>
+            <h3 class="hc-info__title">CPU compute nodes</h3>
+            <p>The workhorses for read QC, alignment, assembly, variant calling and most nf-core pipelines. We size cores and memory per core to your real workloads, so memory-hungry assemblers and high-throughput QC each get what they need.</p>
+            <p class="hc-info__label">What we set up</p>
+            <ul class="card__list">
+              <li>Identical node images built from one configuration</li>
+              <li>Local NVMe scratch for I/O-heavy steps</li>
+              <li>Apptainer, so containerised pipelines run unchanged</li>
+              <li>Nextflow and Snakemake profiles tuned for your partitions</li>
+            </ul>
+            <ul class="chip-list"><li class="chip chip--mono">Ansible</li><li class="chip chip--mono">Warewulf</li><li class="chip chip--mono">Apptainer</li><li class="chip chip--mono">Nextflow</li></ul>
+          </article>
+
+          <article class="hc-info" id="hc-info-gpu" data-for="gpu">
+            <p class="hc-info__kicker">05 · Compute</p>
+            <h3 class="hc-info__title">GPU nodes</h3>
+            <p>For AlphaFold and ColabFold, Nanopore basecalling with Dorado, molecular dynamics and deep learning. GPUs are expensive, so we make sure jobs actually use them and that the queue shares them fairly.</p>
+            <p class="hc-info__label">What we set up</p>
+            <ul class="card__list">
+              <li>NVIDIA driver and CUDA versions pinned per node image</li>
+              <li>GPU-aware containers with <code>apptainer --nv</code></li>
+              <li>GPU partitioning or sharing where the cards support it</li>
+              <li>Utilisation reports that justify, or defer, the next purchase</li>
+            </ul>
+            <ul class="chip-list"><li class="chip chip--mono">CUDA</li><li class="chip chip--mono">Dorado</li><li class="chip chip--mono">ColabFold</li><li class="chip chip--mono">GROMACS</li><li class="chip chip--mono">PyTorch</li></ul>
+          </article>
+
+          <article class="hc-info" id="hc-info-storage" data-for="storage">
+            <p class="hc-info__kicker">06 · Data</p>
+            <h3 class="hc-info__title">Shared storage</h3>
+            <p>Every node sees the same files. We separate home, project and scratch areas with sensible quotas, so a single runaway run cannot fill the disk that everyone's thesis lives on.</p>
+            <p class="hc-info__label">What we set up</p>
+            <ul class="card__list">
+              <li>NFS on ZFS for most small and mid-sized clusters</li>
+              <li>Parallel filesystems such as BeeGFS or Lustre when throughput demands it</li>
+              <li>Quotas, plus automatic clean-up of old scratch files</li>
+              <li>Snapshots that undo accidental deletions in minutes</li>
+            </ul>
+            <ul class="chip-list"><li class="chip chip--mono">ZFS</li><li class="chip chip--mono">NFS</li><li class="chip chip--mono">BeeGFS</li><li class="chip chip--mono">Lustre</li></ul>
+          </article>
+
+          <article class="hc-info" id="hc-info-backup" data-for="backup">
+            <p class="hc-info__kicker">07 · Data</p>
+            <h3 class="hc-info__title">Backup &amp; archive</h3>
+            <p>Sequencing data is expensive to regenerate, and outbreak samples cannot be re-collected. We follow the 3-2-1 rule (three copies, on two kinds of media, with one off-site) and, crucially, we test the restore.</p>
+            <p class="hc-info__label">What we set up</p>
+            <ul class="card__list">
+              <li>Nightly incremental backups with restic or BorgBackup</li>
+              <li>An off-site or object-storage copy, including low-cost archive tiers</li>
+              <li>A written retention policy for raw reads and results</li>
+              <li>A restore drill on the maintenance calendar</li>
+            </ul>
+            <ul class="chip-list"><li class="chip chip--mono">restic</li><li class="chip chip--mono">BorgBackup</li><li class="chip chip--mono">S3 Glacier</li><li class="chip chip--mono">LTO tape</li></ul>
+          </article>
+
+          <article class="hc-info" id="hc-info-monitor" data-for="monitor">
+            <p class="hc-info__kicker">08 · Operations</p>
+            <h3 class="hc-info__title">Monitoring &amp; alerting</h3>
+            <p>You cannot fix what you cannot see. Node health, queue depth, disk usage, GPU temperature and UPS state all feed one dashboard, with alerts that reach an administrator before users notice a problem.</p>
+            <p class="hc-info__label">What we set up</p>
+            <ul class="card__list">
+              <li>Prometheus exporters for nodes, SLURM and GPUs</li>
+              <li>Grafana dashboards for administrators and for PIs</li>
+              <li>Alert rules sent to email or your team chat</li>
+              <li>Monthly usage summaries you can show funders</li>
+            </ul>
+            <ul class="chip-list"><li class="chip chip--mono">Prometheus</li><li class="chip chip--mono">Grafana</li><li class="chip chip--mono">Alertmanager</li><li class="chip chip--mono">node_exporter</li></ul>
+          </article>
+
+          <article class="hc-info" id="hc-info-power" data-for="power">
+            <p class="hc-info__kicker">09 · Facilities</p>
+            <h3 class="hc-info__title">Power &amp; cooling</h3>
+            <p>The part many cluster designs leave out. Unstable grid power and hot server rooms are everyday realities in many institutions, so we design for them from day one rather than treating them as edge cases.</p>
+            <p class="hc-info__label">What we set up</p>
+            <ul class="card__list">
+              <li>A UPS sized for a clean shutdown, with generator changeover in mind</li>
+              <li>Automatic graceful shutdown when the battery runs low, using NUT</li>
+              <li>Temperature sensors with alerts, and a dust-filter routine</li>
+              <li>Pipelines that resume after an outage instead of starting over</li>
+            </ul>
+            <ul class="chip-list"><li class="chip chip--mono">NUT</li><li class="chip chip--mono">Online UPS</li><li class="chip chip--mono">nextflow -resume</li></ul>
+          </article>
+
+          <article class="hc-info" id="hc-info-aws" data-for="aws">
+            <p class="hc-info__kicker">10 · Cloud (optional)</p>
+            <h3 class="hc-info__title">Cloud burst to AWS</h3>
+            <p>When a deadline or an outbreak needs more compute than you own, work can spill over to AWS. The tooling is mature. The hard part is agreeing cost limits, data egress and which data may leave the country before the first job runs.</p>
+            <p class="hc-info__label">What we set up</p>
+            <ul class="card__list">
+              <li>AWS ParallelCluster, or AWS Batch driven by Nextflow</li>
+              <li>Budgets and billing alerts from the first day</li>
+              <li>S3 lifecycle rules that move old data to cheaper tiers</li>
+              <li>A written data-residency decision, agreed with your data owners</li>
+            </ul>
+            <ul class="chip-list"><li class="chip chip--mono">ParallelCluster</li><li class="chip chip--mono">AWS Batch</li><li class="chip chip--mono">Amazon S3</li><li class="chip chip--mono">AWS Budgets</li></ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIZING ESTIMATOR ==================================================== -->
+  <section class="section" id="sizing" aria-labelledby="sizing-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Rough sizing</p>
+          <h2 id="sizing-title" data-reveal>How much compute does your lab need?</h2>
+        </div>
+        <p class="lead" data-reveal>A back-of-the-envelope starting point before we talk. Move the slider and pick your main data type. Real sizing starts by profiling a few of your actual jobs.</p>
+      </div>
+
+      <div class="hc-sizer" data-hc-sizer data-reveal>
+        <form class="hc-sizer__form" aria-label="Rough cluster sizing inputs" onsubmit="return false">
+          <div class="field">
+            <label class="field__label" for="hc-samples">Samples per week</label>
+            <div class="hc-range">
+              <input class="hc-range__input" type="range" id="hc-samples" name="samples" min="1" max="500" step="1" value="96" aria-describedby="hc-samples-hint">
+              <input class="input hc-range__num" type="number" min="1" max="500" step="1" value="96" aria-label="Samples per week (number)" data-hc-samples-num>
+            </div>
+            <span class="field__hint" id="hc-samples-hint">Average across a typical month, between 1 and 500.</span>
+          </div>
+
+          <fieldset class="hc-fieldset">
+            <legend class="field__label">Main data type</legend>
+            <div class="choice-grid hc-types">
+              <div class="choice"><input type="radio" name="dtype" id="dt-bact" value="bacterial" checked><label for="dt-bact"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg>Bacterial isolate WGS</label></div>
+              <div class="choice"><input type="radio" name="dtype" id="dt-amp" value="amplicon"><label for="dt-amp"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-target"></use></svg>Viral genomes (amplicon)</label></div>
+              <div class="choice"><input type="radio" name="dtype" id="dt-meta" value="meta"><label for="dt-meta"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-leaf"></use></svg>Shotgun metagenomics</label></div>
+              <div class="choice"><input type="radio" name="dtype" id="dt-rna" value="rnaseq"><label for="dt-rna"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-bar-chart"></use></svg>Bulk RNA-seq</label></div>
+              <div class="choice"><input type="radio" name="dtype" id="dt-human" value="human"><label for="dt-human"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-user"></use></svg>Human WGS (30×)</label></div>
+            </div>
+          </fieldset>
+
+          <div class="form__row form__row--2 hc-sizer__row">
+            <div class="field">
+              <label class="field__label" for="hc-years">Keep data for</label>
+              <select class="select" id="hc-years" name="years">
+                <option value="1">1 year</option>
+                <option value="3" selected>3 years</option>
+                <option value="5">5 years</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field__label" id="hc-gpu-label">GPU workloads</span>
+              <div class="choice hc-gpu"><input type="checkbox" id="hc-gpu" name="gpu" aria-labelledby="hc-gpu-label hc-gpu-text"><label for="hc-gpu" id="hc-gpu-text"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-zap"></use></svg>Basecalling, ColabFold or ML</label></div>
+            </div>
+          </div>
+
+          <p class="notice hc-sizer__tip"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lightbulb"></use></svg><span><strong>Size for where you are heading.</strong> Plan for the throughput you expect in a year or two, not just today's. Labs often sequence more once analysis stops being the bottleneck.</span></p>
+        </form>
+
+        <div class="hc-sizer__out" aria-live="polite">
+          <div class="hc-sizer__badge"><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/img/icons.svg#i-info"></use></svg>Indicative rule of thumb, not a quote</div>
+          <div class="hc-tiles">
+            <div class="hc-tile"><span class="hc-tile__label">CPU cores</span><span class="hc-tile__num" data-out="cores">≈ 48</span><span class="hc-tile__sub" data-out="cores-sub">to analyse a week's 96 bacterial isolates in about two days</span></div>
+            <div class="hc-tile"><span class="hc-tile__label">Memory (RAM)</span><span class="hc-tile__num" data-out="ram">≈ 192 GB</span><span class="hc-tile__sub" data-out="ram-sub">with at least one node of 64 GB or more</span></div>
+            <div class="hc-tile"><span class="hc-tile__label">Usable storage</span><span class="hc-tile__num" data-out="storage">≈ 23 TB</span><span class="hc-tile__sub" data-out="storage-sub">≈ 6 TB of new data a year, kept 3 years, plus 30% headroom</span></div>
+            <div class="hc-tile"><span class="hc-tile__label">GPU</span><span class="hc-tile__num hc-tile__num--sm" data-out="gpu">Not required</span><span class="hc-tile__sub" data-out="gpu-sub">for this workload as described</span></div>
+          </div>
+          <p class="hc-shape" data-out="shape"><strong>Likely shape:</strong> one well-specified server with a separate backup target.</p>
+          <p class="hc-sizer__fine">Indicative rule of thumb, not a quote. Figures exclude the backup copy, which needs similar capacity off-site.</p>
+          <details class="hc-assume">
+            <summary>How these numbers are worked out</summary>
+            <div>
+              <p>Per sample, we assume typical modern pipelines and keep raw reads plus key results (assemblies, alignments, variant calls and reports). Intermediate files live on scratch and are cleaned up.</p>
+              <div class="hc-assume__table">
+                <table>
+                  <thead><tr><th scope="col">Data type</th><th scope="col">Core-hours</th><th scope="col">Largest job</th><th scope="col">Kept per sample</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Bacterial isolate WGS</th><td>≈ 10</td><td>16 GB</td><td>≈ 1.2 GB</td></tr>
+                    <tr><th scope="row">Viral genomes (amplicon)</th><td>≈ 0.75</td><td>8 GB</td><td>≈ 0.2 GB</td></tr>
+                    <tr><th scope="row">Shotgun metagenomics</th><td>≈ 40</td><td>128 GB</td><td>≈ 8 GB</td></tr>
+                    <tr><th scope="row">Bulk RNA-seq</th><td>≈ 12</td><td>48 GB</td><td>≈ 6 GB</td></tr>
+                    <tr><th scope="row">Human WGS (30×)</th><td>≈ 250</td><td>64 GB</td><td>≈ 85 GB</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Cores assume each week's batch should finish within about two days at 75% scheduler efficiency, plus 25% headroom for reruns and interactive work. Memory allows roughly 4 GB per core. Storage adds 30% headroom because filesystems slow down when nearly full. Your real figures depend on genome size, depth, tools and how long you keep intermediate files.</p>
+            </div>
+          </details>
+          <a class="btn btn--gold hc-sizer__cta" href="/contact.html?topic=hpc-cloud">Get a real sizing </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL-WORLD CONDITIONS =============================================== -->
+  <section class="section section--mist" id="realities" aria-labelledby="realities-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>Designed for real conditions</p>
+        <h2 id="realities-title" data-reveal>Built for the building <span class="text-gradient">you actually have.</span></h2>
+        <p class="lead mx-auto" data-reveal>Clusters fail for reasons that rarely appear in vendor brochures. We work in African institutions and plan for their realities from the first conversation.</p>
+      </div>
+      <div class="grid grid--3 grid--fixed hc-real" data-reveal-stagger=".07">
+        <div class="card card--ribbon hc-real__card">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-zap"></use></svg></span>
+          <h3 class="card__title">Unstable power</h3>
+          <p class="card__text">Outages and voltage swings kill jobs and damage disks. We size online UPS units for a clean shutdown, script graceful power-down, plan generator changeover and choose pipelines that resume where they stopped.</p>
+        </div>
+        <div class="card card--ribbon hc-real__card">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span>
+          <h3 class="card__title">Heat and dust</h3>
+          <p class="card__text">Hot rooms and Harmattan dust shorten hardware life. We specify cooling with redundancy, add temperature and humidity alerts, and put filter cleaning on the maintenance calendar.</p>
+        </div>
+        <div class="card card--ribbon hc-real__card">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-globe"></use></svg></span>
+          <h3 class="card__title">Limited bandwidth</h3>
+          <p class="card__text">Uploading terabytes to the cloud is impractical on many links. We put compute next to the sequencer, move results instead of raw reads, and keep local caches of containers and reference databases.</p>
+        </div>
+        <div class="card card--ribbon hc-real__card">
+          <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg></span>
+          <h3 class="card__title">Long lead times for parts</h3>
+          <p class="card__text">A failed power supply can take weeks to replace. We favour standard components that local suppliers stock, keep critical spares on the shelf, and check warranty terms for in-country service.</p>
+        </div>
+        <div class="card card--ribbon hc-real__card">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-users"></use></svg></span>
+          <h3 class="card__title">Thin admin capacity</h3>
+          <p class="card__text">Often one busy person looks after everything. We automate the routine, write runbooks in plain English and train a second administrator, so the cluster never depends on a single person.</p>
+        </div>
+        <div class="card card--ribbon hc-real__card">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-coins"></use></svg></span>
+          <h3 class="card__title">Grant-shaped budgets</h3>
+          <p class="card__text">Grants buy hardware but rarely pay to run it. We help you cost power, cooling, support and replacement into proposals, so the cluster is still useful in year four.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY & MAINTENANCE ============================================== -->
+  <section class="section" id="security" aria-labelledby="security-title">
+    <div class="container">
+      <div class="split split--top">
+        <div>
+          <p class="eyebrow" data-reveal>Security &amp; maintenance advisory</p>
+          <h2 id="security-title" data-reveal>Secure by habit, not by accident.</h2>
+          <p class="lead" data-reveal>On research clusters the common risks are mundane: shared passwords, accounts that outlive their owners, services left unpatched and backups nobody has tested. We help you build habits that close those gaps.</p>
+          <ul class="checklist mt-3" data-reveal>
+            <li>A security baseline review, informed by CIS Benchmarks, with a prioritised fix list</li>
+            <li>SSH keys, multi-factor sign-in where possible, and least-privilege <code>sudo</code></li>
+            <li>Firewalls, fail2ban and as few exposed services as possible</li>
+            <li>Storage and access mapped to your ethics approvals and to data-protection law, such as Ghana's Data Protection Act, 2012</li>
+            <li>Incident runbooks for a failed disk, a dead node or a compromised account</li>
+          </ul>
+        </div>
+        <div class="card hc-rhythm" data-reveal="right">
+          <div class="hc-rhythm__head">
+            <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-calendar"></use></svg></span>
+            <div>
+              <h3 class="h4 mb-0">A maintenance rhythm</h3>
+              <p class="small muted mb-0">The calendar we hand over with every cluster</p>
+            </div>
+          </div>
+          <ol class="timeline">
+            <li>
+              <span class="timeline__when">Weekly</span>
+              <h4 class="timeline__title">Check the signals</h4>
+              <p class="small mb-0">Review alerts and failed jobs, confirm last night's backup, glance at disk and quota usage.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Monthly</span>
+              <h4 class="timeline__title">Patch and prune</h4>
+              <p class="small mb-0">Apply OS and security updates in a planned window, remove leavers' accounts, share a usage report with PIs.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Quarterly</span>
+              <h4 class="timeline__title">Prove it works</h4>
+              <p class="small mb-0">Restore a real dataset from backup, update firmware, run a UPS self-test and a graceful-shutdown drill.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Yearly</span>
+              <h4 class="timeline__title">Look ahead</h4>
+              <p class="small mb-0">Compare capacity with next year's sequencing plans, review warranties and refresh the security audit and documentation.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH ============================================================ -->
+  <section class="section section--dark" id="approach" aria-labelledby="approach-title">
+    <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>How an engagement runs</p>
+        <h2 id="approach-title" data-reveal>Measure first. <span class="text-gradient">Then build.</span></h2>
+        <p class="lead mx-auto" data-reveal>Four stages, from audit to handover. Design and configuration work well remotely; racking and cabling happen on site, either with us or with your IT team guided by us.</p>
+      </div>
+      <ol class="steps steps--row" style="--steps:4" data-reveal-stagger=".08">
+        <li class="step">
+          <h3 class="step__title">Assess</h3>
+          <p class="step__text">Interviews with users and IT, an inventory of hardware, power, cooling and network, and profiling of real jobs to learn what your workloads actually need.</p>
+          <span class="step__meta">Typically 1–2 weeks</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Design</h3>
+          <p class="step__text">A vendor-neutral architecture, bill of materials and five-year cost of ownership, with on-premises, cloud and hybrid options compared side by side.</p>
+          <span class="step__meta">Typically 1–3 weeks</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Build &amp; migrate</h3>
+          <p class="step__text">Operating system, SLURM, storage, software stack, monitoring and backups, then users and pipelines moved across and acceptance-tested with your own data.</p>
+          <span class="step__meta">Typically 2–6 weeks</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Hand over</h3>
+          <p class="step__text">Administrator training, runbooks and the maintenance calendar. Continue with an optional support plan, or simply call us when you grow.</p>
+          <span class="step__meta">1–2 weeks, then optional support</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR ======================================================== -->
+  <section class="section" id="who" aria-labelledby="who-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Who it's for</p>
+          <h2 id="who-title" data-reveal>For teams whose data outgrew their desks.</h2>
+        </div>
+        <p class="lead" data-reveal>Whether you are planning a first shared server or rescuing a cluster that nobody wants to touch, the starting point is the same: your workloads, your constraints, your people.</p>
+      </div>
+      <div class="hc-whogrid" data-reveal-stagger=".07">
+        <div class="card card--flat hc-who">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-building"></use></svg></span>
+          <h3 class="card__title">Universities &amp; departments</h3>
+          <p class="card__text">Shared clusters for groups that compete for one workstation, with fair-share so every PhD student gets a turn.</p>
+          <p class="hc-who__start">Often starts with: a capacity audit</p>
+        </div>
+        <div class="card card--flat hc-who">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-heart-pulse"></use></svg></span>
+          <h3 class="card__title">Sequencing hubs &amp; public health labs</h3>
+          <p class="card__text">Reliable, monitored compute beside the sequencer, sized for routine surveillance and surge capacity during outbreaks.</p>
+          <p class="hc-who__start">Often starts with: a resilience review</p>
+        </div>
+        <div class="card card--flat hc-who">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span>
+          <h3 class="card__title">Data-intensive research groups</h3>
+          <p class="card__text">Metagenomics, human genomics, structural biology and machine-learning groups whose jobs no longer fit on a laptop.</p>
+          <p class="hc-who__start">Often starts with: a GPU or storage plan</p>
+        </div>
+        <div class="card card--flat hc-who">
+          <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-flask"></use></svg></span>
+          <h3 class="card__title">Biotech &amp; R&amp;D teams</h3>
+          <p class="card__text">GPU capacity for docking, structure prediction and ML, with cloud options for the weeks when you need answers fast.</p>
+          <p class="hc-who__start">Often starts with: a cloud cost model</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS & STANDARDS =================================================== -->
+  <section class="section section--mist" id="tools" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Tools &amp; standards</p>
+          <h2 id="tools-title" data-reveal>Open source first. <span class="text-gradient">Documented always.</span></h2>
+        </div>
+        <p class="lead" data-reveal>We build on widely used, well-supported open-source tools, so you are never locked into us or into a single vendor. Licensed software appears only where it clearly earns its place.</p>
+      </div>
+      <div class="hc-toolgrid" data-reveal-stagger=".06">
+        <div class="hc-toolgroup">
+          <h3 class="hc-toolgroup__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-terminal"></use></svg>Operating system &amp; provisioning</h3>
+          <ul class="chip-list"><li class="chip chip--outline">Rocky Linux</li><li class="chip chip--outline">AlmaLinux</li><li class="chip chip--outline">Ubuntu LTS</li><li class="chip chip--outline">Ansible</li><li class="chip chip--outline">Warewulf</li></ul>
+        </div>
+        <div class="hc-toolgroup">
+          <h3 class="hc-toolgroup__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-sliders"></use></svg>Scheduling &amp; access</h3>
+          <ul class="chip-list"><li class="chip chip--outline">SLURM</li><li class="chip chip--outline">slurmdbd</li><li class="chip chip--outline">Open OnDemand</li><li class="chip chip--outline">WireGuard</li></ul>
+        </div>
+        <div class="hc-toolgroup">
+          <h3 class="hc-toolgroup__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg>Software environments</h3>
+          <ul class="chip-list"><li class="chip chip--outline">Lmod</li><li class="chip chip--outline">EasyBuild</li><li class="chip chip--outline">Spack</li><li class="chip chip--outline">Conda / Mamba</li><li class="chip chip--outline">Apptainer (Singularity)</li><li class="chip chip--outline">Docker</li></ul>
+        </div>
+        <div class="hc-toolgroup">
+          <h3 class="hc-toolgroup__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-hard-drive"></use></svg>Storage &amp; backup</h3>
+          <ul class="chip-list"><li class="chip chip--outline">ZFS</li><li class="chip chip--outline">NFS</li><li class="chip chip--outline">BeeGFS</li><li class="chip chip--outline">Lustre</li><li class="chip chip--outline">restic</li><li class="chip chip--outline">BorgBackup</li></ul>
+        </div>
+        <div class="hc-toolgroup">
+          <h3 class="hc-toolgroup__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg>Monitoring</h3>
+          <ul class="chip-list"><li class="chip chip--outline">Prometheus</li><li class="chip chip--outline">Grafana</li><li class="chip chip--outline">Alertmanager</li><li class="chip chip--outline">node_exporter</li><li class="chip chip--outline">NVIDIA DCGM</li><li class="chip chip--outline">NUT</li></ul>
+        </div>
+        <div class="hc-toolgroup">
+          <h3 class="hc-toolgroup__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-cloud"></use></svg>Cloud &amp; workflows</h3>
+          <ul class="chip-list"><li class="chip chip--outline">AWS ParallelCluster</li><li class="chip chip--outline">AWS Batch</li><li class="chip chip--outline">Amazon S3</li><li class="chip chip--outline">Nextflow</li><li class="chip chip--outline">nf-core</li><li class="chip chip--outline">Snakemake</li></ul>
+        </div>
+      </div>
+
+      <div class="hc-standards" data-reveal-stagger=".07">
+        <div class="feature">
+          <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg></span>
+          <div><h3 class="feature__title">Infrastructure as code</h3><p class="feature__text">Every configuration lives in a Git repository you own, so a node can be rebuilt in an afternoon rather than from memory.</p></div>
+        </div>
+        <div class="feature">
+          <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span>
+          <div><h3 class="feature__title">Documented for humans</h3><p class="feature__text">Runbooks, user guides and architecture notes written in plain English, for the administrator who joins after us.</p></div>
+        </div>
+        <div class="feature">
+          <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg></span>
+          <div><h3 class="feature__title">Pipeline-aware</h3><p class="feature__text">We test the cluster with the Nextflow and Snakemake pipelines you actually run, not with synthetic benchmarks alone.</p></div>
+        </div>
+      </div>
+
+      <div class="notice mt-4 hc-founder-note" data-reveal>
+        <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-server"></use></svg>
+        <p class="mb-0"><strong>Hands-on, not theoretical.</strong> Our founder, Justice Ohene Amofa, works as a bioinformatician who writes SLURM-ready genomics pipelines and has run analyses on shared HPC systems, including Lengau and the WSU Grid, and on Tesla V100 GPUs. We design clusters from the user's side of the terminal. <a href="/about.html#founder">Meet the founder</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLE ENGAGEMENT ================================================== -->
+  <section class="section" id="example" aria-labelledby="example-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Illustrative example</p>
+        <h2 id="example-title" data-reveal>What a typical cluster project looks like.</h2>
+        <p class="lead" data-reveal>A composite scenario to show how the stages fit together. It is not a client case study.</p>
+      </div>
+
+      <article class="hc-case" data-reveal>
+        <header class="hc-case__head">
+          <div>
+            <span class="chip chip--gold chip--mono">Illustrative example</span>
+            <h3 class="hc-case__title">A regional public health lab outgrows two workstations</h3>
+          </div>
+          <ul class="hc-case__facts">
+            <li><span>Throughput</span><strong>~100 bacterial isolates a week</strong></li>
+            <li><span>Next year</span><strong>wastewater metagenomics</strong></li>
+            <li><span>Timeline</span><strong>~10 weeks, plus delivery</strong></li>
+          </ul>
+        </header>
+        <div class="hc-case__grid">
+          <div class="hc-case__col">
+            <h4 class="hc-case__label"><span>01</span>Starting point</h4>
+            <p>The lab analyses its isolates on two workstations. Runs collide, results sit on external drives, and last year a failed disk cost a month of assemblies. A new grant allows a hardware purchase, but nobody on staff has built a cluster before.</p>
+          </div>
+          <div class="hc-case__col">
+            <h4 class="hc-case__label"><span>02</span>What we would do</h4>
+            <ol class="hc-case__steps">
+              <li><strong>Weeks 1–2.</strong> Profile real nf-core runs, measure memory peaks, log room temperature and check the UPS.</li>
+              <li><strong>Week 3.</strong> Design a head node and two 64-core compute nodes on ZFS storage, sized for next year's metagenomics, with an off-site backup. Compare five-year costs against AWS-only and hybrid options.</li>
+              <li><strong>Weeks 5–9.</strong> Once the hardware arrives: build, configure SLURM and Apptainer, port the lab's pipelines, add Grafana dashboards and UPS-triggered shutdown.</li>
+              <li><strong>Week 10.</strong> Two days of administrator training for two staff, plus runbooks and the maintenance calendar.</li>
+            </ol>
+          </div>
+          <div class="hc-case__col hc-case__col--end">
+            <h4 class="hc-case__label"><span>03</span>What the team ends up with</h4>
+            <ul class="checklist">
+              <li>A cluster its own staff administer</li>
+              <li>Pipelines that run identically on every node</li>
+              <li>Nightly backups with a tested restore</li>
+              <li>A capacity plan for the next three years</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ ================================================================= -->
+  <section class="section section--mist" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="split split--top split--wide-right">
+        <div>
+          <p class="eyebrow" data-reveal>FAQ</p>
+          <h2 id="faq-title" data-reveal>Questions we hear about compute.</h2>
+          <p class="lead" data-reveal>Something else on your mind? Ask us directly. A short call often saves weeks of guessing.</p>
+          <a class="link-arrow mt-2" href="/contact.html?topic=hpc-cloud" data-reveal>Ask a question </a>
+        </div>
+        <div class="faq" data-reveal>
+          <details open>
+            <summary>Should we buy a cluster or use the cloud?</summary>
+            <div><p>It depends on your workload's shape. Steady, predictable work with data that must stay local usually favours on-premises hardware. Spiky workloads, short projects or teams with no administrator often favour the cloud. Many institutions land on a hybrid. We model the options with full cost of ownership, including power, cooling, staff time and data egress, and you make the call.</p></div>
+          </details>
+          <details>
+            <summary>Can you work with hardware we already have?</summary>
+            <div><p>Yes, and it is often the best first step. We audit what you own, rebuild what is worth keeping, consolidate older servers into a small cluster where that makes sense, and tell you honestly what to retire.</p></div>
+          </details>
+          <details>
+            <summary>Do you sell hardware?</summary>
+            <div><p>Our advice is vendor-neutral. We write specifications you can take to any supplier, help you compare quotes like for like, and check deliveries against the design. You buy through your own procurement process.</p></div>
+          </details>
+          <details>
+            <summary>Do you need to be on site?</summary>
+            <div><p>Assessment interviews, design, configuration and most of the build can happen remotely over secure access. Physical installation, racking and cabling need hands on site: ours, travelling from Accra, or your IT team working through a checklist with us on a call.</p></div>
+          </details>
+          <details>
+            <summary>How do you handle access to our systems and data?</summary>
+            <div><p>We work under named, logged accounts that you control and can revoke at any time. We do not copy data off your systems unless we have agreed it in writing, and we are happy to sign your confidentiality and data-processing agreements.</p></div>
+          </details>
+          <details>
+            <summary>Which Linux distribution and scheduler do you recommend?</summary>
+            <div><p>Usually Rocky Linux or AlmaLinux for long, stable support, or Ubuntu LTS where your team already knows it. We use SLURM as the scheduler because it is open source, widely used in research and supported out of the box by Nextflow and Snakemake. If you already run PBS or SGE, we can work with it.</p></div>
+          </details>
+          <details>
+            <summary>What happens after handover?</summary>
+            <div><p>Your team runs the cluster, with runbooks and a maintenance calendar to lean on. If you want a safety net, our <a href="/services/training-support.html#support-plans">technical support plans</a> cover monitoring reviews, patch windows and troubleshooting calls.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED ============================================================= -->
+  <section class="section" id="related" aria-labelledby="related-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Related services</p>
+          <h2 id="related-title" data-reveal>Compute is one part of the journey.</h2>
+        </div>
+        <p class="lead" data-reveal>Clusters pay off when the pipelines, the analysis and the people around them are ready too.</p>
+      </div>
+      <div class="grid grid--3 grid--fixed" data-reveal-stagger=".07">
+        <a class="pillar" href="/services/pipelines.html">
+          <div class="pillar__top"><span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg></span><span class="pillar__num">04</span></div>
+          <h3 class="pillar__title">Pipeline &amp; Resource Development</h3>
+          <p class="pillar__text">Containerised Nextflow and Snakemake pipelines with profiles for your new cluster and for the cloud.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+        <a class="pillar" href="/services/bioinformatics.html">
+          <div class="pillar__top"><span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span><span class="pillar__num">02</span></div>
+          <h3 class="pillar__title">Bioinformatics &amp; Research Support</h3>
+          <p class="pillar__text">End-to-end NGS analysis, from WGS and metagenomics to AMR profiling and phylogenetics.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+        <a class="pillar" href="/services/training-support.html">
+          <div class="pillar__top"><span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span class="pillar__num">07</span></div>
+          <h3 class="pillar__title">Training &amp; Ongoing Technical Support</h3>
+          <p class="pillar__text">HPC for researchers, Linux and SLURM training, and support plans for the team that runs your cluster.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA ================================================================= -->
+  <section class="section section--flush-top" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band" data-reveal="zoom">
+        <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+        <img class="cta-band__mark" src="/assets/img/mark-dark.svg" alt="" width="420" height="420" loading="lazy">
+        <div class="cta-band__grid">
+          <div>
+            <p class="eyebrow">Plan your compute</p>
+            <h2 id="cta-title">Let's size it to your science.</h2>
+            <p class="lead">Tell us your sequencing throughput, what you run today and what keeps breaking. We'll reply within two working days with questions, a first view of the options and a clear next step.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--gold btn--lg" href="/contact.html?topic=hpc-cloud">Start a project </a>
+            <a class="btn btn--ghost btn--lg" href="mailto:justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg>justiceoheneamofa@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @footer:start -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Nsoroma Biotech home">
+          <img class="brand__mark" src="/assets/img/mark-dark.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__word"><span class="brand__name">NSOROMA</span><span class="brand__sub">BIOTECH</span></span>
+        </a>
+        <p class="footer__tagline">Scientific Intelligence. Digital Innovation.</p>
+        <p>An African-led scientific technology partner. Like the star that guides navigators, we guide labs and research teams from raw biological and chemical data to reproducible workflows, custom software and lasting in-house capacity.</p>
+        <div class="footer__contact">
+          <a href="mailto:justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg>justiceoheneamofa@gmail.com</a>
+          <span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-map-pin"></use></svg>Accra, Ghana · working worldwide</span>
+          <a href="/contact.html#book"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-calendar"></use></svg>Book a discovery call</a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/NsoromaBiotech" aria-label="Nsoroma Biotech on GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-github"></use></svg></a>
+          <a href="mailto:justiceoheneamofa@gmail.com" aria-label="Email justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer__heading">Services</h2>
+        <ul class="footer__links">
+          <li><a href="/services/strategic-consulting.html">Strategic Consulting</a></li>
+          <li><a href="/services/bioinformatics.html">Bioinformatics &amp; Research</a></li>
+          <li><a href="/services/cheminformatics.html">Cheminformatics &amp; Structural Biology</a></li>
+          <li><a href="/services/pipelines.html">Pipelines &amp; Resources</a></li>
+          <li><a href="/services/software-ai.html">Software, AI &amp; Data</a></li>
+          <li><a href="/services/hpc-cloud.html">HPC &amp; Cloud</a></li>
+          <li><a href="/services/training-support.html">Training &amp; Support</a></li>
+          <li><a href="/services.html">All services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Solutions</h2>
+        <ul class="footer__links">
+          <li><a href="/solutions/public-health.html">Public health labs</a></li>
+          <li><a href="/solutions/research-academia.html">Research &amp; academia</a></li>
+          <li><a href="/solutions/pharma-biotech.html">Pharma &amp; biotech R&amp;D</a></li>
+          <li><a href="/solutions/health-tech.html">Health-tech &amp; startups</a></li>
+        </ul>
+        <h2 class="footer__heading footer__heading--gap">Platforms</h2>
+        <ul class="footer__links">
+          <li><a href="/platforms/fluxlab.html">FluxLab</a></li>
+          <li><a href="/platforms/genoflow.html">GenoFlow</a></li>
+          <li><a href="/platforms/academy.html">Nsoroma Academy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Resources</h2>
+        <ul class="footer__links">
+          <li><a href="/insights.html">Insights</a></li>
+          <li><a href="/assessment.html">Readiness assessment</a></li>
+          <li><a href="/open-science.html">Open science &amp; tools</a></li>
+          <li><a href="/research.html">Research &amp; publications</a></li>
+          <li><a href="/glossary.html">Glossary</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Company</h2>
+        <ul class="footer__links">
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/how-we-work.html">How we work</a></li>
+          <li><a href="/partners.html">Partner with us</a></li>
+          <li><a href="/careers.html">Careers &amp; associates</a></li>
+          <li><a href="/brand.html">Brand &amp; press kit</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__art-credit">Illustrations by <a href="https://storyset.com/">Storyset</a> · Photography via <a href="https://www.pexels.com/">Pexels</a> &amp; <a href="https://unsplash.com/">Unsplash</a> · <a href="/credits.html">Asset credits</a></p>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Nsoroma Biotech. All rights reserved. · Rigorous · Computational · African-led · Collaborative · Trusted</span>
+      <ul>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__word" aria-hidden="true">NSOROMA</div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-up"></use></svg></button>
+
+<!-- @footer:end -->
+<script src="/assets/js/pages/hpc-cloud.js" defer></script>
+</body>
+</html>

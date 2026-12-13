@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GenoFlow · Nsoroma Biotech</title><meta name="description" content="A pathogen genomics workflow platform in development, building on practical cholera-analysis pipelines such as Cholegen."><!-- @head:start -->
+<link rel="canonical" href="https://nsoromabiotech.github.io/platforms/genoflow.html">
+<meta name="theme-color" content="#0B2D58">
+<meta name="author" content="Nsoroma Biotech">
+<meta property="og:site_name" content="Nsoroma Biotech">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GenoFlow · Nsoroma Biotech">
+<meta property="og:description" content="A pathogen genomics workflow platform in development, building on practical cholera-analysis pipelines such as Cholegen.">
+<meta property="og:url" content="https://nsoromabiotech.github.io/platforms/genoflow.html">
+<meta property="og:image" content="https://nsoromabiotech.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GenoFlow · Nsoroma Biotech">
+<meta name="twitter:description" content="A pathogen genomics workflow platform in development, building on practical cholera-analysis pipelines such as Cholegen.">
+<meta name="twitter:image" content="https://nsoromabiotech.github.io/assets/img/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css?v=fa9b6ef945e9636b1edba9fa">
+<link rel="stylesheet" href="/assets/css/pages/experience.css?v=fa9b6ef945e9636b1edba9fa">
+<link rel="stylesheet" href="/assets/css/pages/visuals.css?v=fa9b6ef945e9636b1edba9fa">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/js/main.js?v=e3ae75f2b81dc811" defer></script>
+<script src="/assets/js/pages/experience.js?v=e3ae75f2b81dc811" defer></script>
+
+<!-- @head:end --></head><body data-section="platforms" class="page-genoflow"><!-- @header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Nsoroma Biotech home">
+      <img class="brand__mark brand__mark--dark" src="/assets/img/mark-dark.svg" alt="" width="40" height="40">
+      <img class="brand__mark brand__mark--light" src="/assets/img/mark.svg" alt="" width="40" height="40">
+      <span class="brand__word"><span class="brand__name">NSOROMA</span><span class="brand__sub">BIOTECH</span></span>
+    </a>
+    <button class="search-trigger search-trigger--mobile" type="button" data-palette-open aria-label="Search the site"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg class="icon icon--menu" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"></use></svg>
+      <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#i-close"></use></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="services">Services <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu">
+            <div class="menu__grid">
+              <a class="menu__link" href="/services/strategic-consulting.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-compass"></use></svg></span><span><span class="menu__title">Strategic Consulting</span><span class="menu__desc">Roadmaps, funding strategy &amp; capacity building</span></span></a>
+              <a class="menu__link" href="/services/bioinformatics.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span><span><span class="menu__title">Bioinformatics &amp; Research Support</span><span class="menu__desc">NGS analysis, pathogen genomics &amp; thesis support</span></span></a>
+              <a class="menu__link" href="/services/cheminformatics.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-molecule"></use></svg></span><span><span class="menu__title">Cheminformatics &amp; Structural Biology</span><span class="menu__desc">AlphaFold, docking, DFT &amp; target discovery</span></span></a>
+              <a class="menu__link" href="/services/pipelines.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg></span><span><span class="menu__title">Pipeline &amp; Resource Development</span><span class="menu__desc">Nextflow, Snakemake, containers &amp; SOPs</span></span></a>
+              <a class="menu__link" href="/services/software-ai.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-ai-chip"></use></svg></span><span><span class="menu__title">Scientific Software, AI &amp; Data</span><span class="menu__desc">LIMS, web &amp; mobile apps, ML and LLMs</span></span></a>
+              <a class="menu__link" href="/services/hpc-cloud.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-server"></use></svg></span><span><span class="menu__title">HPC &amp; Cloud Infrastructure</span><span class="menu__desc">Clusters, schedulers, GPUs &amp; cloud migration</span></span></a>
+              <a class="menu__link" href="/services/training-support.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span><span class="menu__title">Training &amp; Technical Support</span><span class="menu__desc">Bootcamps, workshops &amp; support plans</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Seven pillars, one partner.</span><a class="link-arrow" href="/services.html">All services </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="solutions">Solutions <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow">
+            <div class="menu__grid">
+              <a class="menu__link" href="/solutions/public-health.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-heart-pulse"></use></svg></span><span><span class="menu__title">Public health laboratories</span><span class="menu__desc">Surveillance-ready genomics, owned by your team</span></span></a>
+              <a class="menu__link" href="/solutions/research-academia.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span><span class="menu__title">Research &amp; academia</span><span class="menu__desc">Theses, grants, papers and research computing</span></span></a>
+              <a class="menu__link" href="/solutions/pharma-biotech.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-pill"></use></svg></span><span><span class="menu__title">Pharma &amp; biotech R&amp;D</span><span class="menu__desc">From target to ranked shortlist, faster</span></span></a>
+              <a class="menu__link" href="/solutions/health-tech.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-rocket"></use></svg></span><span><span class="menu__title">Health-tech &amp; startups</span><span class="menu__desc">Scientific software that survives real labs</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Solutions by organisation.</span><a class="link-arrow" href="/solutions.html">All solutions </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link is-current" type="button" aria-expanded="false" data-nav="platforms">Platforms <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow">
+            <div class="menu__grid">
+              <a class="menu__link" href="/platforms/fluxlab.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg></span><span><span class="menu__title">FluxLab</span><span class="menu__desc">Lab inventory, sample tracking &amp; management</span></span></a>
+              <a class="menu__link" href="/platforms/genoflow.html" aria-current="page"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span><span><span class="menu__title">GenoFlow</span><span class="menu__desc">Automated pathogen genomics &amp; surveillance</span></span></a>
+              <a class="menu__link" href="/platforms/academy.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span><span><span class="menu__title">Nsoroma Academy</span><span class="menu__desc">Cohort-based &amp; bespoke training portal</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Built from real lab work.</span><a class="link-arrow" href="/platforms.html">All platforms </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="resources">Resources <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--right">
+            <div class="menu__grid">
+              <a class="menu__link" href="/insights.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span><span><span class="menu__title">Insights</span><span class="menu__desc">Field notes on reproducible science</span></span></a>
+              <a class="menu__link" href="/assessment.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-radar"></use></svg></span><span><span class="menu__title">Readiness assessment</span><span class="menu__desc">Score your genomics capacity in 5 minutes</span></span></a>
+              <a class="menu__link" href="/open-science.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg></span><span><span class="menu__title">Open science &amp; tools</span><span class="menu__desc">Pipelines and tools we share openly</span></span></a>
+              <a class="menu__link" href="/research.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span><span><span class="menu__title">Research &amp; publications</span><span class="menu__desc">Peer-reviewed work and talks</span></span></a>
+              <a class="menu__link" href="/glossary.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-text"></use></svg></span><span><span class="menu__title">Glossary</span><span class="menu__desc">Bioinformatics terms, explained plainly</span></span></a>
+              <a class="menu__link" href="/faq.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-help"></use></svg></span><span><span class="menu__title">FAQ</span><span class="menu__desc">Answers before you ask</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Learn, assess, explore.</span><a class="link-arrow" href="/insights.html">Latest insights </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="company">Company <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow menu--right">
+            <div class="menu__grid">
+              <a class="menu__link" href="/about.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-nexus"></use></svg></span><span><span class="menu__title">About Nsoroma</span><span class="menu__desc">Our story, mission and founder</span></span></a>
+              <a class="menu__link" href="/how-we-work.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-map"></use></svg></span><span><span class="menu__title">How we work</span><span class="menu__desc">Method, engagement models, standards</span></span></a>
+              <a class="menu__link" href="/partners.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-handshake"></use></svg></span><span><span class="menu__title">Partner with us</span><span class="menu__desc">Design partners, consortia &amp; grants</span></span></a>
+              <a class="menu__link" href="/careers.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-briefcase"></use></svg></span><span><span class="menu__title">Careers &amp; associates</span><span class="menu__desc">Join the constellation</span></span></a>
+              <a class="menu__link" href="/brand.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-star"></use></svg></span><span><span class="menu__title">Brand &amp; press</span><span class="menu__desc">Logos, colours and boilerplate</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Based in Accra, working worldwide.</span><a class="link-arrow" href="/contact.html">Contact us </a></div>
+          </div>
+        </li>
+      </ul>
+      <div class="nav__actions">
+        <button class="search-trigger" type="button" data-palette-open aria-label="Search the site"><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg>Search <kbd data-palette-kbd>⌘K</kbd></button>
+        <a class="btn btn--gold btn--sm" href="/contact.html">Start a project </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- @header:end -->
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+<canvas class="page-hero__canvas" data-constellation="drift" aria-hidden="true">
+</canvas>
+<div class="container">
+<nav aria-label="Breadcrumb">
+<ol class="breadcrumb">
+<li>
+<a href="/">Home</a>
+</li>
+<li>
+<a href="/platforms.html">Platforms</a>
+</li>
+<li aria-current="page">GenoFlow</li>
+</ol>
+</nav>
+<div class="page-hero__grid">
+<div>
+<p class="eyebrow">GenoFlow</p>
+<h1 id="page-title">From sequence to <span class="text-gradient">surveillance insight.</span>
+</h1>
+<p class="lead">A pathogen genomics workflow platform in development, building on practical cholera-analysis pipelines such as Cholegen.</p>
+<div class="page-hero__actions">
+<a class="btn btn--gold" href="/contact.html?topic=genoflow">Become a design partner</a>
+<a class="btn btn--ghost" href="#preview">Explore the preview</a>
+</div>
+</div>
+<div class="product-emblem">
+<svg class="icon" aria-hidden="true">
+<use href="/assets/img/icons.svg#i-activity">
+</use>
+</svg>
+<strong>GenoFlow</strong>
+<span>by Nsoroma Biotech</span>
+<span class="chip chip--gold">In development</span>
+</div>
+</div>
+</div>
+</section>
+<section class="section ">
+<div class="container">
+<div class="notice notice--gold">
+<strong>Development preview.</strong> These are proposed workflows and interface concepts. Product access, features, hosting options and launch dates are not yet committed. Talk to us about your requirements.</div>
+<div class="section-head">
+<p class="eyebrow">Built around the real work</p>
+<h2>A focused platform. A connected workflow.</h2>
+</div>
+<div class="grid grid--3">
+<article class="card card--hover">
+<span class="card__icon">
+<svg class="icon" aria-hidden="true">
+<use href="/assets/img/icons.svg#i-activity">
+</use>
+</svg>
+</span>
+<h3>Run consistently</h3>
+<p>Versioned workflows, containerised tools and recorded reference databases.</p>
+</article>
+<article class="card card--hover">
+<span class="card__icon">
+<svg class="icon" aria-hidden="true">
+<use href="/assets/img/icons.svg#i-activity">
+</use>
+</svg>
+</span>
+<h3>Review quality</h3>
+<p>A visible checkpoint for read, assembly and metadata quality before interpretation.</p>
+</article>
+<article class="card card--hover">
+<span class="card__icon">
+<svg class="icon" aria-hidden="true">
+<use href="/assets/img/icons.svg#i-activity">
+</use>
+</svg>
+</span>
+<h3>Explain the result</h3>
+<p>Reports that bring analysis outputs, metadata and provenance together.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section section--mist" id="preview">
+<div class="container">
+<div class="section-head">
+<p class="eyebrow">Explore the concept</p>
+<h2>A little less abstract.</h2>
+<p class="lead">Interact with this browser-only preview using illustrative data. This is not an operational product account.</p>
+</div>
+<div class="studio-window">
+<div class="studio-window__bar">
+<span class="studio-window__dots" aria-hidden="true">● ● ●</span>
+<span>GenoFlow / concept preview</span>
+<span class="demo-label">Illustrative preview</span>
+</div>
+<div class="studio-window__body">
+<div class="demo-top">
+<div>
+<p class="eyebrow">GenoFlow / run preview</p>
+<h3>A workflow you can follow.</h3>
+</div>
+<span class="chip chip--green">Synthetic data</span>
+</div>
+<p>Explore a simulated analysis. This preview uses no uploaded files or compute infrastructure.</p>
+<ol class="demo-run">
+<li data-run-step>Input &amp; metadata checks <span>Ready</span>
+</li>
+<li data-run-step>Read quality control <span>Ready</span>
+</li>
+<li data-run-step>Assembly &amp; annotation <span>Ready</span>
+</li>
+<li data-run-step>AMR &amp; phylogeny <span>Ready</span>
+</li>
+<li data-run-step>Report &amp; provenance <span>Ready</span>
+</li>
+</ol>
+<button class="btn btn--primary" type="button" data-simulate-run>Simulate a workflow</button>
+<p class="small muted" data-run-status role="status">Ready to explore the proposed workflow.</p>
+<div class="genoflow-report" data-demo-report hidden aria-labelledby="demo-report-title">
+<div class="demo-top">
+<div>
+<p class="eyebrow">Illustrative report</p>
+<h3 id="demo-report-title">A traceable result, ready for review.</h3>
+</div>
+<span class="chip chip--gold">Synthetic example</span>
+</div>
+<div class="report-grid">
+<figure class="report-tree">
+<svg viewBox="0 0 420 240" role="img" aria-label="Illustrative branching diagram with four synthetic sample labels. This is not an inferred phylogeny.">
+<g fill="none" stroke="#8ca7cc" stroke-width="2">
+<path d="M30 120H80V65H150M80 120V185H150M150 65V35H265M150 65V95H265M150 185V155H265M150 185V215H265"/>
+</g>
+<g fill="#2563eb">
+<circle cx="265" cy="35" r="5"/>
+<circle cx="265" cy="95" r="5"/>
+</g>
+<g fill="#16a765">
+<circle cx="265" cy="155" r="5"/>
+<circle cx="265" cy="215" r="5"/>
+</g>
+<g fill="#0b2d58" font-family="Inter,Arial,sans-serif" font-size="14">
+<text x="280" y="40">DEMO-001</text>
+<text x="280" y="100">DEMO-002</text>
+<text x="280" y="160">DEMO-003</text>
+<text x="280" y="220">DEMO-004</text>
+</g>
+</svg>
+<figcaption>Illustrative branching only; no biological inference is made.</figcaption>
+</figure>
+<div class="report-provenance">
+<h4>A record behind the result</h4>
+<dl>
+<dt>Inputs</dt>
+<dd>Four synthetic sample identifiers</dd>
+<dt>Workflow</dt>
+<dd>Concept preview v0.1</dd>
+<dt>Environment</dt>
+<dd>Browser demonstration</dd>
+<dt>Scientific analysis</dt>
+<dd>None performed</dd>
+</dl>
+</div>
+</div>
+<div class="cluster">
+<button class="btn btn--primary" type="button" data-download-demo-report>Download example run record</button>
+<a class="btn btn--light" href="/services/pipelines.html">Explore reproducible workflows</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section ">
+<div class="container">
+<div class="split">
+<div>
+<div class="section-head">
+<p class="eyebrow">Shape what gets built</p>
+<h2>Your lab can help set the priorities.</h2>
+</div>
+<p>Design partners help us understand the workflow before features are committed. We discuss the problem, review a prototype together and agree whether a scoped pilot makes sense.</p>
+</div>
+<div>
+<ul class="checklist">
+<li>A discovery conversation about the current workflow</li>
+<li>A review of data access and hosting requirements</li>
+<li>Feedback on proposed screens and priorities</li>
+<li>A separately agreed scope for any pilot</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="section section--flush-top">
+<div class="container">
+<div class="cta-band">
+<div>
+<p class="eyebrow">Let’s build what comes next</p>
+<h2>Build around the way your team works.</h2>
+<p class="lead">Tell us what you want to achieve, where you are starting, and what is getting in the way.</p>
+<div class="cluster">
+<a class="btn btn--gold" href="/contact.html?topic=genoflow">Start a conversation</a>
+<a class="btn btn--ghost" href="/how-we-work.html">Explore our approach</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- @footer:start -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Nsoroma Biotech home">
+          <img class="brand__mark" src="/assets/img/mark-dark.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__word"><span class="brand__name">NSOROMA</span><span class="brand__sub">BIOTECH</span></span>
+        </a>
+        <p class="footer__tagline">Scientific Intelligence. Digital Innovation.</p>
+        <p>An African-led scientific technology partner. Like the star that guides navigators, we guide labs and research teams from raw biological and chemical data to reproducible workflows, custom software and lasting in-house capacity.</p>
+        <div class="footer__contact">
+          <a href="mailto:justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg>justiceoheneamofa@gmail.com</a>
+          <span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-map-pin"></use></svg>Accra, Ghana · working worldwide</span>
+          <a href="/contact.html#book"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-calendar"></use></svg>Book a discovery call</a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/NsoromaBiotech" aria-label="Nsoroma Biotech on GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-github"></use></svg></a>
+          <a href="mailto:justiceoheneamofa@gmail.com" aria-label="Email justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer__heading">Services</h2>
+        <ul class="footer__links">
+          <li><a href="/services/strategic-consulting.html">Strategic Consulting</a></li>
+          <li><a href="/services/bioinformatics.html">Bioinformatics &amp; Research</a></li>
+          <li><a href="/services/cheminformatics.html">Cheminformatics &amp; Structural Biology</a></li>
+          <li><a href="/services/pipelines.html">Pipelines &amp; Resources</a></li>
+          <li><a href="/services/software-ai.html">Software, AI &amp; Data</a></li>
+          <li><a href="/services/hpc-cloud.html">HPC &amp; Cloud</a></li>
+          <li><a href="/services/training-support.html">Training &amp; Support</a></li>
+          <li><a href="/services.html">All services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Solutions</h2>
+        <ul class="footer__links">
+          <li><a href="/solutions/public-health.html">Public health labs</a></li>
+          <li><a href="/solutions/research-academia.html">Research &amp; academia</a></li>
+          <li><a href="/solutions/pharma-biotech.html">Pharma &amp; biotech R&amp;D</a></li>
+          <li><a href="/solutions/health-tech.html">Health-tech &amp; startups</a></li>
+        </ul>
+        <h2 class="footer__heading footer__heading--gap">Platforms</h2>
+        <ul class="footer__links">
+          <li><a href="/platforms/fluxlab.html">FluxLab</a></li>
+          <li><a href="/platforms/genoflow.html">GenoFlow</a></li>
+          <li><a href="/platforms/academy.html">Nsoroma Academy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Resources</h2>
+        <ul class="footer__links">
+          <li><a href="/insights.html">Insights</a></li>
+          <li><a href="/assessment.html">Readiness assessment</a></li>
+          <li><a href="/open-science.html">Open science &amp; tools</a></li>
+          <li><a href="/research.html">Research &amp; publications</a></li>
+          <li><a href="/glossary.html">Glossary</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Company</h2>
+        <ul class="footer__links">
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/how-we-work.html">How we work</a></li>
+          <li><a href="/partners.html">Partner with us</a></li>
+          <li><a href="/careers.html">Careers &amp; associates</a></li>
+          <li><a href="/brand.html">Brand &amp; press kit</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__art-credit">Illustrations by <a href="https://storyset.com/">Storyset</a> · Photography via <a href="https://www.pexels.com/">Pexels</a> &amp; <a href="https://unsplash.com/">Unsplash</a> · <a href="/credits.html">Asset credits</a></p>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Nsoroma Biotech. All rights reserved. · Rigorous · Computational · African-led · Collaborative · Trusted</span>
+      <ul>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__word" aria-hidden="true">NSOROMA</div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-up"></use></svg></button>
+
+<!-- @footer:end --></body></html>

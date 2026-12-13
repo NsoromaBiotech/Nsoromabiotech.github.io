@@ -1,0 +1,123 @@
+/* Service 03: Cheminformatics & Structural Biology (body.page-cheminformatics) */
+
+/* ---- Hero visual: molecular scaffold in orbit ---- */
+.page-cheminformatics .hero-viz { position: relative; width: min(100%, 430px); margin-inline: auto; padding: 1.2rem 1.4rem 1.1rem; border-radius: var(--radius-xl); background: rgba(10, 34, 70, .42); border: 1px solid rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 30px 70px rgba(4, 20, 43, .45); }
+.page-cheminformatics .hero-viz__glow { position: absolute; inset: 16% 18%; border-radius: 50%; background: var(--grad-ribbon); opacity: .2; filter: blur(48px); pointer-events: none; }
+.page-cheminformatics .molecule { position: relative; width: 100%; height: auto; overflow: visible; }
+.page-cheminformatics .molecule__orbits ellipse { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 1.2; stroke-dasharray: 4 9; transform-box: fill-box; transform-origin: center; animation: molSpin 48s linear infinite; }
+.page-cheminformatics .molecule__orbit--2 { stroke: rgba(110, 161, 255, .22); animation-duration: 72s; animation-direction: reverse; }
+.page-cheminformatics .molecule__bonds path { fill: none; stroke: rgba(226, 236, 255, .78); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.page-cheminformatics .molecule__bond--inner { stroke: rgba(110, 161, 255, .75) !important; stroke-width: 2 !important; }
+.page-cheminformatics .molecule__atoms circle { fill: #e9f1ff; }
+.page-cheminformatics .atom--o { fill: var(--gold-400); }
+.page-cheminformatics .atom--n { fill: #6ea1ff; }
+.page-cheminformatics .atom--s { fill: #3be08a; }
+.page-cheminformatics .molecule__spin { transform-box: fill-box; transform-origin: 200px 170px; animation: molSpin 16s linear infinite; }
+.page-cheminformatics .molecule__electron { fill: var(--gold-400); filter: drop-shadow(0 0 7px rgba(255, 210, 74, .9)); }
+@keyframes molSpin { to { transform: rotate(360deg); } }
+.page-cheminformatics .hero-viz__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin: .8rem 0 0; padding-top: .8rem; border-top: 1px solid rgba(255, 255, 255, .12); font: 500 .68rem var(--font-mono); letter-spacing: .03em; color: rgba(200, 216, 244, .72); }
+@media (max-width: 999px) { .page-cheminformatics .hero-viz { width: min(100%, 360px); margin-top: .5rem; } }
+
+/* ---- Overview ---- */
+.page-cheminformatics .situations { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: .9rem; }
+.page-cheminformatics .situations li { display: flex; gap: .9rem; align-items: flex-start; padding: .95rem 1.1rem; border-radius: var(--radius); background: var(--mist); border: 1px solid transparent; transition: border-color .3s var(--ease), background-color .3s var(--ease); }
+.page-cheminformatics .situations li:hover { background: #fff; border-color: var(--slate-200); box-shadow: var(--shadow-sm); }
+.page-cheminformatics .situations .icon { width: 20px; height: 20px; margin-top: .25rem; flex: none; color: var(--blue-600); }
+.page-cheminformatics .situations li:nth-child(3n+2) .icon { color: var(--green-700); }
+.page-cheminformatics .situations li:nth-child(3n+3) .icon { color: var(--gold-600); }
+.page-cheminformatics .situations span { font-size: .96rem; }
+.page-cheminformatics .answer-card { position: relative; box-shadow: var(--shadow); border-color: transparent; }
+.page-cheminformatics .answer-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--grad-ribbon); }
+@media (min-width: 960px) { .page-cheminformatics .answer-card { position: sticky; top: calc(var(--header-h) + 24px); } }
+
+/* ---- Signature: workflow chain + docked pocket ---- */
+.page-cheminformatics .flow__chain { width: 100%; justify-content: center; gap: .35rem; margin-bottom: 2.5rem; }
+.page-cheminformatics .flow__chain .tabs__tab { gap: .6rem; padding: .7rem 1rem; font-size: .88rem; }
+.page-cheminformatics .flow__num { font: 500 .7rem var(--font-mono); letter-spacing: .06em; color: var(--gold-400); opacity: .85; }
+.page-cheminformatics .flow__chain .tabs__tab[aria-selected="true"] .flow__num { color: rgba(255, 255, 255, .8); }
+@media (max-width: 760px) {
+  .page-cheminformatics .flow__chain { flex-direction: column; align-items: stretch; border-radius: var(--radius-lg); }
+  .page-cheminformatics .flow__chain .tabs__tab { justify-content: flex-start; }
+}
+
+.page-cheminformatics .dock-grid { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 1000px) { .page-cheminformatics .dock-grid { grid-template-columns: .95fr 1.05fr; gap: 3.5rem; } }
+
+.page-cheminformatics .dock { margin: 0; }
+.page-cheminformatics .dock__svg { width: 100%; max-width: 480px; margin-inline: auto; height: auto; overflow: visible; }
+.page-cheminformatics .dock figcaption { margin-top: 1rem; text-align: center; font-size: .78rem; line-height: 1.5; color: var(--muted); }
+.page-cheminformatics .dock__body { stroke: rgba(110, 161, 255, .45); stroke-width: 1.5; }
+.page-cheminformatics .dock__pocket { animation: pocketPulse 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pocketPulse { 0%, 100% { opacity: .65; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+.page-cheminformatics .dock__helix { fill: none; stroke: #6ea1ff; stroke-width: 11; stroke-linecap: round; opacity: .75; }
+.page-cheminformatics .dock__helix--2 { stroke: #3be08a; opacity: .6; }
+.page-cheminformatics .dock__loop { fill: none; stroke: rgba(226, 236, 255, .45); stroke-width: 3; stroke-linecap: round; }
+.page-cheminformatics .dock__sheet { fill: rgba(255, 210, 74, .55); stroke: rgba(255, 210, 74, .8); stroke-width: 1.5; stroke-linejoin: round; }
+.page-cheminformatics .dock__residues circle { fill: rgba(226, 236, 255, .9); }
+.page-cheminformatics .dock__bonds line { stroke: var(--gold-400); stroke-width: 2; stroke-dasharray: 3 5; stroke-linecap: round; animation: hbondFlow 2.4s linear infinite; }
+@keyframes hbondFlow { to { stroke-dashoffset: -16; } }
+.page-cheminformatics .dock__ligand { transform-box: fill-box; transform-origin: center; animation: ligandFloat 7s ease-in-out infinite; }
+@keyframes ligandFloat { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -5px); } }
+.page-cheminformatics .dock__ligand-bonds path { fill: none; stroke: #ffffff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.page-cheminformatics .dock__bond--inner { stroke: rgba(110, 161, 255, .9) !important; stroke-width: 1.8 !important; }
+.page-cheminformatics .dock__ligand-atoms circle { fill: #fff; }
+.page-cheminformatics .dock__ligand-atoms .atom--n { fill: #6ea1ff; }
+.page-cheminformatics .dock__ligand-atoms .atom--o { fill: var(--gold-400); }
+
+.page-cheminformatics .flow__panels { min-height: 22rem; }
+.page-cheminformatics .flow-panel { padding: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem); border-radius: var(--radius-lg); background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .11); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.page-cheminformatics .flow-panel h3 { color: #fff; margin-bottom: .7rem; }
+.page-cheminformatics .flow-panel p { margin: 0; }
+.page-cheminformatics .flow-panel__out { margin-top: 1.4rem !important; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, .12); font-size: .9rem; color: rgba(226, 236, 255, .75); }
+.page-cheminformatics .flow-panel__out strong { color: var(--gold-400); }
+
+/* ---- DFT block ---- */
+.page-cheminformatics .dft-card { padding: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem); border-radius: var(--radius-xl); background: var(--grad-mist); border: 1px solid var(--slate-200); box-shadow: var(--shadow-sm); }
+.page-cheminformatics .dft-card .eyebrow { color: var(--slate-500); margin-bottom: 1.3rem; }
+.page-cheminformatics .spec { margin: 0 0 1.4rem; display: grid; gap: .85rem; }
+.page-cheminformatics .spec > div { display: grid; gap: .15rem; padding-bottom: .85rem; border-bottom: 1px dashed var(--slate-300); }
+.page-cheminformatics .spec > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.page-cheminformatics .spec dt { font: 500 .72rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--blue-600); }
+.page-cheminformatics .spec dd { margin: 0; font-size: .95rem; color: var(--slate-700); }
+@media (min-width: 960px) { .page-cheminformatics .dft-card { position: sticky; top: calc(var(--header-h) + 24px); } }
+
+/* ---- Target discovery cross-link ---- */
+.page-cheminformatics .cross-link { display: grid; gap: 1.2rem; align-items: center; margin-top: 2rem; padding: 1.5rem 1.8rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--slate-200); box-shadow: var(--shadow-sm); }
+@media (min-width: 820px) { .page-cheminformatics .cross-link { grid-template-columns: auto 1fr auto; gap: 1.6rem; } }
+.page-cheminformatics .cross-link > .icon { width: 42px; height: 42px; padding: 9px; border-radius: 13px; background: var(--blue-50); color: var(--blue-600); }
+.page-cheminformatics .cross-link p { margin: 0; font-size: .97rem; color: var(--slate-700); }
+
+/* ---- Honest limits ---- */
+.page-cheminformatics .limits { padding: clamp(1.8rem, 1.2rem + 2.4vw, 3rem); border-radius: var(--radius-xl); border: 1px solid var(--slate-200); background: #fff; box-shadow: var(--shadow); }
+.page-cheminformatics .limits .section-head { margin-bottom: 2rem; max-width: none; }
+.page-cheminformatics .limits__grid { display: grid; gap: 2rem; }
+@media (min-width: 760px) { .page-cheminformatics .limits__grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+.page-cheminformatics .limits__grid h3 { margin-bottom: 1.1rem; }
+.page-cheminformatics .crosslist { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.page-cheminformatics .crosslist li { position: relative; padding-left: 2rem; }
+.page-cheminformatics .crosslist li::before { content: ""; position: absolute; left: 0; top: .2em; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #fdecea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b42318' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 62% no-repeat; }
+.page-cheminformatics .limits__note { margin: 2rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+
+/* ---- Tools cloud ---- */
+.page-cheminformatics .tool-cloud { display: grid; gap: 1rem; }
+@media (min-width: 800px) { .page-cheminformatics .tool-cloud { grid-template-columns: 1fr 1fr; gap: 1.25rem; } }
+.page-cheminformatics .tool-group { padding: 1.4rem 1.5rem 1.5rem; border-radius: var(--radius-lg); background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .1); }
+.page-cheminformatics .tool-group__title { font: 500 .72rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--blue-200); margin: 0 0 1rem; }
+.page-cheminformatics .tool-cloud__foot { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; font-size: .92rem; color: var(--muted); }
+
+/* ---- Example engagement ---- */
+.page-cheminformatics .example__brief { padding: 1.2rem 1.4rem; border-radius: var(--radius); background: var(--gold-50); border: 1px solid rgba(244, 180, 0, .3); color: var(--navy-800); font-size: .98rem; }
+.page-cheminformatics .example__card { box-shadow: var(--shadow-lg); }
+.page-cheminformatics .example__card .eyebrow { color: var(--gold-400); margin-bottom: 1rem; }
+.page-cheminformatics .example__card hr { margin: 1.5rem 0 1.1rem; }
+@media (min-width: 960px) { .page-cheminformatics .example__card { position: sticky; top: calc(var(--header-h) + 24px); } }
+
+.page-cheminformatics #who .card__title { font-size: 1.06rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-cheminformatics .molecule__orbits ellipse,
+  .page-cheminformatics .molecule__spin,
+  .page-cheminformatics .dock__ligand,
+  .page-cheminformatics .dock__pocket,
+  .page-cheminformatics .dock__bonds line { animation: none; }
+}

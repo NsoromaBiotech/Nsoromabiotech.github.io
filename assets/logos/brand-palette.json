@@ -1,0 +1,18 @@
+{
+  "primary_identity": {
+    "deep_navy": "#0B2D58",
+    "royal_blue": "#2563EB",
+    "radiant_gold": "#F4B400",
+    "scientific_emerald": "#22C55E",
+    "soft_mist": "#F3F4F6"
+  },
+  "scientific_flow_extension": {
+    "deep_navy": "#102A43",
+    "scientific_green": "#16A765",
+    "bright_yellow": "#F5D928",
+    "warm_orange": "#FF8A24",
+    "coral_red": "#F04438",
+    "pure_white": "#FFFFFF"
+  },
+  "notes": "The supplied logo board defines the primary identity. The extension records the additional colours specified in the creative brief."
+}

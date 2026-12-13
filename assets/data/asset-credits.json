@@ -1,0 +1,63 @@
+{
+  "reviewed": "2026-12-13",
+  "assets": [
+    {
+      "file": "assets/img/editorial/researcher.jpg",
+      "title": "Scientist in a laboratory",
+      "creator": "cottonbro studio",
+      "source": "https://www.pexels.com/photo/6208938/",
+      "download": "https://images.pexels.com/photos/6208938/pexels-photo-6208938.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "changes": "Downloaded at 1200px; displayed with responsive cropping. Illustrative stock photography, not a Nsoroma employee or client."
+    },
+    {
+      "file": "assets/img/editorial/chemistry.jpg",
+      "title": "Laboratory chemistry",
+      "creator": "Pavel Danilyuk",
+      "source": "https://www.pexels.com/photo/8443078/",
+      "download": "https://images.pexels.com/photos/8443078/pexels-photo-8443078.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "changes": "Downloaded at 900px; displayed with responsive cropping. Illustrative stock photography."
+    },
+    {
+      "file": "assets/img/editorial/laboratory.jpg",
+      "title": "Laboratory instrumentation",
+      "creator": "Unsplash contributor",
+      "source": "https://images.unsplash.com/photo-1579154204601-01588f351e67",
+      "license": "https://unsplash.com/license",
+      "changes": "Downloaded at 1000px; displayed with responsive cropping. The laboratory does not represent a Nsoroma facility."
+    },
+    {
+      "file": "assets/img/illustrations/science.svg",
+      "title": "Science / Amico",
+      "creator": "Storyset by Freepik",
+      "source": "https://storyset.com/illustration/science/amico",
+      "license": "https://storyset.com/terms",
+      "changes": "Primary accent changed to #16A765; clipPath case normalised where present. Required Storyset attribution appears in the site footer and alongside illustration features."
+    },
+    {
+      "file": "assets/img/illustrations/programming.svg",
+      "title": "Programming / Amico",
+      "creator": "Storyset by Freepik",
+      "source": "https://storyset.com/illustration/programming/amico",
+      "license": "https://storyset.com/terms",
+      "changes": "Primary accent changed to #2563EB; clipPath case normalised where present. Required Storyset attribution appears in the site footer and alongside illustration features."
+    },
+    {
+      "file": "assets/img/illustrations/server.svg",
+      "title": "Server Status / Amico",
+      "creator": "Storyset by Freepik",
+      "source": "https://storyset.com/illustration/server-status/amico",
+      "license": "https://storyset.com/terms",
+      "changes": "Primary accent changed to #1B4D8C; clipPath case normalised where present. Required Storyset attribution appears in the site footer and alongside illustration features."
+    },
+    {
+      "file": "assets/img/illustrations/teaching.svg",
+      "title": "Teaching / Amico",
+      "creator": "Storyset by Freepik",
+      "source": "https://storyset.com/illustration/teaching/amico",
+      "license": "https://storyset.com/terms",
+      "changes": "Primary accent changed to #F4B400; clipPath case normalised where present. Required Storyset attribution appears in the site footer and alongside illustration features."
+    }
+  ]
+}

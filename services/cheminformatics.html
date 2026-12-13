@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheminformatics &amp; Structural Biology · Nsoroma Biotech</title>
+<meta name="description" content="Protein structure prediction with AlphaFold and ColabFold, molecular docking and virtual screening, DFT modelling and early drug and vaccine target discovery.">
+<meta name="keywords" content="cheminformatics, structural biology, AlphaFold, ColabFold, molecular docking, AutoDock Vina, virtual screening, DFT, Gaussian, quantum chemistry, GROMACS, molecular dynamics, RDKit, drug discovery, vaccine target">
+<!-- @head:start -->
+<link rel="canonical" href="https://nsoromabiotech.github.io/services/cheminformatics.html">
+<meta name="theme-color" content="#0B2D58">
+<meta name="author" content="Nsoroma Biotech">
+<meta property="og:site_name" content="Nsoroma Biotech">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cheminformatics &amp; Structural Biology · Nsoroma Biotech">
+<meta property="og:description" content="Protein structure prediction with AlphaFold and ColabFold, molecular docking and virtual screening, DFT modelling and early drug and vaccine target discovery.">
+<meta property="og:url" content="https://nsoromabiotech.github.io/services/cheminformatics.html">
+<meta property="og:image" content="https://nsoromabiotech.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cheminformatics &amp; Structural Biology · Nsoroma Biotech">
+<meta name="twitter:description" content="Protein structure prediction with AlphaFold and ColabFold, molecular docking and virtual screening, DFT modelling and early drug and vaccine target discovery.">
+<meta name="twitter:image" content="https://nsoromabiotech.github.io/assets/img/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css?v=fa9b6ef945e9636b1edba9fa">
+<link rel="stylesheet" href="/assets/css/pages/experience.css?v=fa9b6ef945e9636b1edba9fa">
+<link rel="stylesheet" href="/assets/css/pages/visuals.css?v=fa9b6ef945e9636b1edba9fa">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/js/main.js?v=e3ae75f2b81dc811" defer></script>
+<script src="/assets/js/pages/experience.js?v=e3ae75f2b81dc811" defer></script>
+
+<!-- @head:end -->
+<link rel="stylesheet" href="/assets/css/pages/cheminformatics.css">
+</head>
+<body data-section="services" class="page-cheminformatics">
+<!-- @header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Nsoroma Biotech home">
+      <img class="brand__mark brand__mark--dark" src="/assets/img/mark-dark.svg" alt="" width="40" height="40">
+      <img class="brand__mark brand__mark--light" src="/assets/img/mark.svg" alt="" width="40" height="40">
+      <span class="brand__word"><span class="brand__name">NSOROMA</span><span class="brand__sub">BIOTECH</span></span>
+    </a>
+    <button class="search-trigger search-trigger--mobile" type="button" data-palette-open aria-label="Search the site"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg class="icon icon--menu" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"></use></svg>
+      <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#i-close"></use></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li class="nav__item has-menu">
+          <button class="nav__link is-current" type="button" aria-expanded="false" data-nav="services">Services <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu">
+            <div class="menu__grid">
+              <a class="menu__link" href="/services/strategic-consulting.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-compass"></use></svg></span><span><span class="menu__title">Strategic Consulting</span><span class="menu__desc">Roadmaps, funding strategy &amp; capacity building</span></span></a>
+              <a class="menu__link" href="/services/bioinformatics.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span><span><span class="menu__title">Bioinformatics &amp; Research Support</span><span class="menu__desc">NGS analysis, pathogen genomics &amp; thesis support</span></span></a>
+              <a class="menu__link" href="/services/cheminformatics.html" aria-current="page"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-molecule"></use></svg></span><span><span class="menu__title">Cheminformatics &amp; Structural Biology</span><span class="menu__desc">AlphaFold, docking, DFT &amp; target discovery</span></span></a>
+              <a class="menu__link" href="/services/pipelines.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg></span><span><span class="menu__title">Pipeline &amp; Resource Development</span><span class="menu__desc">Nextflow, Snakemake, containers &amp; SOPs</span></span></a>
+              <a class="menu__link" href="/services/software-ai.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-ai-chip"></use></svg></span><span><span class="menu__title">Scientific Software, AI &amp; Data</span><span class="menu__desc">LIMS, web &amp; mobile apps, ML and LLMs</span></span></a>
+              <a class="menu__link" href="/services/hpc-cloud.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-server"></use></svg></span><span><span class="menu__title">HPC &amp; Cloud Infrastructure</span><span class="menu__desc">Clusters, schedulers, GPUs &amp; cloud migration</span></span></a>
+              <a class="menu__link" href="/services/training-support.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span><span class="menu__title">Training &amp; Technical Support</span><span class="menu__desc">Bootcamps, workshops &amp; support plans</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Seven pillars, one partner.</span><a class="link-arrow" href="/services.html">All services </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="solutions">Solutions <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow">
+            <div class="menu__grid">
+              <a class="menu__link" href="/solutions/public-health.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-heart-pulse"></use></svg></span><span><span class="menu__title">Public health laboratories</span><span class="menu__desc">Surveillance-ready genomics, owned by your team</span></span></a>
+              <a class="menu__link" href="/solutions/research-academia.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span><span class="menu__title">Research &amp; academia</span><span class="menu__desc">Theses, grants, papers and research computing</span></span></a>
+              <a class="menu__link" href="/solutions/pharma-biotech.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-pill"></use></svg></span><span><span class="menu__title">Pharma &amp; biotech R&amp;D</span><span class="menu__desc">From target to ranked shortlist, faster</span></span></a>
+              <a class="menu__link" href="/solutions/health-tech.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-rocket"></use></svg></span><span><span class="menu__title">Health-tech &amp; startups</span><span class="menu__desc">Scientific software that survives real labs</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Solutions by organisation.</span><a class="link-arrow" href="/solutions.html">All solutions </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="platforms">Platforms <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow">
+            <div class="menu__grid">
+              <a class="menu__link" href="/platforms/fluxlab.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg></span><span><span class="menu__title">FluxLab</span><span class="menu__desc">Lab inventory, sample tracking &amp; management</span></span></a>
+              <a class="menu__link" href="/platforms/genoflow.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span><span><span class="menu__title">GenoFlow</span><span class="menu__desc">Automated pathogen genomics &amp; surveillance</span></span></a>
+              <a class="menu__link" href="/platforms/academy.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span><span><span class="menu__title">Nsoroma Academy</span><span class="menu__desc">Cohort-based &amp; bespoke training portal</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Built from real lab work.</span><a class="link-arrow" href="/platforms.html">All platforms </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="resources">Resources <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--right">
+            <div class="menu__grid">
+              <a class="menu__link" href="/insights.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span><span><span class="menu__title">Insights</span><span class="menu__desc">Field notes on reproducible science</span></span></a>
+              <a class="menu__link" href="/assessment.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-radar"></use></svg></span><span><span class="menu__title">Readiness assessment</span><span class="menu__desc">Score your genomics capacity in 5 minutes</span></span></a>
+              <a class="menu__link" href="/open-science.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg></span><span><span class="menu__title">Open science &amp; tools</span><span class="menu__desc">Pipelines and tools we share openly</span></span></a>
+              <a class="menu__link" href="/research.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span><span><span class="menu__title">Research &amp; publications</span><span class="menu__desc">Peer-reviewed work and talks</span></span></a>
+              <a class="menu__link" href="/glossary.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-text"></use></svg></span><span><span class="menu__title">Glossary</span><span class="menu__desc">Bioinformatics terms, explained plainly</span></span></a>
+              <a class="menu__link" href="/faq.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-help"></use></svg></span><span><span class="menu__title">FAQ</span><span class="menu__desc">Answers before you ask</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Learn, assess, explore.</span><a class="link-arrow" href="/insights.html">Latest insights </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="company">Company <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow menu--right">
+            <div class="menu__grid">
+              <a class="menu__link" href="/about.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-nexus"></use></svg></span><span><span class="menu__title">About Nsoroma</span><span class="menu__desc">Our story, mission and founder</span></span></a>
+              <a class="menu__link" href="/how-we-work.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-map"></use></svg></span><span><span class="menu__title">How we work</span><span class="menu__desc">Method, engagement models, standards</span></span></a>
+              <a class="menu__link" href="/partners.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-handshake"></use></svg></span><span><span class="menu__title">Partner with us</span><span class="menu__desc">Design partners, consortia &amp; grants</span></span></a>
+              <a class="menu__link" href="/careers.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-briefcase"></use></svg></span><span><span class="menu__title">Careers &amp; associates</span><span class="menu__desc">Join the constellation</span></span></a>
+              <a class="menu__link" href="/brand.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-star"></use></svg></span><span><span class="menu__title">Brand &amp; press</span><span class="menu__desc">Logos, colours and boilerplate</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Based in Accra, working worldwide.</span><a class="link-arrow" href="/contact.html">Contact us </a></div>
+          </div>
+        </li>
+      </ul>
+      <div class="nav__actions">
+        <button class="search-trigger" type="button" data-palette-open aria-label="Search the site"><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg>Search <kbd data-palette-kbd>⌘K</kbd></button>
+        <a class="btn btn--gold btn--sm" href="/contact.html">Start a project </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- @header:end -->
+<main id="main">
+
+  <!-- HERO ================================================================= -->
+  <section class="page-hero" aria-labelledby="page-title">
+    <canvas class="page-hero__canvas" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/services.html">Services</a></li>
+          <li aria-current="page">Cheminformatics &amp; Structural Biology</li>
+        </ol>
+      </nav>
+      <div class="page-hero__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Service 03</p>
+          <h1 id="page-title" data-reveal data-reveal-delay=".08">From target to a <span class="text-gradient">shortlist worth testing.</span></h1>
+          <p class="lead" data-reveal data-reveal-delay=".16">Structure prediction, pocket analysis, docking, quantum chemistry and molecular dynamics for teams deciding where to spend bench time and budget. We model carefully, state plainly what each number can and cannot support, and hand over the structures, the scripts and the reasoning behind every ranking.</p>
+          <div class="page-hero__actions" data-reveal data-reveal-delay=".24">
+            <a class="btn btn--gold btn--lg" href="/contact.html?topic=cheminformatics">Start a project </a>
+            <a class="btn btn--ghost btn--lg" href="#approach">See the approach</a>
+          </div>
+          <ul class="chip-list page-hero__meta" data-reveal data-reveal-delay=".3">
+            <li class="chip chip--mono">AlphaFold</li>
+            <li class="chip chip--mono">Docking</li>
+            <li class="chip chip--mono">Virtual screening</li>
+            <li class="chip chip--mono">DFT</li>
+            <li class="chip chip--mono">MD</li>
+            <li class="chip chip--mono">Target discovery</li>
+          </ul>
+        </div>
+
+        <div class="hero-viz" data-reveal="zoom" data-reveal-delay=".2" aria-hidden="true">
+          <div class="hero-viz__glow"></div>
+          <svg class="molecule" viewBox="0 0 400 340" role="presentation" focusable="false">
+            <g class="molecule__orbits">
+              <ellipse cx="200" cy="170" rx="150" ry="118"></ellipse>
+              <ellipse class="molecule__orbit--2" cx="200" cy="170" rx="118" ry="150"></ellipse>
+            </g>
+            <g class="molecule__bonds">
+              <path d="M160 124 L120 147 L120 193 L160 216 L200 193 L200 147 Z"></path>
+              <path d="M200 147 L240 124 L280 147 L280 193 L240 216 L200 193"></path>
+              <path class="molecule__bond--inner" d="M156 132 L128 148"></path>
+              <path class="molecule__bond--inner" d="M128 190 L156 206"></path>
+              <path class="molecule__bond--inner" d="M196 155 L196 185"></path>
+              <path class="molecule__bond--inner" d="M244 132 L272 148"></path>
+              <path class="molecule__bond--inner" d="M272 190 L244 206"></path>
+              <path d="M160 124 L160 86"></path>
+              <path d="M280 147 L318 126"></path>
+              <path d="M240 216 L240 254"></path>
+            </g>
+            <g class="molecule__atoms">
+              <circle cx="160" cy="124" r="7"></circle>
+              <circle cx="120" cy="147" r="7"></circle>
+              <circle cx="120" cy="193" r="7"></circle>
+              <circle cx="160" cy="216" r="7"></circle>
+              <circle cx="200" cy="193" r="7"></circle>
+              <circle cx="200" cy="147" r="7"></circle>
+              <circle cx="240" cy="124" r="7"></circle>
+              <circle cx="280" cy="147" r="7"></circle>
+              <circle cx="280" cy="193" r="7"></circle>
+              <circle cx="240" cy="216" r="7"></circle>
+              <circle class="atom--o" cx="160" cy="86" r="9"></circle>
+              <circle class="atom--n" cx="318" cy="126" r="9"></circle>
+              <circle class="atom--s" cx="240" cy="254" r="9"></circle>
+            </g>
+            <g class="molecule__spin">
+              <circle class="molecule__electron" cx="350" cy="170" r="5"></circle>
+            </g>
+          </svg>
+          <p class="hero-viz__cap"><span>target.pdb</span><span>ligand.sdf</span><span>vina --exhaustiveness 16</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW ============================================================== -->
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="container">
+      <div class="split split--wide-left split--top">
+        <div>
+          <p class="eyebrow" data-reveal>The challenge</p>
+          <h2 id="overview-title" data-reveal>Bench time is the scarce resource.</h2>
+          <p class="lead" data-reveal>Computation is cheap next to synthesis, assays and animal work. The problem is that it is also easy to do badly, and a confident-looking score can send a laboratory down a six-month road for nothing. These are the situations teams bring to us.</p>
+          <ul class="situations" data-reveal-stagger=".06">
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-target"></use></svg><span>There is a promising target and no experimental structure, and nobody is sure whether a predicted model is good enough to dock against.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-flask"></use></svg><span>A natural-product or in-house library has been sitting in a spreadsheet for years, with no way to decide which compounds to test first.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chart"></use></svg><span>A docking run has produced a ranked list and nobody can say how much of the ranking is signal.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-atom"></use></svg><span>A mechanism or stability question needs quantum chemistry, and the group has the licence but not the time.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg><span>A reviewer has asked for validation, controls and interaction analysis that were never planned for.</span></li>
+          </ul>
+        </div>
+
+        <div class="answer-card card" data-reveal="right">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-molecule"></use></svg></span>
+          <h3 class="card__title">How we work on it</h3>
+          <p class="card__text">We treat computational chemistry as hypothesis generation with controls, not as a verdict. The aim is a short, defensible list your chemists and biologists are glad to test.</p>
+          <ul class="checklist mt-3">
+            <li>Model quality assessed before use: pLDDT, PAE, geometry checks and a comparison with any experimental structure available</li>
+            <li>Binding site chosen on evidence, with the grid box, protonation states and preparation recorded</li>
+            <li>Controls in every screen: redocking of known ligands where they exist, decoys, and repeat runs</li>
+            <li>Rankings reported with their uncertainty, and never translated into affinity claims</li>
+            <li>Every structure, pose, input file and script handed over, ready to rerun or submit</li>
+          </ul>
+          <p class="small muted mt-3">All computational results are prioritisation for experimental work. They do not replace it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES ========================================================== -->
+  <section class="section section--mist" id="deliverables" aria-labelledby="deliverables-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>What we deliver</p>
+          <h2 id="deliverables-title" data-reveal>Six strands of <span class="text-gradient">structure-led work.</span></h2>
+        </div>
+        <p class="lead" data-reveal>Commission one strand or a full campaign from target to shortlist. Everything below is delivered as files you can open and scripts you can rerun, not screenshots.</p>
+      </div>
+
+      <div class="grid grid--3 grid--fixed" data-reveal-stagger=".07">
+        <div class="card card--ribbon">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-atom"></use></svg></span>
+          <h3 class="card__title">Protein structure prediction</h3>
+          <p class="card__text">Models for targets with no solved structure, built with AlphaFold or ColabFold and judged before they are used for anything else.</p>
+          <ul class="card__list">
+            <li>Predicted models with per-residue pLDDT and PAE plots, and a written confidence assessment by region</li>
+            <li>Geometry and stereochemistry validation, with problem regions flagged rather than hidden</li>
+            <li>Superposition against experimental homologues where they exist, with RMSD reported</li>
+          </ul>
+        </div>
+
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-eye"></use></svg></span>
+          <h3 class="card__title">Pocket detection &amp; site selection</h3>
+          <p class="card__text">Finding the sites worth targeting, and saying honestly how confident the choice is before a screen consumes compute.</p>
+          <ul class="card__list">
+            <li>Candidate pockets from fpocket or CASTp, ranked with volume, enclosure and residue composition</li>
+            <li>Conservation and known-site comparison across homologues and the literature</li>
+            <li>A prepared receptor with protonation states, missing atoms and the docking box documented</li>
+          </ul>
+        </div>
+
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-sliders"></use></svg></span>
+          <h3 class="card__title">Docking &amp; virtual screening</h3>
+          <p class="card__text">From a focused set of analogues to libraries of hundreds of thousands of compounds, run with controls that make the ranking interpretable.</p>
+          <ul class="card__list">
+            <li>Prepared ligand libraries: protonation at the stated pH, tautomers, stereoisomers and 3D conformers</li>
+            <li>AutoDock Vina campaigns with redocking controls, repeat runs and pose clustering</li>
+            <li>Interaction profiles per pose, listing hydrogen bonds, hydrophobic contacts and salt bridges</li>
+          </ul>
+        </div>
+
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-flask"></use></svg></span>
+          <h3 class="card__title">Ligand design &amp; cheminformatics</h3>
+          <p class="card__text">The chemistry around the screen: curating libraries, computing properties and working through analogue series with your medicinal chemists.</p>
+          <ul class="card__list">
+            <li>Library curation and standardisation in RDKit and Open Babel, with duplicates, salts and invalid structures resolved</li>
+            <li>Physicochemical descriptors and filtering rules you choose, applied transparently and reversibly</li>
+            <li>Similarity, scaffold and clustering analyses to keep a shortlist chemically diverse</li>
+          </ul>
+        </div>
+
+        <div class="card card--ribbon">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span>
+          <h3 class="card__title">Molecular dynamics &amp; stability</h3>
+          <p class="card__text">Where a static pose is not enough, GROMACS simulations test whether a complex holds together and how the pocket actually behaves.</p>
+          <ul class="card__list">
+            <li>Prepared systems with force field, solvation, ions and equilibration protocol documented</li>
+            <li>RMSD, RMSF, radius of gyration, hydrogen-bond occupancy and contact analysis over the trajectory</li>
+            <li>Trajectories and analysis notebooks delivered, with run length and its limitations stated</li>
+          </ul>
+        </div>
+
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-presentation"></use></svg></span>
+          <h3 class="card__title">Visualisation, figures &amp; reporting</h3>
+          <p class="card__text">The part that decides whether anyone acts on the work: clear figures and a report your committee, reviewers or funders can follow.</p>
+          <ul class="card__list">
+            <li>Publication-quality renders from PyMOL or ChimeraX, with session files so you can re-render later</li>
+            <li>Two-dimensional interaction diagrams and annotated pocket views for each shortlisted compound</li>
+            <li>A written report covering methods, controls, results and the limits of the conclusions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE: POCKET + WORKFLOW ========================================== -->
+  <section class="section section--dark" id="workflow" aria-labelledby="workflow-title">
+    <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>The campaign, stage by stage</p>
+        <h2 id="workflow-title" data-reveal>Target to ranked shortlist, <span class="text-gradient">with the reasoning shown.</span></h2>
+        <p class="lead mx-auto" data-reveal>Six stages, each with its own decision to make and its own way of being wrong. Select a stage to see what we run, what we check and what comes out.</p>
+      </div>
+
+      <div class="flow" data-tabs data-reveal>
+        <div class="tabs__list flow__chain" role="tablist" aria-label="Choose a workflow stage">
+          <button class="tabs__tab" role="tab" id="tab-target" aria-controls="panel-target" aria-selected="true"><span class="flow__num">01</span>Target</button>
+          <button class="tabs__tab" role="tab" id="tab-structure" aria-controls="panel-structure" aria-selected="false"><span class="flow__num">02</span>Structure</button>
+          <button class="tabs__tab" role="tab" id="tab-pocket" aria-controls="panel-pocket" aria-selected="false"><span class="flow__num">03</span>Pocket detection</button>
+          <button class="tabs__tab" role="tab" id="tab-screen" aria-controls="panel-screen" aria-selected="false"><span class="flow__num">04</span>Virtual screening</button>
+          <button class="tabs__tab" role="tab" id="tab-refine" aria-controls="panel-refine" aria-selected="false"><span class="flow__num">05</span>Refinement &amp; DFT</button>
+          <button class="tabs__tab" role="tab" id="tab-shortlist" aria-controls="panel-shortlist" aria-selected="false"><span class="flow__num">06</span>Shortlist &amp; report</button>
+        </div>
+
+      <div class="dock-grid">
+        <figure class="dock">
+          <svg class="dock__svg" viewBox="0 0 480 400" role="img" aria-labelledby="dock-title dock-desc">
+            <title id="dock-title">A ligand docked in a protein binding pocket</title>
+            <desc id="dock-desc">Stylised illustration: a protein body drawn with helix and sheet ribbons, a concave binding pocket on the right, and a small ring-shaped ligand sitting in the pocket with three dashed hydrogen-bond contacts to pocket residues.</desc>
+            <defs>
+              <radialGradient id="pocketGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#3be08a" stop-opacity=".55"></stop>
+                <stop offset="60%" stop-color="#2563eb" stop-opacity=".18"></stop>
+                <stop offset="100%" stop-color="#2563eb" stop-opacity="0"></stop>
+              </radialGradient>
+              <linearGradient id="proteinFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6ea1ff" stop-opacity=".16"></stop>
+                <stop offset="100%" stop-color="#3be08a" stop-opacity=".08"></stop>
+              </linearGradient>
+            </defs>
+
+            <path class="dock__body" fill="url(#proteinFill)" d="M70 60 C140 20 300 20 360 70 C410 110 400 150 345 175 C300 195 290 225 340 250 C400 280 405 330 340 360 C260 395 120 390 70 340 C25 295 30 110 70 60 Z"></path>
+            <ellipse class="dock__pocket" cx="344" cy="212" rx="62" ry="52" fill="url(#pocketGlow)"></ellipse>
+
+            <g class="dock__ribbons">
+              <path class="dock__helix" d="M96 128 c14 -26 32 -26 46 0 c14 26 32 26 46 0 c14 -26 32 -26 46 0"></path>
+              <path class="dock__helix dock__helix--2" d="M108 236 c14 -24 32 -24 46 0 c14 24 32 24 46 0 c14 -24 32 -24 46 0"></path>
+              <path class="dock__loop" d="M234 128 C280 110 300 140 282 168 C266 192 230 196 214 214"></path>
+              <path class="dock__loop" d="M246 236 C286 254 300 288 268 312"></path>
+              <polygon class="dock__sheet" points="104,300 206,300 206,288 240,308 206,328 206,316 104,316"></polygon>
+            </g>
+
+            <g class="dock__residues">
+              <circle cx="305" cy="192" r="5"></circle>
+              <circle cx="293" cy="218" r="5"></circle>
+              <circle cx="320" cy="243" r="5"></circle>
+            </g>
+
+            <g class="dock__bonds">
+              <line x1="326" y1="200" x2="305" y2="192"></line>
+              <line x1="326" y1="224" x2="293" y2="218"></line>
+              <line x1="348" y1="259" x2="320" y2="243"></line>
+            </g>
+
+            <g class="dock__ligand">
+              <g class="dock__ligand-bonds">
+                <path d="M326 200 L348 189 L370 200 L370 224 L348 235 L326 224 Z"></path>
+                <path d="M370 200 L392 188"></path>
+                <path d="M348 235 L348 259"></path>
+                <path class="dock__bond--inner" d="M332 205 L348 197"></path>
+                <path class="dock__bond--inner" d="M364 205 L364 219"></path>
+                <path class="dock__bond--inner" d="M348 227 L332 219"></path>
+              </g>
+              <g class="dock__ligand-atoms">
+                <circle cx="326" cy="200" r="6"></circle>
+                <circle cx="348" cy="189" r="6"></circle>
+                <circle cx="370" cy="200" r="6"></circle>
+                <circle cx="370" cy="224" r="6"></circle>
+                <circle cx="348" cy="235" r="6"></circle>
+                <circle cx="326" cy="224" r="6"></circle>
+                <circle class="atom--n" cx="392" cy="188" r="8"></circle>
+                <circle class="atom--o" cx="348" cy="259" r="8"></circle>
+              </g>
+            </g>
+          </svg>
+          <figcaption>Illustrative view of a predicted pocket with a docked ligand and three hydrogen-bond contacts. Not a real structure or result.</figcaption>
+        </figure>
+
+        <div class="flow__panels">
+          <div class="tabs__panel flow-panel" role="tabpanel" id="panel-target" aria-labelledby="tab-target">
+            <h3 class="h4">Define the target and the question</h3>
+            <p>We start with biology, not software. Which protein, which organism, which isoform, and what would a useful hit actually do? We gather sequences and any experimental structures, review what is already known about ligands and binding sites, and agree the success criteria for the campaign before compute is spent.</p>
+            <ul class="chip-list mt-3"><li class="chip chip--mono">UniProt</li><li class="chip chip--mono">PDB</li><li class="chip chip--mono">ChEMBL</li><li class="chip chip--mono">Literature review</li></ul>
+            <p class="flow-panel__out"><strong>Out:</strong> a one-page target definition with sequences, known ligands, prior art and the criteria a shortlist must meet.</p>
+          </div>
+
+          <div class="tabs__panel flow-panel" role="tabpanel" id="panel-structure" aria-labelledby="tab-structure" hidden>
+            <h3 class="h4">Get a structure you can trust</h3>
+            <p>Where an experimental structure exists we use it and repair what is missing. Where none exists we predict with AlphaFold or ColabFold, then judge the model: per-residue pLDDT, PAE for domain placement, and geometry validation. Low-confidence loops are treated as low-confidence loops. If the pocket region is poorly resolved, we say so before any docking begins rather than after.</p>
+            <ul class="chip-list mt-3"><li class="chip chip--mono">AlphaFold</li><li class="chip chip--mono">ColabFold</li><li class="chip chip--mono">MolProbity</li><li class="chip chip--mono">PyMOL</li><li class="chip chip--mono">ChimeraX</li></ul>
+            <p class="flow-panel__out"><strong>Out:</strong> a prepared receptor structure with a written confidence assessment, region by region.</p>
+          </div>
+
+          <div class="tabs__panel flow-panel" role="tabpanel" id="panel-pocket" aria-labelledby="tab-pocket" hidden>
+            <h3 class="h4">Find and justify the binding site</h3>
+            <p>Pocket detection proposes candidates; evidence chooses between them. We score cavities by volume, enclosure and residue composition, check conservation across homologues, and compare with sites where ligands are already known to bind. The chosen site, the grid box dimensions, the protonation states and every preparation decision are recorded so the screen can be repeated exactly.</p>
+            <ul class="chip-list mt-3"><li class="chip chip--mono">fpocket</li><li class="chip chip--mono">CASTp</li><li class="chip chip--mono">AutoDock Tools</li><li class="chip chip--mono">PropKa</li></ul>
+            <p class="flow-panel__out"><strong>Out:</strong> a defined, justified binding site and a reproducible receptor preparation.</p>
+          </div>
+
+          <div class="tabs__panel flow-panel" role="tabpanel" id="panel-screen" aria-labelledby="tab-screen" hidden>
+            <h3 class="h4">Screen with controls, not just scores</h3>
+            <p>Ligands are standardised, protonated at the stated pH and expanded into tautomers, stereoisomers and conformers before anything is docked. We run AutoDock Vina with repeat runs and pose clustering, and we include controls: redocking of a known ligand where one exists, and decoys to see whether the scoring function separates anything at all. A screen that cannot recover a known binder is reported as such.</p>
+            <ul class="chip-list mt-3"><li class="chip chip--mono">AutoDock Vina</li><li class="chip chip--mono">RDKit</li><li class="chip chip--mono">Open Babel</li><li class="chip chip--mono">Schrödinger Suite</li><li class="chip chip--mono">PLIP</li></ul>
+            <p class="flow-panel__out"><strong>Out:</strong> ranked poses with interaction profiles, control results and a statement of how much the ranking can bear.</p>
+          </div>
+
+          <div class="tabs__panel flow-panel" role="tabpanel" id="panel-refine" aria-labelledby="tab-refine" hidden>
+            <h3 class="h4">Refine the survivors</h3>
+            <p>The top of a docking list is a hypothesis, so we test it harder. Molecular dynamics in GROMACS shows whether a pose survives in solvent over a trajectory. Quantum-chemical calculations in Gaussian answer the questions force fields cannot: optimised geometries, interaction and reaction energies, frontier orbitals and spectroscopic properties. Only compounds that survive this stage reach the shortlist.</p>
+            <ul class="chip-list mt-3"><li class="chip chip--mono">GROMACS</li><li class="chip chip--mono">Gaussian</li><li class="chip chip--mono">Avogadro</li><li class="chip chip--mono">Spartan</li><li class="chip chip--mono">VMD</li></ul>
+            <p class="flow-panel__out"><strong>Out:</strong> trajectory and quantum-chemical evidence for a handful of candidates, with methods and basis sets documented.</p>
+          </div>
+
+          <div class="tabs__panel flow-panel" role="tabpanel" id="panel-shortlist" aria-labelledby="tab-shortlist" hidden>
+            <h3 class="h4">Hand over a shortlist and a plan</h3>
+            <p>The deliverable is a small, chemically diverse list of candidates, each with its pose, interactions, properties, supporting evidence and the reasons for doubt. Alongside it we propose the experiment that would confirm or kill each hypothesis fastest, so the handover is to your bench rather than to a folder.</p>
+            <ul class="chip-list mt-3"><li class="chip chip--mono">PyMOL</li><li class="chip chip--mono">ChimeraX</li><li class="chip chip--mono">Discovery Studio Visualizer</li><li class="chip chip--mono">Quarto</li></ul>
+            <p class="flow-panel__out"><strong>Out:</strong> ranked shortlist, figures, all input and output files, the scripts, and a suggested validation plan.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DFT =================================================================== -->
+  <section class="section" id="dft" aria-labelledby="dft-title">
+    <div class="container">
+      <div class="split split--top">
+        <div>
+          <p class="eyebrow" data-reveal>Quantum chemistry</p>
+          <h2 id="dft-title" data-reveal>DFT, for the questions force fields cannot answer.</h2>
+          <p class="lead" data-reveal>Docking treats molecules as shapes with charges. When the question is about electrons, bonds breaking and forming, or why one isomer is stable and another is not, the model has to change. Our founder's grounding in computational chemistry comes from a research internship in a university chemistry department, applying DFT to reaction mechanisms, energy profiles and molecular stability, and that work stays at the centre of this service.</p>
+          <ul class="checklist mt-3" data-reveal>
+            <li><strong>Geometry optimisation and frequency analysis</strong> to confirm that a structure is a genuine minimum and not a saddle point</li>
+            <li><strong>Reaction mechanisms and energy profiles</strong>, including transition-state searches and activation barriers</li>
+            <li><strong>Frontier molecular orbitals</strong>, HOMO and LUMO energies, gaps, and global reactivity descriptors</li>
+            <li><strong>Electrostatic potential maps and charge analysis</strong> to explain where a molecule is likely to react</li>
+            <li><strong>Spectroscopic prediction</strong>: calculated infrared, Raman, NMR and UV-visible properties to compare against your measurements</li>
+            <li><strong>Interaction energies</strong> for small complexes, with basis-set superposition error handled rather than ignored</li>
+          </ul>
+          <p class="mt-3" data-reveal>Every calculation is reported with the functional, basis set, solvation model and software version, because without those a number means nothing. Where your group holds a Gaussian or Schrödinger licence we work inside it; where it does not, we propose an open alternative and say what is lost.</p>
+        </div>
+
+        <aside data-reveal="right">
+          <div class="dft-card">
+            <p class="eyebrow eyebrow--plain">A worked specification, as we would write it</p>
+            <dl class="spec">
+              <div><dt>Method</dt><dd>DFT, hybrid functional stated per project</dd></div>
+              <div><dt>Basis set</dt><dd>Chosen for the elements present, with a larger set for single-point refinement</dd></div>
+              <div><dt>Solvation</dt><dd>Implicit continuum model, solvent named</dd></div>
+              <div><dt>Verification</dt><dd>Frequency calculation: zero imaginary frequencies for minima, exactly one for transition states</dd></div>
+              <div><dt>Reported</dt><dd>Optimised coordinates, energies, thermochemistry, orbitals and all input files</dd></div>
+              <div><dt>Software</dt><dd>Gaussian, with Avogadro or Spartan for setup and CYLview for figures</dd></div>
+            </dl>
+            <p class="small muted">Exact functionals, basis sets and solvation models are chosen for the chemistry in front of us and written into the analysis plan before any calculation runs.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARGET DISCOVERY ====================================================== -->
+  <section class="section section--mist" id="targets" aria-labelledby="targets-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Early discovery</p>
+          <h2 id="targets-title" data-reveal>Drug and vaccine target discovery, <span class="text-gradient">grounded in genomes.</span></h2>
+        </div>
+        <p class="lead" data-reveal>This is where our two strongest pillars meet. Genomic surveillance tells you which pathogens and which variants matter locally; structural work tells you what might be done about them. Running both under one roof means the target list reflects the organisms actually circulating.</p>
+      </div>
+
+      <div class="grid grid--2" data-reveal-stagger=".08">
+        <div class="card">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-pill"></use></svg></span>
+          <h3 class="card__title">Drug target identification</h3>
+          <p class="card__text">From pathogen genomes to a prioritised list of proteins worth a screening campaign.</p>
+          <ul class="card__list">
+            <li>Comparative genomics to find proteins that are essential, conserved across circulating isolates and absent or divergent in the human host</li>
+            <li>Structural modelling of the candidates, with druggability assessed from pocket geometry rather than assumed</li>
+            <li>Resistance-aware analysis: where mutations are already known to change a binding site, they are modelled explicitly</li>
+            <li>A ranked target list with the evidence, the gaps and the experiments that would settle each case</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-shield"></use></svg></span>
+          <h3 class="card__title">Vaccine target analysis</h3>
+          <p class="card__text">Computational groundwork for immunologists, done with the caveats stated rather than buried.</p>
+          <ul class="card__list">
+            <li>Antigen selection from surface-exposed and secreted proteins, with conservation measured across your own sequence collection</li>
+            <li>Structure prediction of antigens, with surface accessibility and glycosylation sites mapped</li>
+            <li>Predicted B-cell and T-cell epitopes from established tools, reported as predictions with their known error rates and population-coverage limits</li>
+            <li>Variability analysis showing which regions drift and which hold still over time</li>
+          </ul>
+          <p class="small muted mt-3">Epitope prediction is a screening aid. Immunogenicity is decided in the laboratory and the clinic, never in silico.</p>
+        </div>
+      </div>
+
+      <div class="cross-link" data-reveal>
+        <svg class="icon icon--lg" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg>
+        <p>Target discovery usually starts with sequence data. If yours is not yet analysed, our bioinformatics pillar covers the genomics side of the same question.</p>
+        <a class="btn btn--navy" href="/services/bioinformatics.html">Bioinformatics &amp; Research Support </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITS ================================================================ -->
+  <section class="section section--tight" id="limits" aria-labelledby="limits-title">
+    <div class="container container--narrow">
+      <div class="limits">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Honest limits</p>
+          <h2 id="limits-title">What computation can and cannot tell you.</h2>
+          <p class="lead">We would rather lose a brief than oversell a model. Everything on this page produces hypotheses ranked by evidence, and hypotheses have to be tested.</p>
+        </div>
+        <div class="limits__grid" data-reveal>
+          <div>
+            <h3 class="h4">What we will say</h3>
+            <ul class="checklist">
+              <li>These compounds are the most promising starting points given this structure and these assumptions</li>
+              <li>This pose is consistent with the known interactions and survived a dynamics run</li>
+              <li>This model region is reliable, and this one is not</li>
+              <li>This screen recovered its control compound, so the ranking carries some signal</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="h4">What we will not say</h3>
+            <ul class="crosslist">
+              <li>That a docking score is a binding affinity, or that it predicts potency</li>
+              <li>That a predicted epitope will be immunogenic</li>
+              <li>That a compound is safe, selective or orally available based on descriptors alone</li>
+              <li>That any result replaces an assay, a crystal structure or a clinical study</li>
+            </ul>
+          </div>
+        </div>
+        <p class="limits__note" data-reveal>Where we are uncertain, the report says so, in the same type size as the results.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH ============================================================== -->
+  <section class="section section--mist" id="approach" aria-labelledby="approach-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>How an engagement runs</p>
+        <h2 id="approach-title" data-reveal>Four stages from brief to bench.</h2>
+        <p class="lead" data-reveal>Durations below are typical for a single target with one screening campaign. Larger libraries, several targets or long dynamics runs extend the middle stages, and the schedule is agreed before work starts.</p>
+      </div>
+
+      <ol class="steps steps--row" style="--steps:4" data-reveal-stagger=".09">
+        <li class="step">
+          <h3 class="step__title">Scope and feasibility</h3>
+          <p class="step__text">A call about the biology and the decision the results have to support, then a feasibility check: what structures exist, what the library looks like, what compute is available, and whether the question is answerable at all this way.</p>
+          <span class="step__meta">Typically 3 to 5 working days</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Structure and site</h3>
+          <p class="step__text">Structure prediction or repair, model validation, pocket detection and site selection, with the receptor preparation recorded. You see the confidence assessment and approve the binding site before screening starts.</p>
+          <span class="step__meta">Typically 1 to 3 weeks</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Screen and refine</h3>
+          <p class="step__text">Library preparation, docking with controls, pose analysis, then dynamics or quantum-chemical refinement for the survivors. Progress is reviewed at agreed checkpoints rather than at the end.</p>
+          <span class="step__meta">Typically 2 to 8 weeks</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Report and plan</h3>
+          <p class="step__text">The ranked shortlist with evidence and caveats, figures and session files, every input and output file, the scripts, and a proposed validation plan. A walkthrough session with your chemists and biologists closes the engagement.</p>
+          <span class="step__meta">Typically 1 to 2 weeks</span>
+        </li>
+      </ol>
+
+      <div class="notice mt-4" data-reveal>
+        <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-info"></use></svg>
+        <p>Screening throughput depends on the compute available. We size the campaign to your hardware or arrange cloud capacity as part of the plan, and we tell you up front what a library of a given size will cost in machine time. <a href="/services/hpc-cloud.html">See HPC and cloud infrastructure</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO ==================================================================== -->
+  <section class="section" id="who" aria-labelledby="who-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Who it is for</p>
+          <h2 id="who-title" data-reveal>Teams deciding what to make and what to test.</h2>
+        </div>
+        <p class="lead" data-reveal>The work looks different depending on where you sit. These are the four starting points we see most often.</p>
+      </div>
+
+      <div class="grid grid--4" data-reveal-stagger=".07">
+        <div class="card card--flat">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-pill"></use></svg></span>
+          <h3 class="card__title">Pharma and biotech R&amp;D</h3>
+          <p class="card__text">You need a defensible shortlist before committing synthesis and assay budget, and computational capacity that scales up and down with the programme.</p>
+          <p class="small muted mt-3"><strong>First ask:</strong> the target, the library and the decision date.</p>
+        </div>
+        <div class="card card--flat">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-flask"></use></svg></span>
+          <h3 class="card__title">Medicinal chemistry groups</h3>
+          <p class="card__text">You have a series and need structural reasoning behind the next analogues, plus quantum chemistry for the mechanism questions that come up along the way.</p>
+          <p class="small muted mt-3"><strong>First ask:</strong> the series, the assay data and what is puzzling you.</p>
+        </div>
+        <div class="card card--flat">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-leaf"></use></svg></span>
+          <h3 class="card__title">Natural-product and ethnopharmacology groups</h3>
+          <p class="card__text">You hold compounds or extracts with real traditional evidence and want a structural rationale, a prioritised test order and figures that stand up in review.</p>
+          <p class="small muted mt-3"><strong>First ask:</strong> your compound list and the activity you have observed.</p>
+        </div>
+        <div class="card card--flat">
+          <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span>
+          <h3 class="card__title">Academic labs and postgraduates</h3>
+          <p class="card__text">You need a modelling chapter done properly, with controls, validation and methods that a reviewer or an examiner will accept, and the skills to run it yourself.</p>
+          <p class="small muted mt-3"><strong>First ask:</strong> a scoping call with your supervisor present.</p>
+        </div>
+      </div>
+
+      <p class="mt-4" data-reveal><a class="link-arrow" href="/services/bioinformatics.html#research-support">Postgraduate work follows our academic integrity commitment </a></p>
+    </div>
+  </section>
+
+  <!-- TOOLS ================================================================== -->
+  <section class="section section--dark" id="tools" aria-labelledby="tools-title">
+    <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Tools &amp; standards</p>
+          <h2 id="tools-title" data-reveal>The software behind the figures.</h2>
+        </div>
+        <p class="lead" data-reveal>Tools are chosen for the question and written into the analysis plan, with versions, parameters and databases recorded in the report so the work can be repeated.</p>
+      </div>
+
+      <div class="tool-cloud" data-reveal-stagger=".06">
+        <div class="tool-group">
+          <h3 class="tool-group__title">Structure prediction &amp; validation</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">AlphaFold</li><li class="chip chip--mono">ColabFold</li><li class="chip chip--mono">SWISS-MODEL</li><li class="chip chip--mono">MolProbity</li><li class="chip chip--mono">PDB</li><li class="chip chip--mono">UniProt</li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3 class="tool-group__title">Pockets, docking &amp; screening</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">fpocket</li><li class="chip chip--mono">CASTp</li><li class="chip chip--mono">AutoDock Vina</li><li class="chip chip--mono">AutoDock Tools</li><li class="chip chip--mono">GOLD</li><li class="chip chip--mono">Schrödinger Suite</li><li class="chip chip--mono">PLIP</li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3 class="tool-group__title">Cheminformatics &amp; libraries</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">RDKit</li><li class="chip chip--mono">Open Babel</li><li class="chip chip--mono">ChEMBL</li><li class="chip chip--mono">PubChem</li><li class="chip chip--mono">ZINC</li><li class="chip chip--mono">ChemDraw</li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3 class="tool-group__title">Quantum chemistry &amp; dynamics</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">Gaussian</li><li class="chip chip--mono">Spartan</li><li class="chip chip--mono">Avogadro</li><li class="chip chip--mono">GROMACS</li><li class="chip chip--mono">VMD</li><li class="chip chip--mono">CYLview</li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3 class="tool-group__title">Visualisation &amp; figures</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">PyMOL</li><li class="chip chip--mono">ChimeraX</li><li class="chip chip--mono">Discovery Studio Visualizer</li><li class="chip chip--mono">matplotlib</li><li class="chip chip--mono">Quarto</li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3 class="tool-group__title">Scripting &amp; reproducibility</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">Python</li><li class="chip chip--mono">Bash</li><li class="chip chip--mono">Jupyter</li><li class="chip chip--mono">Nextflow</li><li class="chip chip--mono">Conda / Mamba</li><li class="chip chip--mono">Docker</li><li class="chip chip--mono">Git</li><li class="chip chip--mono">SLURM</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="tool-cloud__foot" data-reveal>Licensed packages such as Gaussian, Schrödinger Suite and GOLD are used under your institution's licence. Where you hold no licence we propose an open-source route and explain what changes. <a class="link-arrow" href="/services/hpc-cloud.html">Compute planning </a></p>
+    </div>
+  </section>
+
+  <!-- EXAMPLE ================================================================ -->
+  <section class="section" id="example" aria-labelledby="example-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Example engagement</p>
+        <h2 id="example-title" data-reveal>A screening campaign, week by week.</h2>
+        <p class="lead" data-reveal>A composite scenario written to show the shape of the work, the checkpoints and what reaches the bench at the end.</p>
+        <p data-reveal><span class="chip chip--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-info"></use></svg>Illustrative example, not a client project</span></p>
+      </div>
+
+      <div class="split split--wide-left split--top">
+        <div data-reveal>
+          <p class="example__brief"><strong>The situation.</strong> A university group has a collection of several thousand plant-derived compounds and an enzyme target from a bacterial pathogen with no solved structure. They want to know which twenty compounds to put into an assay first, and they need a modelling chapter and a figure set that will survive review.</p>
+          <ol class="timeline mt-4">
+            <li>
+              <span class="timeline__when">Week 1</span>
+              <h3 class="timeline__title">Scope and feasibility</h3>
+              <p>The target is confirmed against sequence databases and the literature, known inhibitors of homologues are collected as controls, and the compound collection is inspected. One early finding: a few hundred entries are duplicates or salts, and the structures need standardising before anything else.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Weeks 2 to 3</span>
+              <h3 class="timeline__title">Structure and validation</h3>
+              <p>Models are predicted with ColabFold and assessed by pLDDT and PAE. The catalytic domain is well resolved; two surface loops are not, and are excluded from interpretation. The model is superposed on an experimental homologue, and the agreement is reported with the structure.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Week 4</span>
+              <h3 class="timeline__title">Pocket selection</h3>
+              <p>Cavity detection proposes five pockets. Conservation analysis and the position of the catalytic residues narrow this to one, with a second kept as an alternative site. Grid boxes, protonation states and preparation steps are documented and approved before screening.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Weeks 5 to 7</span>
+              <h3 class="timeline__title">Library preparation and docking</h3>
+              <p>Compounds are standardised, protonated and expanded into conformers in RDKit and Open Babel. The library is docked with AutoDock Vina alongside known inhibitors and a decoy set. Redocking recovers the control pose, which is what makes the ranking worth reading.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Weeks 8 to 10</span>
+              <h3 class="timeline__title">Refinement</h3>
+              <p>The top candidates are clustered by scaffold so the shortlist is not twenty versions of one molecule. Short GROMACS runs test whether each pose holds in solvent, and DFT calculations in Gaussian address a reactivity question raised by one scaffold.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Week 11</span>
+              <h3 class="timeline__title">Shortlist, figures and handover</h3>
+              <p>Twenty candidates are delivered with poses, interaction diagrams, properties, supporting evidence and the reasons for doubt, plus a proposed assay order. The group reruns the docking workflow themselves in a live session before the files are transferred.</p>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="card card--dark example__card" data-reveal="right">
+          <p class="eyebrow eyebrow--plain">At the end, the group holds</p>
+          <ul class="card__list mt-0">
+            <li>A validated receptor model with a region-by-region confidence assessment</li>
+            <li>A standardised, deduplicated compound library in open formats</li>
+            <li>Docking results for the full library, with control and decoy performance reported</li>
+            <li>Twenty shortlisted candidates with poses, interactions and scaffold groupings</li>
+            <li>Dynamics trajectories and quantum-chemical outputs for the leading scaffolds</li>
+            <li>PyMOL and ChimeraX session files, figure scripts and a methods section ready to adapt</li>
+            <li>A proposed experimental validation plan, ordered by what would settle the question fastest</li>
+          </ul>
+          <hr>
+          <p class="small muted">A shortlist is a starting point for assays. Nothing in this scenario establishes activity, potency or safety, and the report says so in those words.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ==================================================================== -->
+  <section class="section section--mist" id="faq" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>Questions</p>
+        <h2 id="faq-title" data-reveal>Before you write to us.</h2>
+      </div>
+
+      <div class="faq" data-reveal>
+        <details>
+          <summary>Can you work without an experimental structure?</summary>
+          <div>
+            <p>Usually, yes. AlphaFold and ColabFold models are good enough for structure-based work on many targets, particularly well-folded globular domains. What matters is where the confidence sits: if the binding site region scores poorly on pLDDT, or the PAE shows that domains are not reliably placed relative to each other, docking into it will produce numbers without meaning. We assess the model first and tell you honestly whether to proceed, choose a different site, or invest in an experimental structure.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Does a good docking score mean a compound will work?</summary>
+          <div>
+            <p>No, and we will not write it that way. Docking scoring functions are fast approximations built to rank poses and enrich a list, not to measure binding free energy. A screen that recovers its control compounds has shown that its ranking carries signal for that target; it has still not measured affinity. Molecular dynamics and quantum-chemical refinement strengthen a hypothesis. An assay tests it. Our reports keep that distinction explicit, including in the abstract and the figure captions.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How large a library can you screen?</summary>
+          <div>
+            <p>Library size is a compute question rather than a method question. Focused sets of a few thousand compounds run comfortably on modest hardware; campaigns in the hundreds of thousands need a cluster or cloud capacity, and we size that in the plan with an estimate of machine time before you commit. If your institution has an HPC cluster we will use it, and if it does not, we can design the campaign around what is available or help you arrange capacity.</p>
+          </div>
+        </details>
+        <details>
+          <summary>We do not have a Gaussian or Schrödinger licence. Can you still help?</summary>
+          <div>
+            <p>Yes. Where your institution holds a licence we work inside it, with your administrators, and the outputs stay in your environment. Where there is no licence we build the campaign on open software such as AutoDock Vina, RDKit, Open Babel, GROMACS and open quantum-chemistry packages, and we tell you plainly what changes: which analyses become harder, which are unaffected, and where a licensed package would genuinely be worth buying for your question.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What exactly do we receive at the end?</summary>
+          <div>
+            <p>Structures and models with their validation reports, prepared receptor and ligand files, docking inputs and outputs, poses and interaction analyses, any trajectories and quantum-chemical outputs, the scripts and environment files that produced everything, publication-quality figures with their session files, and a written report covering methods, controls, results and limitations. All of it is yours. We keep no exclusive rights over structures, shortlists or code produced for you.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can you support vaccine target work?</summary>
+          <div>
+            <p>We support the computational groundwork: antigen selection from genomic data, conservation analysis across the isolates actually circulating in your setting, structure prediction with surface accessibility and glycosylation mapping, and epitope prediction using established tools. We report predicted epitopes as predictions, with the error rates and population-coverage limits of the method stated. Whether an antigen is immunogenic or protective is decided by immunological and clinical work, and we will say so in writing rather than let a figure imply otherwise.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED ================================================================ -->
+  <section class="section" id="related" aria-labelledby="related-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Related services</p>
+          <h2 id="related-title" data-reveal>Where this usually leads next.</h2>
+        </div>
+        <div class="cluster" style="justify-content:flex-end" data-reveal>
+          <a class="btn btn--ghost" href="/services.html">All seven pillars </a>
+        </div>
+      </div>
+
+      <div class="grid grid--3 grid--fixed" data-reveal-stagger=".08">
+        <a class="pillar" href="/services/bioinformatics.html">
+          <div class="pillar__top"><span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span><span class="pillar__num">02</span></div>
+          <h3 class="pillar__title">Bioinformatics &amp; Research Support</h3>
+          <p class="pillar__text">The genomics side of target discovery: WGS, amplicon, metagenomic and transcriptomic analysis, AMR profiling and phylogenetics.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+        <a class="pillar" href="/services/software-ai.html">
+          <div class="pillar__top"><span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-code"></use></svg></span><span class="pillar__num">05</span></div>
+          <h3 class="pillar__title">Scientific Software, AI &amp; Data</h3>
+          <p class="pillar__text">When a screening workflow becomes a tool: compound databases, predictive models and interfaces your chemists use without a terminal.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+        <a class="pillar" href="/services/hpc-cloud.html">
+          <div class="pillar__top"><span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-server"></use></svg></span><span class="pillar__num">06</span></div>
+          <h3 class="pillar__title">HPC &amp; Cloud Infrastructure</h3>
+          <p class="pillar__text">Screening and dynamics are compute-bound. We size, build and tune the clusters, GPUs and storage that make large campaigns practical.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA ==================================================================== -->
+  <section class="section section--flush-top" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band" data-reveal="zoom">
+        <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+        <img class="cta-band__mark" src="/assets/img/mark-dark.svg" alt="" width="420" height="420" loading="lazy">
+        <div class="cta-band__grid">
+          <div>
+            <p class="eyebrow">Let's talk</p>
+            <h2 id="cta-title">Tell us about your target.</h2>
+            <p class="lead">Send the protein, the compounds and the decision you are trying to make. We will reply within two working days with a feasibility view, including the case for not doing it computationally if that is the honest answer.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--gold btn--lg" href="/contact.html?topic=cheminformatics">Start a project </a>
+            <a class="btn btn--ghost btn--lg" href="mailto:justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg>justiceoheneamofa@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @footer:start -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Nsoroma Biotech home">
+          <img class="brand__mark" src="/assets/img/mark-dark.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__word"><span class="brand__name">NSOROMA</span><span class="brand__sub">BIOTECH</span></span>
+        </a>
+        <p class="footer__tagline">Scientific Intelligence. Digital Innovation.</p>
+        <p>An African-led scientific technology partner. Like the star that guides navigators, we guide labs and research teams from raw biological and chemical data to reproducible workflows, custom software and lasting in-house capacity.</p>
+        <div class="footer__contact">
+          <a href="mailto:justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg>justiceoheneamofa@gmail.com</a>
+          <span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-map-pin"></use></svg>Accra, Ghana · working worldwide</span>
+          <a href="/contact.html#book"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-calendar"></use></svg>Book a discovery call</a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/NsoromaBiotech" aria-label="Nsoroma Biotech on GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-github"></use></svg></a>
+          <a href="mailto:justiceoheneamofa@gmail.com" aria-label="Email justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer__heading">Services</h2>
+        <ul class="footer__links">
+          <li><a href="/services/strategic-consulting.html">Strategic Consulting</a></li>
+          <li><a href="/services/bioinformatics.html">Bioinformatics &amp; Research</a></li>
+          <li><a href="/services/cheminformatics.html">Cheminformatics &amp; Structural Biology</a></li>
+          <li><a href="/services/pipelines.html">Pipelines &amp; Resources</a></li>
+          <li><a href="/services/software-ai.html">Software, AI &amp; Data</a></li>
+          <li><a href="/services/hpc-cloud.html">HPC &amp; Cloud</a></li>
+          <li><a href="/services/training-support.html">Training &amp; Support</a></li>
+          <li><a href="/services.html">All services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Solutions</h2>
+        <ul class="footer__links">
+          <li><a href="/solutions/public-health.html">Public health labs</a></li>
+          <li><a href="/solutions/research-academia.html">Research &amp; academia</a></li>
+          <li><a href="/solutions/pharma-biotech.html">Pharma &amp; biotech R&amp;D</a></li>
+          <li><a href="/solutions/health-tech.html">Health-tech &amp; startups</a></li>
+        </ul>
+        <h2 class="footer__heading footer__heading--gap">Platforms</h2>
+        <ul class="footer__links">
+          <li><a href="/platforms/fluxlab.html">FluxLab</a></li>
+          <li><a href="/platforms/genoflow.html">GenoFlow</a></li>
+          <li><a href="/platforms/academy.html">Nsoroma Academy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Resources</h2>
+        <ul class="footer__links">
+          <li><a href="/insights.html">Insights</a></li>
+          <li><a href="/assessment.html">Readiness assessment</a></li>
+          <li><a href="/open-science.html">Open science &amp; tools</a></li>
+          <li><a href="/research.html">Research &amp; publications</a></li>
+          <li><a href="/glossary.html">Glossary</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Company</h2>
+        <ul class="footer__links">
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/how-we-work.html">How we work</a></li>
+          <li><a href="/partners.html">Partner with us</a></li>
+          <li><a href="/careers.html">Careers &amp; associates</a></li>
+          <li><a href="/brand.html">Brand &amp; press kit</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__art-credit">Illustrations by <a href="https://storyset.com/">Storyset</a> · Photography via <a href="https://www.pexels.com/">Pexels</a> &amp; <a href="https://unsplash.com/">Unsplash</a> · <a href="/credits.html">Asset credits</a></p>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Nsoroma Biotech. All rights reserved. · Rigorous · Computational · African-led · Collaborative · Trusted</span>
+      <ul>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__word" aria-hidden="true">NSOROMA</div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-up"></use></svg></button>
+
+<!-- @footer:end -->
+</body>
+</html>

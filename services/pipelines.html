@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline &amp; Resource Development · Nsoroma Biotech</title>
+<meta name="description" content="Production-grade Nextflow and Snakemake pipelines with pinned containers, metadata schemas, surveillance protocols and SOPs for labs and genomics networks.">
+<meta name="keywords" content="pipelines, nextflow, nf-core, snakemake, DSL2, workflow development, docker, singularity, apptainer, containers, nf-schema, multiqc, nf-test, github actions, metadata schema, PHA4GE, MIxS, SOP, surveillance protocol, guidance document, reproducible analysis">
+<!-- @head:start -->
+<link rel="canonical" href="https://nsoromabiotech.github.io/services/pipelines.html">
+<meta name="theme-color" content="#0B2D58">
+<meta name="author" content="Nsoroma Biotech">
+<meta property="og:site_name" content="Nsoroma Biotech">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pipeline &amp; Resource Development · Nsoroma Biotech">
+<meta property="og:description" content="Production-grade Nextflow and Snakemake pipelines with pinned containers, metadata schemas, surveillance protocols and SOPs for labs and genomics networks.">
+<meta property="og:url" content="https://nsoromabiotech.github.io/services/pipelines.html">
+<meta property="og:image" content="https://nsoromabiotech.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pipeline &amp; Resource Development · Nsoroma Biotech">
+<meta name="twitter:description" content="Production-grade Nextflow and Snakemake pipelines with pinned containers, metadata schemas, surveillance protocols and SOPs for labs and genomics networks.">
+<meta name="twitter:image" content="https://nsoromabiotech.github.io/assets/img/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css?v=fa9b6ef945e9636b1edba9fa">
+<link rel="stylesheet" href="/assets/css/pages/experience.css?v=fa9b6ef945e9636b1edba9fa">
+<link rel="stylesheet" href="/assets/css/pages/visuals.css?v=fa9b6ef945e9636b1edba9fa">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/js/main.js?v=e3ae75f2b81dc811" defer></script>
+<script src="/assets/js/pages/experience.js?v=e3ae75f2b81dc811" defer></script>
+
+<!-- @head:end -->
+<link rel="stylesheet" href="/assets/css/pages/pipelines.css">
+</head>
+<body data-section="services" class="page-pipelines">
+<!-- @header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Nsoroma Biotech home">
+      <img class="brand__mark brand__mark--dark" src="/assets/img/mark-dark.svg" alt="" width="40" height="40">
+      <img class="brand__mark brand__mark--light" src="/assets/img/mark.svg" alt="" width="40" height="40">
+      <span class="brand__word"><span class="brand__name">NSOROMA</span><span class="brand__sub">BIOTECH</span></span>
+    </a>
+    <button class="search-trigger search-trigger--mobile" type="button" data-palette-open aria-label="Search the site"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg class="icon icon--menu" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"></use></svg>
+      <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#i-close"></use></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li class="nav__item has-menu">
+          <button class="nav__link is-current" type="button" aria-expanded="false" data-nav="services">Services <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu">
+            <div class="menu__grid">
+              <a class="menu__link" href="/services/strategic-consulting.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-compass"></use></svg></span><span><span class="menu__title">Strategic Consulting</span><span class="menu__desc">Roadmaps, funding strategy &amp; capacity building</span></span></a>
+              <a class="menu__link" href="/services/bioinformatics.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span><span><span class="menu__title">Bioinformatics &amp; Research Support</span><span class="menu__desc">NGS analysis, pathogen genomics &amp; thesis support</span></span></a>
+              <a class="menu__link" href="/services/cheminformatics.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-molecule"></use></svg></span><span><span class="menu__title">Cheminformatics &amp; Structural Biology</span><span class="menu__desc">AlphaFold, docking, DFT &amp; target discovery</span></span></a>
+              <a class="menu__link" href="/services/pipelines.html" aria-current="page"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg></span><span><span class="menu__title">Pipeline &amp; Resource Development</span><span class="menu__desc">Nextflow, Snakemake, containers &amp; SOPs</span></span></a>
+              <a class="menu__link" href="/services/software-ai.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-ai-chip"></use></svg></span><span><span class="menu__title">Scientific Software, AI &amp; Data</span><span class="menu__desc">LIMS, web &amp; mobile apps, ML and LLMs</span></span></a>
+              <a class="menu__link" href="/services/hpc-cloud.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-server"></use></svg></span><span><span class="menu__title">HPC &amp; Cloud Infrastructure</span><span class="menu__desc">Clusters, schedulers, GPUs &amp; cloud migration</span></span></a>
+              <a class="menu__link" href="/services/training-support.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span><span class="menu__title">Training &amp; Technical Support</span><span class="menu__desc">Bootcamps, workshops &amp; support plans</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Seven pillars, one partner.</span><a class="link-arrow" href="/services.html">All services </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="solutions">Solutions <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow">
+            <div class="menu__grid">
+              <a class="menu__link" href="/solutions/public-health.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-heart-pulse"></use></svg></span><span><span class="menu__title">Public health laboratories</span><span class="menu__desc">Surveillance-ready genomics, owned by your team</span></span></a>
+              <a class="menu__link" href="/solutions/research-academia.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span><span class="menu__title">Research &amp; academia</span><span class="menu__desc">Theses, grants, papers and research computing</span></span></a>
+              <a class="menu__link" href="/solutions/pharma-biotech.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-pill"></use></svg></span><span><span class="menu__title">Pharma &amp; biotech R&amp;D</span><span class="menu__desc">From target to ranked shortlist, faster</span></span></a>
+              <a class="menu__link" href="/solutions/health-tech.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-rocket"></use></svg></span><span><span class="menu__title">Health-tech &amp; startups</span><span class="menu__desc">Scientific software that survives real labs</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Solutions by organisation.</span><a class="link-arrow" href="/solutions.html">All solutions </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="platforms">Platforms <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow">
+            <div class="menu__grid">
+              <a class="menu__link" href="/platforms/fluxlab.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg></span><span><span class="menu__title">FluxLab</span><span class="menu__desc">Lab inventory, sample tracking &amp; management</span></span></a>
+              <a class="menu__link" href="/platforms/genoflow.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span><span><span class="menu__title">GenoFlow</span><span class="menu__desc">Automated pathogen genomics &amp; surveillance</span></span></a>
+              <a class="menu__link" href="/platforms/academy.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span><span><span class="menu__title">Nsoroma Academy</span><span class="menu__desc">Cohort-based &amp; bespoke training portal</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Built from real lab work.</span><a class="link-arrow" href="/platforms.html">All platforms </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="resources">Resources <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--right">
+            <div class="menu__grid">
+              <a class="menu__link" href="/insights.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span><span><span class="menu__title">Insights</span><span class="menu__desc">Field notes on reproducible science</span></span></a>
+              <a class="menu__link" href="/assessment.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-radar"></use></svg></span><span><span class="menu__title">Readiness assessment</span><span class="menu__desc">Score your genomics capacity in 5 minutes</span></span></a>
+              <a class="menu__link" href="/open-science.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg></span><span><span class="menu__title">Open science &amp; tools</span><span class="menu__desc">Pipelines and tools we share openly</span></span></a>
+              <a class="menu__link" href="/research.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span><span><span class="menu__title">Research &amp; publications</span><span class="menu__desc">Peer-reviewed work and talks</span></span></a>
+              <a class="menu__link" href="/glossary.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-text"></use></svg></span><span><span class="menu__title">Glossary</span><span class="menu__desc">Bioinformatics terms, explained plainly</span></span></a>
+              <a class="menu__link" href="/faq.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-help"></use></svg></span><span><span class="menu__title">FAQ</span><span class="menu__desc">Answers before you ask</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Learn, assess, explore.</span><a class="link-arrow" href="/insights.html">Latest insights </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="company">Company <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow menu--right">
+            <div class="menu__grid">
+              <a class="menu__link" href="/about.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-nexus"></use></svg></span><span><span class="menu__title">About Nsoroma</span><span class="menu__desc">Our story, mission and founder</span></span></a>
+              <a class="menu__link" href="/how-we-work.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-map"></use></svg></span><span><span class="menu__title">How we work</span><span class="menu__desc">Method, engagement models, standards</span></span></a>
+              <a class="menu__link" href="/partners.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-handshake"></use></svg></span><span><span class="menu__title">Partner with us</span><span class="menu__desc">Design partners, consortia &amp; grants</span></span></a>
+              <a class="menu__link" href="/careers.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-briefcase"></use></svg></span><span><span class="menu__title">Careers &amp; associates</span><span class="menu__desc">Join the constellation</span></span></a>
+              <a class="menu__link" href="/brand.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-star"></use></svg></span><span><span class="menu__title">Brand &amp; press</span><span class="menu__desc">Logos, colours and boilerplate</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Based in Accra, working worldwide.</span><a class="link-arrow" href="/contact.html">Contact us </a></div>
+          </div>
+        </li>
+      </ul>
+      <div class="nav__actions">
+        <button class="search-trigger" type="button" data-palette-open aria-label="Search the site"><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg>Search <kbd data-palette-kbd>⌘K</kbd></button>
+        <a class="btn btn--gold btn--sm" href="/contact.html">Start a project </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- @header:end -->
+<main id="main">
+
+  <!-- HERO ================================================================ -->
+  <section class="page-hero" aria-labelledby="page-title">
+    <canvas class="page-hero__canvas" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li><a href="/services.html">Services</a></li><li aria-current="page">Pipeline &amp; Resource Development</li></ol></nav>
+      <div class="page-hero__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Service 04</p>
+          <h1 id="page-title" data-reveal data-reveal-delay=".08">From fragile scripts to <span class="text-gradient">pipelines you can trust.</span></h1>
+          <p class="lead" data-reveal data-reveal-delay=".16">We build production-grade Nextflow and Snakemake pipelines, containerised and version-pinned, together with the metadata schemas, protocols and SOPs that let a lab, a core facility or a whole surveillance network run the same analysis and get the same answer.</p>
+          <div class="page-hero__actions" data-reveal data-reveal-delay=".24">
+            <a class="btn btn--gold btn--lg" href="/contact.html?topic=pipelines">Start a project </a>
+            <a class="btn btn--ghost btn--lg" href="#approach">See the approach</a>
+          </div>
+          <ul class="chip-list page-hero__meta" data-reveal data-reveal-delay=".32">
+            <li class="chip chip--mono">Nextflow DSL2</li>
+            <li class="chip chip--mono">nf-core conventions</li>
+            <li class="chip chip--mono">Snakemake</li>
+            <li class="chip chip--mono">Docker · Singularity</li>
+          </ul>
+        </div>
+
+        <figure class="nf-run" data-reveal="right">
+          <div class="terminal">
+            <div class="terminal__bar"><i></i><i></i><i></i><span class="terminal__title">analyst@hpc-login: ~/runs/2026-12-14</span></div>
+            <div class="terminal__body" data-terminal>
+              <div class="t-line" data-type data-prompt="$">nextflow run nsoroma/vibrio-wgs -r 1.2.0 \
+    -profile singularity,slurm \
+    --input samplesheet.csv --outdir results</div>
+              <div class="t-line" data-delay="500"> </div>
+              <div class="t-line t-dim"> N E X T F L O W  ~  version 25.10.0</div>
+              <div class="t-line t-dim t-wrap">Launching `nsoroma/vibrio-wgs` [gentle_nobel] DSL2 - revision: 8c1f4e2 [1.2.0]</div>
+              <div class="t-line t-wrap" data-delay="420"><span class="t-ok">✔</span> samplesheet.csv: 96 samples pass schema validation</div>
+              <div class="t-line" data-delay="420"> </div>
+              <div class="t-line t-blue">executor &gt;  slurm (579)</div>
+              <div class="t-line" data-delay="360"><span class="t-dim">[5e/a1c3f9]</span> FASTP (VC_096)         | <span class="t-ok">96 of 96 ✔</span></div>
+              <div class="t-line" data-delay="360"><span class="t-dim">[b2/77d0e1]</span> SHOVILL (VC_096)       | <span class="t-ok">96 of 96 ✔</span></div>
+              <div class="t-line" data-delay="360"><span class="t-dim">[c8/31f6b4]</span> QUAST (VC_096)         | <span class="t-ok">96 of 96 ✔</span></div>
+              <div class="t-line" data-delay="360"><span class="t-dim">[0c/9f12aa]</span> MLST (VC_096)          | <span class="t-ok">96 of 96 ✔</span></div>
+              <div class="t-line" data-delay="360"><span class="t-dim">[e4/1b8c3d]</span> AMRFINDERPLUS (VC_096) | <span class="t-ok">96 of 96 ✔</span></div>
+              <div class="t-line" data-delay="360"><span class="t-dim">[7a/c05e92]</span> SNIPPY (VC_096)        | <span class="t-ok">96 of 96 ✔</span></div>
+              <div class="t-line" data-delay="360"><span class="t-dim">[3d/5f2b70]</span> SNIPPY_CORE            | <span class="t-ok">  1 of 1 ✔</span></div>
+              <div class="t-line" data-delay="360"><span class="t-dim">[6b/0e4a19]</span> IQTREE                 | <span class="t-ok">  1 of 1 ✔</span></div>
+              <div class="t-line" data-delay="700"><span class="t-dim">[91/aa4e08]</span> MULTIQC                | <span class="t-ok">  1 of 1 ✔</span></div>
+              <div class="t-line t-ok t-wrap">-[nsoroma/vibrio-wgs] Pipeline completed successfully-</div>
+              <div class="t-line"><span class="t-dim">Duration    :</span> 2h 17m 8s</div>
+              <div class="t-line"><span class="t-dim">CPU hours   :</span> 61.4</div>
+              <div class="t-line"><span class="t-dim">Succeeded   :</span> 579</div>
+              <div class="t-line"><span class="t-prompt">$</span> <span class="terminal__cursor"></span></div>
+            </div>
+          </div>
+          <figcaption class="nf-run__cap">Illustrative run of an example pipeline, not live data.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW ============================================================ -->
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="container">
+      <div class="split split--top overview">
+        <div>
+          <p class="eyebrow" data-reveal>The challenge</p>
+          <h2 id="overview-title" data-reveal>Most analyses live in one person's folder of scripts.</h2>
+          <p class="lead" data-reveal>That works until the person moves on, the cluster is upgraded or a second lab wants the same result. Then a programme discovers that its numbers depend on who ran them, and where.</p>
+          <p data-reveal>Tool versions drift between machines. A job that fails at sample 61 means starting again. Each site in a network edits its own copy, so results stop being comparable, and sample metadata sits in free-text spreadsheets that nobody can validate. This is rarely a skills problem. It is an engineering problem with well-understood fixes.</p>
+          <p data-reveal>We apply those fixes: a workflow manager, containers, schemas, tests and documentation, packaged so that your team can run and maintain the result long after we have handed it over.</p>
+          <aside class="founder-note" data-reveal>
+            <span class="founder-note__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg></span>
+            <p><strong>From the founder's work.</strong> Justice Ohene Amofa has written Nextflow pipelines for RNA-seq fusion detection and variant calling, contributed to the NMIMR Cholegen analyser for cholera genomics, and designs standardised <em>Vibrio cholerae</em> workflows as Co-Lead Bioinformatics Author for the PHA4GE Cholera Guidance Document Driver Project. Justice is also a Nextflow Ambassador.</p>
+          </aside>
+        </div>
+
+        <div class="compare" data-reveal="right">
+          <div class="compare__head" aria-hidden="true">
+            <span class="compare__col compare__col--before"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-terminal"></use></svg>Scripts on a laptop</span>
+            <span class="compare__col compare__col--after"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg>A production pipeline</span>
+          </div>
+          <dl class="compare__rows">
+            <div class="compare__row"><dt class="compare__label">Tool versions</dt><dd class="compare__before"><span class="sr-only">Scripts: </span>Whatever was installed last</dd><dd class="compare__after"><span class="sr-only">Pipeline: </span>Pinned in a container per process</dd></div>
+            <div class="compare__row"><dt class="compare__label">Rerunning next year</dt><dd class="compare__before"><span class="sr-only">Scripts: </span>Hope the environment still works</dd><dd class="compare__after"><span class="sr-only">Pipeline: </span>Same release tag, same result</dd></div>
+            <div class="compare__row"><dt class="compare__label">A job fails at sample 61</dt><dd class="compare__before"><span class="sr-only">Scripts: </span>Start again from the top</dd><dd class="compare__after"><span class="sr-only">Pipeline: </span><code>-resume</code> picks up where it stopped</dd></div>
+            <div class="compare__row"><dt class="compare__label">A new site joins</dt><dd class="compare__before"><span class="sr-only">Scripts: </span>Weeks of installs and emails</dd><dd class="compare__after"><span class="sr-only">Pipeline: </span>A samplesheet and a profile</dd></div>
+            <div class="compare__row"><dt class="compare__label">Sample metadata</dt><dd class="compare__before"><span class="sr-only">Scripts: </span>Free text across spreadsheets</dd><dd class="compare__after"><span class="sr-only">Pipeline: </span>Validated against a schema</dd></div>
+            <div class="compare__row"><dt class="compare__label">Who can run it</dt><dd class="compare__before"><span class="sr-only">Scripts: </span>The person who wrote it</dd><dd class="compare__after"><span class="sr-only">Pipeline: </span>Anyone who reads the docs</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES ======================================================== -->
+  <section class="section section--mist" id="deliverables" aria-labelledby="deliverables-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>What we deliver</p>
+          <h2 id="deliverables-title" data-reveal>Six ways in, and something tangible from each.</h2>
+        </div>
+        <p class="lead" data-reveal>Every engagement ends with artefacts in your own repository: code, containers, schemas and documents your team can open, run and change.</p>
+      </div>
+
+      <div class="grid grid--3 grid--fixed" data-reveal-stagger=".07">
+        <article class="card card--ribbon offer">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg></span>
+          <h3 class="card__title">New pipelines from a blank page</h3>
+          <p class="card__text">A Nextflow DSL2 or Snakemake pipeline for your assay, from raw reads to the report your team actually reads.</p>
+          <p class="offer__label">You receive</p>
+          <ul class="card__list">
+            <li>A modular pipeline in your Git repository</li>
+            <li>Pinned containers for every tool, plus a test dataset</li>
+            <li>Continuous integration that runs on every change</li>
+          </ul>
+        </article>
+        <article class="card card--ribbon offer">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-refresh"></use></svg></span>
+          <h3 class="card__title">Scripts hardened into pipelines</h3>
+          <p class="card__text">Keep the science that already works. We wrap your scripts in a workflow manager, add the missing safety nets and show that nothing changed.</p>
+          <p class="offer__label">You receive</p>
+          <ul class="card__list">
+            <li>An audit of your scripts, tools and failure points</li>
+            <li>A refactored pipeline with resume, retries and logging</li>
+            <li>A side-by-side validation report against your old outputs</li>
+          </ul>
+        </article>
+        <article class="card card--ribbon offer">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-cpu"></use></svg></span>
+          <h3 class="card__title">Portability and performance tuning</h3>
+          <p class="card__text">One pipeline that runs well on a laptop, your SLURM or PBS cluster and the cloud, without forking the code.</p>
+          <p class="offer__label">You receive</p>
+          <ul class="card__list">
+            <li>Executor profiles for each environment you use</li>
+            <li>Per-process CPU, memory and time limits tuned on real runs</li>
+            <li>An offline container cache for low-bandwidth sites</li>
+          </ul>
+        </article>
+        <article class="card card--ribbon offer">
+          <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg></span>
+          <h3 class="card__title">Containerised environments</h3>
+          <p class="card__text">Reproducible software environments for pipelines, notebooks and teaching labs, built once and shared everywhere.</p>
+          <p class="offer__label">You receive</p>
+          <ul class="card__list">
+            <li>Dockerfiles and Singularity/Apptainer images with exact versions</li>
+            <li>A private registry or shared image store, set up and documented</li>
+            <li>Conda or Mamba environment files as a fallback</li>
+          </ul>
+        </article>
+        <article class="card card--ribbon offer">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-clipboard"></use></svg></span>
+          <h3 class="card__title">Metadata schemas and data standards</h3>
+          <p class="card__text">Decide once what is recorded about every sample, then enforce it at collection, at analysis and at submission.</p>
+          <p class="offer__label">You receive</p>
+          <ul class="card__list">
+            <li>A field-by-field specification with controlled vocabularies</li>
+            <li>Collection templates and a JSON Schema wired into the pipeline</li>
+            <li>A mapping to PHA4GE and MIxS-style fields for data sharing</li>
+          </ul>
+        </article>
+        <article class="card card--ribbon offer">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span>
+          <h3 class="card__title">Protocols, SOPs and guidance</h3>
+          <p class="card__text">The written half of a reproducible programme, drafted with the people who will follow it every week.</p>
+          <p class="offer__label">You receive</p>
+          <ul class="card__list">
+            <li>Surveillance protocols from sample selection to report</li>
+            <li>Step-by-step SOPs for running, reviewing and releasing results</li>
+            <li>Technical guidance and training notes for a whole network</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE: ANATOMY ================================================== -->
+  <section class="section section--dark" id="anatomy" aria-labelledby="anatomy-title">
+    <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>Anatomy of a production pipeline</p>
+        <h2 id="anatomy-title" data-reveal>Nine parts ship with <span class="text-gradient">every pipeline.</span></h2>
+        <p class="lead mx-auto" data-reveal>A pipeline is more than a workflow file. Open the example repository below to see each part we hand over, why it matters and what it looks like on disk.</p>
+      </div>
+
+      <div class="anatomy" data-tabs data-tabs-vertical data-reveal>
+        <div class="anatomy__bar">
+          <i></i><i></i><i></i>
+          <span class="anatomy__repo"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg>nsoroma/vibrio-wgs</span>
+          <span class="anatomy__tag">v1.2.0 · example repository</span>
+        </div>
+        <div class="anatomy__body">
+          <div class="anatomy__side">
+            <p class="anatomy__root" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-layers"></use></svg>vibrio-wgs/</p>
+            <div class="anatomy__tree" role="tablist" aria-label="Parts of a production pipeline" aria-orientation="vertical">
+              <button class="anatomy__file" type="button" role="tab" id="ana-t-modules" aria-controls="ana-p-modules" aria-selected="true"><span class="anatomy__glyph" aria-hidden="true">├─</span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-layers"></use></svg><span class="anatomy__label"><span class="anatomy__name">modules/</span><span class="anatomy__what">Modular DSL2 processes</span></span></button>
+              <button class="anatomy__file" type="button" role="tab" id="ana-t-containers" aria-controls="ana-p-containers" aria-selected="false"><span class="anatomy__glyph" aria-hidden="true">├─</span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg><span class="anatomy__label"><span class="anatomy__name">containers/</span><span class="anatomy__what">Pinned containers</span></span></button>
+              <button class="anatomy__file" type="button" role="tab" id="ana-t-schema" aria-controls="ana-p-schema" aria-selected="false"><span class="anatomy__glyph" aria-hidden="true">├─</span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-shield"></use></svg><span class="anatomy__label"><span class="anatomy__name">nextflow_schema.json</span><span class="anatomy__what">Parameter validation</span></span></button>
+              <button class="anatomy__file" type="button" role="tab" id="ana-t-samples" aria-controls="ana-p-samples" aria-selected="false"><span class="anatomy__glyph" aria-hidden="true">├─</span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-clipboard"></use></svg><span class="anatomy__label"><span class="anatomy__name">assets/schema_input.json</span><span class="anatomy__what">Samplesheet &amp; metadata schema</span></span></button>
+              <button class="anatomy__file" type="button" role="tab" id="ana-t-profiles" aria-controls="ana-p-profiles" aria-selected="false"><span class="anatomy__glyph" aria-hidden="true">├─</span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-sliders"></use></svg><span class="anatomy__label"><span class="anatomy__name">conf/</span><span class="anatomy__what">Laptop, HPC &amp; cloud profiles</span></span></button>
+              <button class="anatomy__file" type="button" role="tab" id="ana-t-ci" aria-controls="ana-p-ci" aria-selected="false"><span class="anatomy__glyph" aria-hidden="true">├─</span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-check-circle"></use></svg><span class="anatomy__label"><span class="anatomy__name">.github/workflows/</span><span class="anatomy__what">Test profile &amp; CI</span></span></button>
+              <button class="anatomy__file" type="button" role="tab" id="ana-t-multiqc" aria-controls="ana-p-multiqc" aria-selected="false"><span class="anatomy__glyph" aria-hidden="true">├─</span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-bar-chart"></use></svg><span class="anatomy__label"><span class="anatomy__name">assets/multiqc_config.yml</span><span class="anatomy__what">MultiQC report</span></span></button>
+              <button class="anatomy__file" type="button" role="tab" id="ana-t-docs" aria-controls="ana-p-docs" aria-selected="false"><span class="anatomy__glyph" aria-hidden="true">├─</span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg><span class="anatomy__label"><span class="anatomy__name">docs/</span><span class="anatomy__what">Usage &amp; output docs</span></span></button>
+              <button class="anatomy__file" type="button" role="tab" id="ana-t-release" aria-controls="ana-p-release" aria-selected="false"><span class="anatomy__glyph" aria-hidden="true">└─</span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg><span class="anatomy__label"><span class="anatomy__name">CHANGELOG.md</span><span class="anatomy__what">Versioned releases</span></span></button>
+            </div>
+          </div>
+
+          <div class="anatomy__panels">
+            <!-- 01 modules -->
+            <div class="tabs__panel anatomy__panel" role="tabpanel" id="ana-p-modules" aria-labelledby="ana-t-modules" tabindex="0">
+              <div class="anatomy__meta"><span class="anatomy__num">01 / 09</span><ul class="chip-list"><li class="chip chip--mono">DSL2</li><li class="chip chip--mono">nf-core/modules</li></ul></div>
+              <h3 class="anatomy__title">Modular DSL2 processes</h3>
+              <p>Each tool lives in its own module with declared inputs, outputs, a resource label and a <code>versions.yml</code> it must emit. We reuse community modules from nf-core where a good one exists and write local ones to the same conventions where it does not. Swapping an assembler means changing one module and one line of the workflow.</p>
+<pre class="code"><code><span class="c-c">// modules/nf-core/fastp/main.nf (excerpt)</span>
+<span class="c-k">process</span> FASTP {
+    <span class="c-k">tag</span> <span class="c-s">"$meta.id"</span>
+    <span class="c-k">label</span> <span class="c-s">'process_medium'</span>
+    <span class="c-k">container</span> <span class="c-s">'biocontainers/fastp:0.23.4--h5f740d0_0'</span>
+
+    <span class="c-k">input</span>:
+    tuple val(meta), path(reads)
+
+    <span class="c-k">output</span>:
+    tuple val(meta), path(<span class="c-s">'*.fastp.fastq.gz'</span>), <span class="c-k">emit</span>: reads
+    path <span class="c-s">'versions.yml'</span>                     , <span class="c-k">emit</span>: versions</code></pre>
+              <p class="anatomy__why"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lightbulb"></use></svg><span><strong>Why it matters:</strong> small, tested building blocks are easier to review, reuse across pipelines and update when a tool releases a fix.</span></p>
+              <div class="anatomy__foot"><span class="anatomy__path">modules/ · subworkflows/ · main.nf</span><button class="anatomy__next" type="button" data-goto="ana-t-containers">Next: pinned containers <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"></use></svg></button></div>
+            </div>
+
+            <!-- 02 containers -->
+            <div class="tabs__panel anatomy__panel" role="tabpanel" id="ana-p-containers" aria-labelledby="ana-t-containers" tabindex="0" hidden>
+              <div class="anatomy__meta"><span class="anatomy__num">02 / 09</span><ul class="chip-list"><li class="chip chip--mono">Docker</li><li class="chip chip--mono">Singularity / Apptainer</li></ul></div>
+              <h3 class="anatomy__title">Containers with pinned versions</h3>
+              <p>Every process runs inside a Docker or Singularity/Apptainer image with an exact version tag, never <code>latest</code>. We use BioContainers where they exist and build small, documented images where they do not. The same images run on a laptop, a cluster or the cloud, and can be pre-pulled into an offline cache for sites with slow or metered internet.</p>
+<pre class="code"><code><span class="c-c"># containers/typing/Dockerfile</span>
+<span class="c-k">FROM</span> mambaorg/micromamba:<span class="c-n">1.5.8</span>
+<span class="c-k">COPY</span> environment.yml /tmp/env.yml
+<span class="c-k">RUN</span> micromamba install -y -n base -f /tmp/env.yml \
+ &amp;&amp; micromamba clean -a -y
+
+<span class="c-c"># environment.yml: exact versions only</span>
+<span class="c-k">dependencies</span>:
+  - bioconda::mlst=<span class="c-n">2.23.0</span>
+  - bioconda::abricate=<span class="c-n">1.0.1</span></code></pre>
+              <p class="anatomy__why"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lightbulb"></use></svg><span><strong>Why it matters:</strong> a result is only reproducible if the software that produced it can be recreated exactly, on any machine, years later.</span></p>
+              <div class="anatomy__foot"><span class="anatomy__path">containers/ · conf/modules.config</span><button class="anatomy__next" type="button" data-goto="ana-t-schema">Next: parameter validation <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"></use></svg></button></div>
+            </div>
+
+            <!-- 03 schema -->
+            <div class="tabs__panel anatomy__panel" role="tabpanel" id="ana-p-schema" aria-labelledby="ana-t-schema" tabindex="0" hidden>
+              <div class="anatomy__meta"><span class="anatomy__num">03 / 09</span><ul class="chip-list"><li class="chip chip--mono">nf-schema</li><li class="chip chip--mono">JSON Schema</li></ul></div>
+              <h3 class="anatomy__title">Parameter validation with nf-schema</h3>
+              <p>Parameters are described once in a JSON Schema with types, defaults, allowed ranges and help text. The nf-schema plugin checks every run before a single job is submitted, so a typo fails in two seconds instead of two hours. The same schema generates the parameter documentation and the launch form in Seqera Platform, if you use it.</p>
+<pre class="code"><code><span class="c-c">// nextflow.config</span>
+<span class="c-k">plugins</span> { id <span class="c-s">'nf-schema@2.2.0'</span> }
+
+<span class="c-c">// main.nf</span>
+<span class="c-k">include</span> { validateParameters } <span class="c-k">from</span> <span class="c-s">'plugin/nf-schema'</span>
+validateParameters()
+
+<span class="c-c">$ nextflow run . --min_contig_len abc</span>
+<span class="c-e">ERROR ~ Validation of pipeline parameters failed!</span>
+<span class="c-e">* --min_contig_len (abc): Value is [string] but should be [integer]</span></code></pre>
+              <p class="anatomy__why"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lightbulb"></use></svg><span><strong>Why it matters:</strong> bad inputs are caught at the door, with a message a new analyst can understand and fix alone.</span></p>
+              <div class="anatomy__foot"><span class="anatomy__path">nextflow_schema.json · nextflow.config</span><button class="anatomy__next" type="button" data-goto="ana-t-samples">Next: samplesheet schema <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"></use></svg></button></div>
+            </div>
+
+            <!-- 04 samplesheet -->
+            <div class="tabs__panel anatomy__panel" role="tabpanel" id="ana-p-samples" aria-labelledby="ana-t-samples" tabindex="0" hidden>
+              <div class="anatomy__meta"><span class="anatomy__num">04 / 09</span><ul class="chip-list"><li class="chip chip--mono">samplesheet.csv</li><li class="chip chip--mono">MIxS-style fields</li></ul></div>
+              <h3 class="anatomy__title">Samplesheet and metadata schema</h3>
+              <p>Inputs arrive as a samplesheet that is validated against its own schema: required columns, file patterns, unique sample IDs and controlled values for fields such as collection date, location and host. Field names follow PHA4GE and MIxS-style conventions, so the metadata you collect for analysis is the same metadata you can share with partners or submit to public archives.</p>
+<pre class="code"><code><span class="c-c"># samplesheet.csv</span>
+<span class="c-k">sample,fastq_1,fastq_2,collection_date,geo_loc_name,host,isolation_source</span>
+VC_001,VC_001_R1.fastq.gz,VC_001_R2.fastq.gz,<span class="c-n">2026-03-14</span>,Ghana:Greater Accra,Homo sapiens,stool
+
+<span class="c-c">// assets/schema_input.json (excerpt)</span>
+<span class="c-s">"sample"</span>:          { <span class="c-s">"type"</span>: <span class="c-s">"string"</span>, <span class="c-s">"pattern"</span>: <span class="c-s">"^\\S+$"</span> },
+<span class="c-s">"collection_date"</span>: { <span class="c-s">"type"</span>: <span class="c-s">"string"</span>, <span class="c-s">"format"</span>: <span class="c-s">"date"</span> },
+<span class="c-s">"host"</span>:            { <span class="c-s">"type"</span>: <span class="c-s">"string"</span>, <span class="c-s">"enum"</span>: [<span class="c-s">"Homo sapiens"</span>, <span class="c-s">"environmental"</span>] }</code></pre>
+              <p class="anatomy__why"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lightbulb"></use></svg><span><strong>Why it matters:</strong> a genome without trustworthy metadata cannot be used for surveillance. Validation at intake keeps the two together.</span></p>
+              <div class="anatomy__foot"><span class="anatomy__path">assets/schema_input.json · assets/samplesheet.csv</span><button class="anatomy__next" type="button" data-goto="ana-t-profiles">Next: profiles <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"></use></svg></button></div>
+            </div>
+
+            <!-- 05 profiles -->
+            <div class="tabs__panel anatomy__panel" role="tabpanel" id="ana-p-profiles" aria-labelledby="ana-t-profiles" tabindex="0" hidden>
+              <div class="anatomy__meta"><span class="anatomy__num">05 / 09</span><ul class="chip-list"><li class="chip chip--mono">-profile</li><li class="chip chip--mono">SLURM · AWS Batch</li></ul></div>
+              <h3 class="anatomy__title">Profiles for laptop, HPC and cloud</h3>
+              <p>One codebase, many places to run. Profiles switch the container engine and the executor without touching the science: Docker on a laptop for development, Singularity and SLURM on your cluster, AWS Batch or another cloud executor when you need to burst. Resource labels scale CPUs and memory per process, and a task that runs out of memory retries automatically with more.</p>
+<pre class="code"><code><span class="c-c">// nextflow.config</span>
+<span class="c-k">profiles</span> {
+    docker      { docker.enabled = <span class="c-n">true</span> }
+    singularity { singularity.enabled = <span class="c-n">true</span> }
+    slurm       { process.executor = <span class="c-s">'slurm'</span> }
+    awsbatch    { process.executor = <span class="c-s">'awsbatch'</span>; aws.region = <span class="c-s">'af-south-1'</span> }
+    test        { includeConfig <span class="c-s">'conf/test.config'</span> }
+}
+
+<span class="c-c">// conf/base.config: more memory on each retry</span>
+<span class="c-k">withLabel</span>: process_medium { memory = { <span class="c-n">12.GB</span> * task.attempt } }</code></pre>
+              <p class="anatomy__why"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lightbulb"></use></svg><span><strong>Why it matters:</strong> partner sites with very different hardware can run the identical pipeline, so their results remain comparable.</span></p>
+              <div class="anatomy__foot"><span class="anatomy__path">nextflow.config · conf/base.config · conf/test.config</span><button class="anatomy__next" type="button" data-goto="ana-t-ci">Next: tests &amp; CI <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"></use></svg></button></div>
+            </div>
+
+            <!-- 06 CI -->
+            <div class="tabs__panel anatomy__panel" role="tabpanel" id="ana-p-ci" aria-labelledby="ana-t-ci" tabindex="0" hidden>
+              <div class="anatomy__meta"><span class="anatomy__num">06 / 09</span><ul class="chip-list"><li class="chip chip--mono">-profile test</li><li class="chip chip--mono">nf-test</li><li class="chip chip--mono">GitHub Actions</li></ul></div>
+              <h3 class="anatomy__title">A test profile and continuous integration</h3>
+              <p>A small, real test dataset ships with the repository, and <code>-profile test</code> runs the whole pipeline end to end in minutes. GitHub Actions repeats that run, plus nf-test checks for individual modules, on every pull request and with every container engine you support. A change that breaks an output never reaches a production run.</p>
+<pre class="code"><code><span class="c-c"># .github/workflows/ci.yml</span>
+<span class="c-k">on</span>: [push, pull_request]
+<span class="c-k">jobs</span>:
+  <span class="c-k">test</span>:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        profile: [docker, singularity]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nf-core/setup-nextflow@v2
+      - run: nf-test test --profile test,${{ matrix.profile }}</code></pre>
+              <p class="anatomy__why"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lightbulb"></use></svg><span><strong>Why it matters:</strong> your team can accept improvements and tool updates with confidence instead of freezing the pipeline out of fear.</span></p>
+              <div class="anatomy__foot"><span class="anatomy__path">.github/workflows/ · tests/ · conf/test.config</span><button class="anatomy__next" type="button" data-goto="ana-t-multiqc">Next: MultiQC report <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"></use></svg></button></div>
+            </div>
+
+            <!-- 07 MultiQC -->
+            <div class="tabs__panel anatomy__panel" role="tabpanel" id="ana-p-multiqc" aria-labelledby="ana-t-multiqc" tabindex="0" hidden>
+              <div class="anatomy__meta"><span class="anatomy__num">07 / 09</span><ul class="chip-list"><li class="chip chip--mono">MultiQC</li><li class="chip chip--mono">versions.yml</li></ul></div>
+              <h3 class="anatomy__title">One MultiQC report per run</h3>
+              <p>Every run ends with a single HTML report: read quality, trimming, assembly statistics and typing results for every sample, with failing samples flagged against thresholds you agreed in advance, and the exact software versions used. It is the first file your QC lead opens and the one you cite in a methods section.</p>
+              <div class="mqc" aria-label="Illustrative excerpt of a MultiQC general statistics table" role="img">
+                <div class="mqc__bar"><span>MultiQC · nsoroma/vibrio-wgs v1.2.0</span><span>General statistics</span></div>
+                <div class="mqc__row mqc__row--head"><span>Sample</span><span>≥Q30</span><span>Contigs</span><span>N50</span><span>ST</span></div>
+                <div class="mqc__row"><span>VC_001</span><span><i style="--w:93%"></i>93.4%</span><span>118</span><span>287 kb</span><span>69</span></div>
+                <div class="mqc__row"><span>VC_002</span><span><i style="--w:92%"></i>91.8%</span><span>126</span><span>264 kb</span><span>69</span></div>
+                <div class="mqc__row mqc__row--warn"><span>VC_003</span><span><i style="--w:88%"></i>88.2%</span><span>342</span><span>61 kb</span><span>69</span></div>
+                <p class="mqc__foot">fastp 0.23.4 · shovill 1.1.0 · mlst 2.23.0 · amrfinderplus 3.12.8 · iqtree 2.3.6 · multiqc 1.25</p>
+              </div>
+              <p class="anatomy__why"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lightbulb"></use></svg><span><strong>Why it matters:</strong> QC decisions become consistent and auditable, and the software versions travel with the results.</span></p>
+              <div class="anatomy__foot"><span class="anatomy__path">assets/multiqc_config.yml · illustrative values</span><button class="anatomy__next" type="button" data-goto="ana-t-docs">Next: documentation <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"></use></svg></button></div>
+            </div>
+
+            <!-- 08 docs -->
+            <div class="tabs__panel anatomy__panel" role="tabpanel" id="ana-p-docs" aria-labelledby="ana-t-docs" tabindex="0" hidden>
+              <div class="anatomy__meta"><span class="anatomy__num">08 / 09</span><ul class="chip-list"><li class="chip chip--mono">usage.md</li><li class="chip chip--mono">output.md</li></ul></div>
+              <h3 class="anatomy__title">Usage and output documentation</h3>
+              <p>We write documentation for the person who will run the pipeline next year, not the person who wrote it. Usage covers inputs, parameters, profiles and resuming; output explains every file in <code>results/</code> and how to interpret it. A workflow diagram, a citations file and a troubleshooting page built from the problems we hit during testing come as standard.</p>
+<pre class="code"><code>docs/
+├── usage.md            <span class="c-c"># samplesheet, parameters, profiles, -resume</span>
+├── output.md           <span class="c-c"># every file in results/ and how to read it</span>
+├── troubleshooting.md  <span class="c-c"># real errors and their fixes</span>
+└── images/metro_map.svg
+README.md               <span class="c-c"># quick start in four commands</span>
+CITATIONS.md            <span class="c-c"># every tool, with the reference to cite</span></code></pre>
+              <p class="anatomy__why"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lightbulb"></use></svg><span><strong>Why it matters:</strong> documentation is what turns a pipeline from our code into your capability.</span></p>
+              <div class="anatomy__foot"><span class="anatomy__path">docs/ · README.md · CITATIONS.md</span><button class="anatomy__next" type="button" data-goto="ana-t-release">Next: releases <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"></use></svg></button></div>
+            </div>
+
+            <!-- 09 releases -->
+            <div class="tabs__panel anatomy__panel" role="tabpanel" id="ana-p-release" aria-labelledby="ana-t-release" tabindex="0" hidden>
+              <div class="anatomy__meta"><span class="anatomy__num">09 / 09</span><ul class="chip-list"><li class="chip chip--mono">SemVer</li><li class="chip chip--mono">Git tags</li><li class="chip chip--mono">Zenodo DOI</li></ul></div>
+              <h3 class="anatomy__title">Versioned releases with a changelog</h3>
+              <p>Releases follow semantic versioning, are tagged in Git and can be archived with a Zenodo DOI. Run with <code>-r 1.2.0</code> and you will get version 1.2.0 next month, next year and in your manuscript's methods. Reference databases are pinned per release as well, because an AMR call can change when the database does.</p>
+<pre class="code"><code><span class="c-c"># CHANGELOG.md</span>
+<span class="c-k">## v1.2.0</span> · <span class="c-n">2026-11-28</span>
+<span class="c-k">### Added</span>
+- QUAST assembly metrics in the MultiQC report
+<span class="c-k">### Changed</span>
+- AMRFinderPlus database pinned per release
+<span class="c-k">### Fixed</span>
+- -resume no longer reruns SNIPPY_CORE</code></pre>
+              <p class="anatomy__why"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-lightbulb"></use></svg><span><strong>Why it matters:</strong> anyone can see what changed between two reports, and any published result can be traced back to the exact code that produced it.</span></p>
+              <div class="anatomy__foot"><span class="anatomy__path">CHANGELOG.md · git tag v1.2.0</span><button class="anatomy__next" type="button" data-goto="ana-t-modules">Back to the start <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-refresh"></use></svg></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="anatomy__note" data-reveal><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-info"></use></svg><span>Prefer Snakemake? The same nine parts apply: rules with pinned conda or container directives, a validated config schema, cluster and cloud profiles, and a test workflow in CI.</span></p>
+
+      <!-- Resources -->
+      <div class="resources" id="resources">
+        <div class="resources__head">
+          <div>
+            <p class="eyebrow" data-reveal>The resource side</p>
+            <h3 class="resources__title" data-reveal>A pipeline is only as consistent as the way it is fed.</h3>
+          </div>
+          <div data-reveal>
+            <p>Comparable results need everyone to sample, record, run and report the same way. We write the standards and documents that make that possible, in plain language and reviewed with the people who will use them.</p>
+            <p class="small muted">Justice, our founder, serves as Training Coordinator and Co-Lead Bioinformatics Author for the PHA4GE Cholera Guidance Document Driver Project, and co-authored community-led standards for wastewater-based surveillance published in <em>PLOS Global Public Health</em>.</p>
+          </div>
+        </div>
+        <div class="grid grid--4 grid--fixed" data-reveal-stagger=".07">
+          <article class="card card--glass res">
+            <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-clipboard"></use></svg></span>
+            <h4 class="card__title">Metadata schemas</h4>
+            <p class="card__text">A shared specification of what is recorded about every sample, aligned with PHA4GE and MIxS-style field names so data moves cleanly between partners and public archives.</p>
+            <p class="res__format">Data dictionary · template · JSON Schema</p>
+          </article>
+          <article class="card card--glass res">
+            <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span>
+            <h4 class="card__title">Surveillance protocols</h4>
+            <p class="card__text">End-to-end protocols covering sampling frames, sequencing targets, analysis thresholds, interpretation and how often, and to whom, results are reported.</p>
+            <p class="res__format">Protocol · decision trees · report templates</p>
+          </article>
+          <article class="card card--glass res">
+            <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span>
+            <h4 class="card__title">Standard operating procedures</h4>
+            <p class="card__text">Step-by-step SOPs for wet-to-dry-lab handover, pipeline runs, QC review and data release, each with an owner, a version and a review date.</p>
+            <p class="res__format">SOP set · checklists · run sheets</p>
+          </article>
+          <article class="card card--glass res">
+            <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span>
+            <h4 class="card__title">Technical guidance documents</h4>
+            <p class="card__text">Guidance for networks and working groups on which tools to use, which thresholds to apply and how to interpret and report results, with worked examples.</p>
+            <p class="res__format">Guidance · worked examples · training notes</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH ============================================================ -->
+  <section class="section" id="approach" aria-labelledby="approach-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>How an engagement runs</p>
+          <h2 id="approach-title" data-reveal>Four stages, from first call to tagged release.</h2>
+        </div>
+        <p class="lead" data-reveal>Durations are typical for a single pipeline of moderate complexity. We agree the real timeline with you once the scope is clear.</p>
+      </div>
+      <ol class="steps steps--row" style="--steps:4" data-reveal-stagger=".08">
+        <li class="step">
+          <h3 class="step__title">Discover and scope</h3>
+          <p class="step__text">We review your current scripts, data, tools and compute, then agree inputs, outputs, acceptance criteria and every place the pipeline must run.</p>
+          <span class="step__meta">1–2 weeks · scope document</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Build and containerise</h3>
+          <p class="step__text">Modules, containers, schemas and profiles take shape in your repository, with a short demo on your own test data every week.</p>
+          <span class="step__meta">3–6 weeks · working pipeline</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Validate and benchmark</h3>
+          <p class="step__text">We compare results with your existing outputs or a truth set, tune resources on your infrastructure and get CI passing on every profile.</p>
+          <span class="step__meta">1–3 weeks · validation report</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Release and hand over</h3>
+          <p class="step__text">A tagged release, usage and output docs, SOPs and a hands-on handover session, so your team can run, update and extend it.</p>
+          <span class="step__meta">1–2 weeks · v1.0.0 &amp; training</span>
+        </li>
+      </ol>
+      <div class="notice approach__notice mt-4" data-reveal>
+        <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-headset"></use></svg>
+        <p>After release, an optional support plan covers tool and database updates, new features and troubleshooting when something unexpected turns up. <a class="link-arrow" href="/services/training-support.html#support-plans">See support plans </a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO ================================================================= -->
+  <section class="section section--mist" id="who" aria-labelledby="who-title">
+    <div class="container">
+      <div class="split split--wide-right split--top">
+        <div class="who__intro">
+          <p class="eyebrow" data-reveal>Who it's for</p>
+          <h2 id="who-title" data-reveal>Teams whose analysis has to outlive the analyst.</h2>
+          <p class="lead" data-reveal>If the same analysis runs every week, at more than one site, or feeds decisions someone will question later, it deserves to be a pipeline.</p>
+          <div class="notice notice--gold mt-3" data-reveal>
+            <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-info"></use></svg>
+            <p><strong>When you may not need us.</strong> If you are analysing a handful of samples once, a well-documented notebook can be enough, and we will tell you so. Our <a href="/services/bioinformatics.html">Bioinformatics &amp; Research Support</a> service may suit you better.</p>
+          </div>
+        </div>
+        <div class="grid grid--2 who__grid" data-reveal-stagger=".07">
+          <article class="card who-card">
+            <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-building"></use></svg></span>
+            <h3 class="card__title">Genomics core facilities</h3>
+            <p class="card__text">Standardise the analyses you run for many research groups, so every project gets the same QC, the same versions and the same report.</p>
+          </article>
+          <article class="card who-card">
+            <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-globe"></use></svg></span>
+            <h3 class="card__title">Surveillance networks</h3>
+            <p class="card__text">Give every site the same pipeline, metadata template and thresholds, so results from different labs and countries can be compared and pooled.</p>
+          </article>
+          <article class="card who-card">
+            <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-users"></use></svg></span>
+            <h3 class="card__title">International consortia</h3>
+            <p class="card__text">Turn a working group's agreed methods into a versioned, documented pipeline that partners can cite, run and improve together.</p>
+          </article>
+          <article class="card who-card">
+            <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-heart-pulse"></use></svg></span>
+            <h3 class="card__title">Public health and reference labs</h3>
+            <p class="card__text">Move routine sequencing from ad-hoc analysis to validated workflows that stand up to audit and to the pressure of an outbreak.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS =============================================================== -->
+  <section class="section" id="tools" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>Tools &amp; standards</p>
+        <h2 id="tools-title" data-reveal>Open tools your team can keep using.</h2>
+        <p class="lead mx-auto" data-reveal>We build on community standards with large user bases, so your pipeline is easy to maintain, easy to hire for and never tied to us.</p>
+      </div>
+      <div class="grid grid--3 grid--fixed tools" data-reveal-stagger=".06">
+        <div class="tools__group">
+          <h3 class="tools__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg>Workflow managers</h3>
+          <ul class="chip-list"><li class="chip chip--mono">Nextflow DSL2</li><li class="chip chip--mono">nf-core tools &amp; template</li><li class="chip chip--mono">Snakemake</li><li class="chip chip--mono">nf-test</li></ul>
+        </div>
+        <div class="tools__group">
+          <h3 class="tools__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg>Containers &amp; environments</h3>
+          <ul class="chip-list"><li class="chip chip--mono">Docker</li><li class="chip chip--mono">Singularity / Apptainer</li><li class="chip chip--mono">BioContainers</li><li class="chip chip--mono">Conda / Mamba</li></ul>
+        </div>
+        <div class="tools__group">
+          <h3 class="tools__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-shield"></use></svg>Validation &amp; reporting</h3>
+          <ul class="chip-list"><li class="chip chip--mono">nf-schema</li><li class="chip chip--mono">JSON Schema</li><li class="chip chip--mono">MultiQC</li><li class="chip chip--mono">nf-core lint</li></ul>
+        </div>
+        <div class="tools__group">
+          <h3 class="tools__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg>Version control &amp; CI</h3>
+          <ul class="chip-list"><li class="chip chip--mono">Git</li><li class="chip chip--mono">GitHub Actions</li><li class="chip chip--mono">GitLab CI</li><li class="chip chip--mono">Semantic versioning</li><li class="chip chip--mono">Zenodo DOIs</li></ul>
+        </div>
+        <div class="tools__group">
+          <h3 class="tools__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-server"></use></svg>Where it runs</h3>
+          <ul class="chip-list"><li class="chip chip--mono">Workstations</li><li class="chip chip--mono">SLURM</li><li class="chip chip--mono">PBS Pro</li><li class="chip chip--mono">AWS Batch</li><li class="chip chip--mono">Google Cloud Batch</li><li class="chip chip--mono">Kubernetes</li></ul>
+        </div>
+        <div class="tools__group">
+          <h3 class="tools__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-clipboard"></use></svg>Data &amp; metadata standards</h3>
+          <ul class="chip-list"><li class="chip chip--mono">PHA4GE templates</li><li class="chip chip--mono">MIxS</li><li class="chip chip--mono">INSDC (ENA · NCBI)</li><li class="chip chip--mono">FAIR principles</li><li class="chip chip--mono">Workflow RO-Crate</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLE ============================================================= -->
+  <section class="section section--dark" id="example" aria-labelledby="example-title">
+    <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="split split--top example">
+        <div>
+          <p class="eyebrow" data-reveal>Example engagement</p>
+          <span class="status status--gold" data-reveal>Illustrative example</span>
+          <h2 id="example-title" class="mt-2" data-reveal>Four cholera labs, one pipeline.</h2>
+          <p class="lead" data-reveal>A national reference laboratory sequences <em>Vibrio cholerae</em> for outbreak response. Analysis runs through a folder of bash scripts on one workstation, and three regional labs now want to run the same analysis themselves.</p>
+          <dl class="scenario" data-reveal>
+            <div><dt>Starting point</dt><dd>Working scripts, one expert, no tests, metadata in four different spreadsheet layouts.</dd></div>
+            <div><dt>Goal</dt><dd>The same answer from the same reads at every site, with a report the epidemiology team can act on.</dd></div>
+            <div><dt>At handover</dt><dd>A versioned Nextflow pipeline, a shared metadata template, SOPs and analysts at all four labs who have run it themselves.</dd></div>
+          </dl>
+          <p class="small muted mt-3" data-reveal>A composite scenario that shows how we would approach this kind of work. It is not a client case study.</p>
+        </div>
+        <ol class="timeline example__timeline" data-reveal-stagger=".08">
+          <li>
+            <span class="timeline__when">Weeks 1–2</span>
+            <h3 class="timeline__title">Scope and truth set</h3>
+            <p>Audit the scripts, agree metadata fields with all four labs and select 20 previously analysed genomes as a truth set.</p>
+          </li>
+          <li>
+            <span class="timeline__when">Weeks 3–7</span>
+            <h3 class="timeline__title">Build</h3>
+            <p>Read QC, assembly, MLST, AMR and virulence genes, and a core-genome SNP phylogeny, with containers, a samplesheet schema and profiles for the reference lab's SLURM server and the regional workstations.</p>
+          </li>
+          <li>
+            <span class="timeline__when">Weeks 8–9</span>
+            <h3 class="timeline__title">Validate</h3>
+            <p>Reproduce the truth set, document every difference and its cause, and run CI against both profiles.</p>
+          </li>
+          <li>
+            <span class="timeline__when">Week 10</span>
+            <h3 class="timeline__title">Release and train</h3>
+            <p>Tag v1.0.0, deliver SOPs and the metadata template, and run a two-day handover workshop for analysts from every site.</p>
+          </li>
+          <li>
+            <span class="timeline__when">After launch</span>
+            <h3 class="timeline__title">Keep it current</h3>
+            <p>Scheduled tool and database updates through an optional support plan, each shipped as a new tagged release.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ================================================================= -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="split split--wide-right split--top">
+        <div class="faq__intro">
+          <p class="eyebrow" data-reveal>FAQ</p>
+          <h2 id="faq-title" data-reveal>Questions teams ask before they start.</h2>
+          <p data-reveal>Something else on your mind? Email <a href="mailto:justiceoheneamofa@gmail.com">justiceoheneamofa@gmail.com</a> and we will answer within two working days.</p>
+        </div>
+        <div class="faq" data-reveal>
+          <details>
+            <summary>Nextflow or Snakemake: which should we use?</summary>
+            <div><p>Both are mature and well supported. We usually recommend Nextflow DSL2 when a pipeline must run across several sites, clusters and clouds, or when nf-core modules already cover most of the tools. Snakemake suits teams that already write Python and run on a single cluster. The deciding factor is who will maintain it, so we choose together during scoping.</p></div>
+          </details>
+          <details>
+            <summary>Can you start from our existing scripts?</summary>
+            <div><p>Yes, and most projects do. We keep the scientific logic you trust, move each step into a module, add containers and tests, then show with a side-by-side comparison that the new pipeline reproduces your previous results, or explain exactly why it differs.</p></div>
+          </details>
+          <details>
+            <summary>Will it run on our cluster, or without reliable internet?</summary>
+            <div><p>Yes. We write profiles for your scheduler (SLURM, PBS and others) and test on your infrastructure during validation. For low-bandwidth or offline sites we pre-pull container images and reference databases into a local cache, so runs never depend on a download. If your compute itself needs work, see <a href="/services/hpc-cloud.html">HPC &amp; Cloud Infrastructure</a>.</p></div>
+          </details>
+          <details>
+            <summary>Who owns the pipeline? Can it be open source?</summary>
+            <div><p>You own all code we write for you. By default it lives in a private repository in your organisation's account. If you want to publish it, we can help choose a licence, prepare it for public release and archive versions with a DOI.</p></div>
+          </details>
+          <details>
+            <summary>Can you build an official nf-core pipeline?</summary>
+            <div><p>We follow the nf-core template, guidelines and linting, and we contribute modules back where it makes sense. Becoming an official nf-core pipeline is a community process with its own review, so the final decision rests with the nf-core community, but we can prepare your pipeline for that route and guide you through it.</p></div>
+          </details>
+          <details>
+            <summary>What happens after handover?</summary>
+            <div><p>Your team runs it. Every handover includes documentation and a hands-on session. If you want help with updates, new features or troubleshooting, our <a href="/services/training-support.html#support-plans">support plans</a> offer email, chat, async video and live calls.</p></div>
+          </details>
+          <details>
+            <summary>How is a pipeline project priced?</summary>
+            <div><p>Each project is quoted after a free scoping conversation, based on the number of tools, data types, sites and environments involved. We offer fixed-scope projects and ongoing arrangements; see our <a href="/how-we-work.html#engagement-models">engagement models</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED ============================================================= -->
+  <section class="section section--mist" id="related" aria-labelledby="related-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Related services</p>
+          <h2 id="related-title" data-reveal>Pipelines rarely travel alone.</h2>
+        </div>
+        <p class="lead" data-reveal>Most pipeline projects touch the analysis it automates, the compute it runs on and the people who will run it.</p>
+      </div>
+      <div class="grid grid--4 grid--fixed related" data-reveal-stagger=".07">
+        <a class="pillar" href="/services/bioinformatics.html">
+          <div class="pillar__top"><span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span><span class="pillar__num">02</span></div>
+          <h3 class="pillar__title">Bioinformatics &amp; Research Support</h3>
+          <p class="pillar__text">The analysis itself: WGS, amplicon, metagenomics, AMR and phylogenetics.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+        <a class="pillar" href="/services/hpc-cloud.html">
+          <div class="pillar__top"><span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-server"></use></svg></span><span class="pillar__num">06</span></div>
+          <h3 class="pillar__title">HPC &amp; Cloud Infrastructure</h3>
+          <p class="pillar__text">Clusters, schedulers and storage sized for the pipelines you run.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+        <a class="pillar" href="/services/training-support.html">
+          <div class="pillar__top"><span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span class="pillar__num">07</span></div>
+          <h3 class="pillar__title">Training &amp; Technical Support</h3>
+          <p class="pillar__text">Nextflow and Linux training for your analysts, plus support after launch.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+        <a class="pillar pillar--feature" href="/platforms/genoflow.html">
+          <div class="pillar__top"><span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span><span class="status">In development</span></div>
+          <h3 class="pillar__title">GenoFlow platform</h3>
+          <p class="pillar__text">Our automated pathogen genomics and surveillance workflow platform, built on this pipeline practice.</p>
+          <span class="link-arrow">See GenoFlow </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA ================================================================= -->
+  <section class="section section--flush-top section--mist cta-wrap" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band" data-reveal="zoom">
+        <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+        <img class="cta-band__mark" src="/assets/img/mark-dark.svg" alt="" width="420" height="420" loading="lazy">
+        <div class="cta-band__grid">
+          <div>
+            <p class="eyebrow">Start a pipeline project</p>
+            <h2 id="cta-title">Ready to turn your scripts into a pipeline?</h2>
+            <p class="lead">Send us a link to your repository or a short description of your current workflow. We will reply within two working days with questions, a suggested scope and a clear next step.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--gold btn--lg" href="/contact.html?topic=pipelines">Start a project </a>
+            <a class="btn btn--ghost btn--lg" href="mailto:justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg>justiceoheneamofa@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @footer:start -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Nsoroma Biotech home">
+          <img class="brand__mark" src="/assets/img/mark-dark.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__word"><span class="brand__name">NSOROMA</span><span class="brand__sub">BIOTECH</span></span>
+        </a>
+        <p class="footer__tagline">Scientific Intelligence. Digital Innovation.</p>
+        <p>An African-led scientific technology partner. Like the star that guides navigators, we guide labs and research teams from raw biological and chemical data to reproducible workflows, custom software and lasting in-house capacity.</p>
+        <div class="footer__contact">
+          <a href="mailto:justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg>justiceoheneamofa@gmail.com</a>
+          <span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-map-pin"></use></svg>Accra, Ghana · working worldwide</span>
+          <a href="/contact.html#book"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-calendar"></use></svg>Book a discovery call</a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/NsoromaBiotech" aria-label="Nsoroma Biotech on GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-github"></use></svg></a>
+          <a href="mailto:justiceoheneamofa@gmail.com" aria-label="Email justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer__heading">Services</h2>
+        <ul class="footer__links">
+          <li><a href="/services/strategic-consulting.html">Strategic Consulting</a></li>
+          <li><a href="/services/bioinformatics.html">Bioinformatics &amp; Research</a></li>
+          <li><a href="/services/cheminformatics.html">Cheminformatics &amp; Structural Biology</a></li>
+          <li><a href="/services/pipelines.html">Pipelines &amp; Resources</a></li>
+          <li><a href="/services/software-ai.html">Software, AI &amp; Data</a></li>
+          <li><a href="/services/hpc-cloud.html">HPC &amp; Cloud</a></li>
+          <li><a href="/services/training-support.html">Training &amp; Support</a></li>
+          <li><a href="/services.html">All services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Solutions</h2>
+        <ul class="footer__links">
+          <li><a href="/solutions/public-health.html">Public health labs</a></li>
+          <li><a href="/solutions/research-academia.html">Research &amp; academia</a></li>
+          <li><a href="/solutions/pharma-biotech.html">Pharma &amp; biotech R&amp;D</a></li>
+          <li><a href="/solutions/health-tech.html">Health-tech &amp; startups</a></li>
+        </ul>
+        <h2 class="footer__heading footer__heading--gap">Platforms</h2>
+        <ul class="footer__links">
+          <li><a href="/platforms/fluxlab.html">FluxLab</a></li>
+          <li><a href="/platforms/genoflow.html">GenoFlow</a></li>
+          <li><a href="/platforms/academy.html">Nsoroma Academy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Resources</h2>
+        <ul class="footer__links">
+          <li><a href="/insights.html">Insights</a></li>
+          <li><a href="/assessment.html">Readiness assessment</a></li>
+          <li><a href="/open-science.html">Open science &amp; tools</a></li>
+          <li><a href="/research.html">Research &amp; publications</a></li>
+          <li><a href="/glossary.html">Glossary</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Company</h2>
+        <ul class="footer__links">
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/how-we-work.html">How we work</a></li>
+          <li><a href="/partners.html">Partner with us</a></li>
+          <li><a href="/careers.html">Careers &amp; associates</a></li>
+          <li><a href="/brand.html">Brand &amp; press kit</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__art-credit">Illustrations by <a href="https://storyset.com/">Storyset</a> · Photography via <a href="https://www.pexels.com/">Pexels</a> &amp; <a href="https://unsplash.com/">Unsplash</a> · <a href="/credits.html">Asset credits</a></p>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Nsoroma Biotech. All rights reserved. · Rigorous · Computational · African-led · Collaborative · Trusted</span>
+      <ul>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__word" aria-hidden="true">NSOROMA</div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-up"></use></svg></button>
+
+<!-- @footer:end -->
+<script src="/assets/js/pages/pipelines.js" defer></script>
+</body>
+</html>

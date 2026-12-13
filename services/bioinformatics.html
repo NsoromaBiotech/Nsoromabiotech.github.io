@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bioinformatics &amp; Research Support · Nsoroma Biotech</title>
+<meta name="description" content="End-to-end NGS analysis: WGS, amplicon, metagenomics and RNA-seq, pathogen surveillance, biostatistics and analytical support for MSc, MPhil and PhD research.">
+<meta name="keywords" content="bioinformatics, NGS analysis, WGS, amplicon, metagenomics, RNA-seq, AMR profiling, phylogenetics, outbreak genomics, PhD thesis analysis, biostatistics, DESeq2, Kraken2, IQ-TREE, Snippy, DADA2">
+<!-- @head:start -->
+<link rel="canonical" href="https://nsoromabiotech.github.io/services/bioinformatics.html">
+<meta name="theme-color" content="#0B2D58">
+<meta name="author" content="Nsoroma Biotech">
+<meta property="og:site_name" content="Nsoroma Biotech">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bioinformatics &amp; Research Support · Nsoroma Biotech">
+<meta property="og:description" content="End-to-end NGS analysis: WGS, amplicon, metagenomics and RNA-seq, pathogen surveillance, biostatistics and analytical support for MSc, MPhil and PhD research.">
+<meta property="og:url" content="https://nsoromabiotech.github.io/services/bioinformatics.html">
+<meta property="og:image" content="https://nsoromabiotech.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bioinformatics &amp; Research Support · Nsoroma Biotech">
+<meta name="twitter:description" content="End-to-end NGS analysis: WGS, amplicon, metagenomics and RNA-seq, pathogen surveillance, biostatistics and analytical support for MSc, MPhil and PhD research.">
+<meta name="twitter:image" content="https://nsoromabiotech.github.io/assets/img/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/favicon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Montserrat:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css?v=fa9b6ef945e9636b1edba9fa">
+<link rel="stylesheet" href="/assets/css/pages/experience.css?v=fa9b6ef945e9636b1edba9fa">
+<link rel="stylesheet" href="/assets/css/pages/visuals.css?v=fa9b6ef945e9636b1edba9fa">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/js/main.js?v=e3ae75f2b81dc811" defer></script>
+<script src="/assets/js/pages/experience.js?v=e3ae75f2b81dc811" defer></script>
+
+<!-- @head:end -->
+<link rel="stylesheet" href="/assets/css/pages/bioinformatics.css">
+</head>
+<body data-section="services" class="page-bioinformatics">
+<!-- @header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Nsoroma Biotech home">
+      <img class="brand__mark brand__mark--dark" src="/assets/img/mark-dark.svg" alt="" width="40" height="40">
+      <img class="brand__mark brand__mark--light" src="/assets/img/mark.svg" alt="" width="40" height="40">
+      <span class="brand__word"><span class="brand__name">NSOROMA</span><span class="brand__sub">BIOTECH</span></span>
+    </a>
+    <button class="search-trigger search-trigger--mobile" type="button" data-palette-open aria-label="Search the site"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg class="icon icon--menu" aria-hidden="true"><use href="/assets/img/icons.svg#i-menu"></use></svg>
+      <svg class="icon icon--close" aria-hidden="true"><use href="/assets/img/icons.svg#i-close"></use></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li class="nav__item has-menu">
+          <button class="nav__link is-current" type="button" aria-expanded="false" data-nav="services">Services <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu">
+            <div class="menu__grid">
+              <a class="menu__link" href="/services/strategic-consulting.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-compass"></use></svg></span><span><span class="menu__title">Strategic Consulting</span><span class="menu__desc">Roadmaps, funding strategy &amp; capacity building</span></span></a>
+              <a class="menu__link" href="/services/bioinformatics.html" aria-current="page"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span><span><span class="menu__title">Bioinformatics &amp; Research Support</span><span class="menu__desc">NGS analysis, pathogen genomics &amp; thesis support</span></span></a>
+              <a class="menu__link" href="/services/cheminformatics.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-molecule"></use></svg></span><span><span class="menu__title">Cheminformatics &amp; Structural Biology</span><span class="menu__desc">AlphaFold, docking, DFT &amp; target discovery</span></span></a>
+              <a class="menu__link" href="/services/pipelines.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg></span><span><span class="menu__title">Pipeline &amp; Resource Development</span><span class="menu__desc">Nextflow, Snakemake, containers &amp; SOPs</span></span></a>
+              <a class="menu__link" href="/services/software-ai.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-ai-chip"></use></svg></span><span><span class="menu__title">Scientific Software, AI &amp; Data</span><span class="menu__desc">LIMS, web &amp; mobile apps, ML and LLMs</span></span></a>
+              <a class="menu__link" href="/services/hpc-cloud.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-server"></use></svg></span><span><span class="menu__title">HPC &amp; Cloud Infrastructure</span><span class="menu__desc">Clusters, schedulers, GPUs &amp; cloud migration</span></span></a>
+              <a class="menu__link" href="/services/training-support.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span><span class="menu__title">Training &amp; Technical Support</span><span class="menu__desc">Bootcamps, workshops &amp; support plans</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Seven pillars, one partner.</span><a class="link-arrow" href="/services.html">All services </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="solutions">Solutions <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow">
+            <div class="menu__grid">
+              <a class="menu__link" href="/solutions/public-health.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-heart-pulse"></use></svg></span><span><span class="menu__title">Public health laboratories</span><span class="menu__desc">Surveillance-ready genomics, owned by your team</span></span></a>
+              <a class="menu__link" href="/solutions/research-academia.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span><span class="menu__title">Research &amp; academia</span><span class="menu__desc">Theses, grants, papers and research computing</span></span></a>
+              <a class="menu__link" href="/solutions/pharma-biotech.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-pill"></use></svg></span><span><span class="menu__title">Pharma &amp; biotech R&amp;D</span><span class="menu__desc">From target to ranked shortlist, faster</span></span></a>
+              <a class="menu__link" href="/solutions/health-tech.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-rocket"></use></svg></span><span><span class="menu__title">Health-tech &amp; startups</span><span class="menu__desc">Scientific software that survives real labs</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Solutions by organisation.</span><a class="link-arrow" href="/solutions.html">All solutions </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="platforms">Platforms <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow">
+            <div class="menu__grid">
+              <a class="menu__link" href="/platforms/fluxlab.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg></span><span><span class="menu__title">FluxLab</span><span class="menu__desc">Lab inventory, sample tracking &amp; management</span></span></a>
+              <a class="menu__link" href="/platforms/genoflow.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span><span><span class="menu__title">GenoFlow</span><span class="menu__desc">Automated pathogen genomics &amp; surveillance</span></span></a>
+              <a class="menu__link" href="/platforms/academy.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span><span><span class="menu__title">Nsoroma Academy</span><span class="menu__desc">Cohort-based &amp; bespoke training portal</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Built from real lab work.</span><a class="link-arrow" href="/platforms.html">All platforms </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="resources">Resources <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--right">
+            <div class="menu__grid">
+              <a class="menu__link" href="/insights.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-book"></use></svg></span><span><span class="menu__title">Insights</span><span class="menu__desc">Field notes on reproducible science</span></span></a>
+              <a class="menu__link" href="/assessment.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-radar"></use></svg></span><span><span class="menu__title">Readiness assessment</span><span class="menu__desc">Score your genomics capacity in 5 minutes</span></span></a>
+              <a class="menu__link" href="/open-science.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg></span><span><span class="menu__title">Open science &amp; tools</span><span class="menu__desc">Pipelines and tools we share openly</span></span></a>
+              <a class="menu__link" href="/research.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span><span><span class="menu__title">Research &amp; publications</span><span class="menu__desc">Peer-reviewed work and talks</span></span></a>
+              <a class="menu__link" href="/glossary.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-text"></use></svg></span><span><span class="menu__title">Glossary</span><span class="menu__desc">Bioinformatics terms, explained plainly</span></span></a>
+              <a class="menu__link" href="/faq.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-help"></use></svg></span><span><span class="menu__title">FAQ</span><span class="menu__desc">Answers before you ask</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Learn, assess, explore.</span><a class="link-arrow" href="/insights.html">Latest insights </a></div>
+          </div>
+        </li>
+        <li class="nav__item has-menu">
+          <button class="nav__link" type="button" aria-expanded="false" data-nav="company">Company <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chevron-down"></use></svg></button>
+          <div class="menu menu--narrow menu--right">
+            <div class="menu__grid">
+              <a class="menu__link" href="/about.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-nexus"></use></svg></span><span><span class="menu__title">About Nsoroma</span><span class="menu__desc">Our story, mission and founder</span></span></a>
+              <a class="menu__link" href="/how-we-work.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-map"></use></svg></span><span><span class="menu__title">How we work</span><span class="menu__desc">Method, engagement models, standards</span></span></a>
+              <a class="menu__link" href="/partners.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-handshake"></use></svg></span><span><span class="menu__title">Partner with us</span><span class="menu__desc">Design partners, consortia &amp; grants</span></span></a>
+              <a class="menu__link" href="/careers.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-briefcase"></use></svg></span><span><span class="menu__title">Careers &amp; associates</span><span class="menu__desc">Join the constellation</span></span></a>
+              <a class="menu__link" href="/brand.html"><span class="menu__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-star"></use></svg></span><span><span class="menu__title">Brand &amp; press</span><span class="menu__desc">Logos, colours and boilerplate</span></span></a>
+            </div>
+            <div class="menu__foot"><span>Based in Accra, working worldwide.</span><a class="link-arrow" href="/contact.html">Contact us </a></div>
+          </div>
+        </li>
+      </ul>
+      <div class="nav__actions">
+        <button class="search-trigger" type="button" data-palette-open aria-label="Search the site"><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/img/icons.svg#i-search"></use></svg>Search <kbd data-palette-kbd>⌘K</kbd></button>
+        <a class="btn btn--gold btn--sm" href="/contact.html">Start a project </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- @header:end -->
+<main id="main">
+
+  <!-- HERO ================================================================= -->
+  <section class="page-hero" aria-labelledby="page-title">
+    <canvas class="page-hero__canvas" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/services.html">Services</a></li>
+          <li aria-current="page">Bioinformatics &amp; Research Support</li>
+        </ol>
+      </nav>
+      <div class="page-hero__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Service 02</p>
+          <h1 id="page-title" data-reveal data-reveal-delay=".08">Sequencing data, turned into <span class="text-gradient">answers you can defend.</span></h1>
+          <p class="lead" data-reveal data-reveal-delay=".16">We take raw reads to finished results: whole genomes, amplicons, metagenomes and transcriptomes, pathogen surveillance from AMR profiling to outbreak phylogenetics, and the statistics and figures that carry a paper or a thesis. Every analysis arrives with the code, the versions and a walkthrough, so your team can run it again without us.</p>
+          <div class="page-hero__actions" data-reveal data-reveal-delay=".24">
+            <a class="btn btn--gold btn--lg" href="/contact.html?topic=bioinformatics">Start a project </a>
+            <a class="btn btn--ghost btn--lg" href="#approach">See the approach</a>
+          </div>
+          <ul class="chip-list page-hero__meta" data-reveal data-reveal-delay=".3">
+            <li class="chip chip--mono">WGS</li>
+            <li class="chip chip--mono">Amplicon</li>
+            <li class="chip chip--mono">Metagenomics</li>
+            <li class="chip chip--mono">RNA-seq</li>
+            <li class="chip chip--mono">AMR</li>
+            <li class="chip chip--mono">Phylogenetics</li>
+          </ul>
+        </div>
+
+        <div class="hero-viz" data-reveal="zoom" data-reveal-delay=".2" aria-hidden="true">
+          <div class="hero-viz__glow"></div>
+          <svg class="helix" viewBox="0 0 320 340" role="presentation" focusable="false">
+            <defs>
+              <linearGradient id="bioStrandA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6ea1ff"></stop>
+                <stop offset="55%" stop-color="#3be08a"></stop>
+                <stop offset="100%" stop-color="#ffd24a"></stop>
+              </linearGradient>
+              <linearGradient id="bioStrandB" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffd24a"></stop>
+                <stop offset="50%" stop-color="#6ea1ff"></stop>
+                <stop offset="100%" stop-color="#3be08a"></stop>
+              </linearGradient>
+            </defs>
+            <g class="helix__rungs">
+              <line x1="115" y1="28" x2="205" y2="28"></line>
+              <line x1="100" y1="50" x2="220" y2="50"></line>
+              <line x1="115" y1="72" x2="205" y2="72"></line>
+              <line x1="115" y1="108" x2="205" y2="108"></line>
+              <line x1="100" y1="130" x2="220" y2="130"></line>
+              <line x1="115" y1="152" x2="205" y2="152"></line>
+              <line x1="115" y1="188" x2="205" y2="188"></line>
+              <line x1="100" y1="210" x2="220" y2="210"></line>
+              <line x1="115" y1="232" x2="205" y2="232"></line>
+              <line x1="115" y1="268" x2="205" y2="268"></line>
+              <line x1="100" y1="290" x2="220" y2="290"></line>
+              <line x1="115" y1="312" x2="205" y2="312"></line>
+            </g>
+            <path class="helix__strand" stroke="url(#bioStrandA)" d="M160 10 C240 30 240 70 160 90 C80 110 80 150 160 170 C240 190 240 230 160 250 C80 270 80 310 160 330"></path>
+            <path class="helix__strand" stroke="url(#bioStrandB)" d="M160 10 C80 30 80 70 160 90 C240 110 240 150 160 170 C80 190 80 230 160 250 C240 270 240 310 160 330"></path>
+            <path class="helix__spark" d="M160 10 C240 30 240 70 160 90 C80 110 80 150 160 170 C240 190 240 230 160 250 C80 270 80 310 160 330"></path>
+            <g class="helix__nodes">
+              <circle cx="220" cy="50" r="5"></circle>
+              <circle cx="100" cy="130" r="5"></circle>
+              <circle cx="220" cy="210" r="5"></circle>
+              <circle cx="100" cy="290" r="5"></circle>
+            </g>
+          </svg>
+          <div class="hero-viz__reads">
+            <span style="--h:38%"></span><span style="--h:66%"></span><span style="--h:52%"></span><span style="--h:88%"></span>
+            <span style="--h:74%"></span><span style="--h:46%"></span><span style="--h:92%"></span><span style="--h:58%"></span>
+            <span style="--h:70%"></span><span style="--h:40%"></span><span style="--h:84%"></span><span style="--h:62%"></span>
+            <span style="--h:50%"></span><span style="--h:78%"></span><span style="--h:44%"></span><span style="--h:68%"></span>
+          </div>
+          <p class="hero-viz__cap"><span>reads_R1.fastq.gz</span><span>assembly.fasta</span><span>core.treefile</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW ============================================================== -->
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="container">
+      <div class="split split--wide-left split--top">
+        <div>
+          <p class="eyebrow" data-reveal>The challenge</p>
+          <h2 id="overview-title" data-reveal>The run finished. The analysis did not.</h2>
+          <p class="lead" data-reveal>Sequencing is now the easy part. Across the labs and research groups we speak to, the same situations come up again and again.</p>
+          <ul class="situations" data-reveal-stagger=".06">
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-clock"></use></svg><span>Reads from three months ago are still sitting on a hard drive because nobody has had time to open them.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg><span>One person left and took the only copy of the analysis with them, along with the parameters they used.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg><span>A reviewer has asked for software versions, filtering thresholds and a reproducible method, and the answers are scattered across a laptop.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg><span>An outbreak needs a cluster answer this week, not a manuscript next year.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg><span>A postgraduate researcher has good data, a looming submission date and no analyst to sit with.</span></li>
+          </ul>
+        </div>
+
+        <div class="answer-card card" data-reveal="right">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span>
+          <h3 class="card__title">What we do about it</h3>
+          <p class="card__text">We take the analysis end to end and leave your team able to repeat it. Not a black box, and not a one-off favour.</p>
+          <ul class="checklist mt-3">
+            <li>An analysis plan agreed before anything runs, including the thresholds we will use and why</li>
+            <li>Every step scripted and version controlled, with pinned containers or environments</li>
+            <li>Honest quality control: failed samples are reported, not quietly dropped</li>
+            <li>Results delivered as tables, figures and a written interpretation, not just output folders</li>
+            <li>A recorded walkthrough and documentation so the next run is yours</li>
+          </ul>
+          <p class="small muted mt-3">You own the code, the results and the data. We keep nothing we do not need.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES ========================================================== -->
+  <section class="section section--mist" id="deliverables" aria-labelledby="deliverables-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>What we deliver</p>
+          <h2 id="deliverables-title" data-reveal>Six kinds of work, one set of <span class="text-gradient">standards.</span></h2>
+        </div>
+        <p class="lead" data-reveal>Bring us one dataset or a whole programme. Each strand below lists what actually lands in your hands at the end, in formats you can open, cite and rerun.</p>
+      </div>
+
+      <div class="grid grid--3 grid--fixed" data-reveal-stagger=".07">
+        <div class="card card--ribbon">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg></span>
+          <h3 class="card__title">Whole-genome sequencing</h3>
+          <p class="card__text">Bacterial and viral genomes from Illumina short reads, Oxford Nanopore long reads, or both combined. Assembly, typing and characterisation to a standard that holds up in a public repository.</p>
+          <ul class="card__list">
+            <li>Polished assemblies with a QUAST and CheckM quality table, plus per-sample pass or fail calls</li>
+            <li>MLST, serotyping or lineage assignment, and annotated genomes (Bakta or Prokka)</li>
+            <li>Reference-based variant calls with filtering criteria written down</li>
+          </ul>
+        </div>
+
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-test-tube"></use></svg></span>
+          <h3 class="card__title">Amplicon &amp; targeted sequencing</h3>
+          <p class="card__text">16S and ITS community profiling, and targeted panels such as molecular inversion probes or tiled viral amplicons where the question is about variants rather than taxa.</p>
+          <ul class="card__list">
+            <li>ASV tables with taxonomy assigned against SILVA or GTDB, and the chimera and filtering statistics behind them</li>
+            <li>Alpha and beta diversity with the statistical test stated, not just a plot</li>
+            <li>Haplotype or variant calls per locus for targeted panels, with coverage evidence</li>
+          </ul>
+        </div>
+
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-layers"></use></svg></span>
+          <h3 class="card__title">Metagenomics &amp; microbiome</h3>
+          <p class="card__text">Shotgun metagenomes from clinical, environmental and wastewater samples, profiled and assembled with the limits of each method made explicit.</p>
+          <ul class="card__list">
+            <li>Host-depleted read sets and a documented contamination and negative-control assessment</li>
+            <li>Kraken2 and Bracken abundance profiles with confidence thresholds and read-count caveats</li>
+            <li>Metagenome-assembled genomes with completeness and contamination scores</li>
+          </ul>
+        </div>
+
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span>
+          <h3 class="card__title">Pathogen surveillance &amp; outbreak genomics</h3>
+          <p class="card__text">The work that turns a batch of isolates into a public health answer: who is related to whom, what resistance is circulating, and how confident you can be.</p>
+          <ul class="card__list">
+            <li>AMR and virulence determinant tables from AMRFinderPlus and ResFinder, with acquired genes and point mutations separated</li>
+            <li>SNP distance matrices, recombination-aware alignments and clusters with the threshold justified</li>
+            <li>Maximum-likelihood or time-scaled phylogenies with support values, plus a surveillance report an epidemiologist can read</li>
+          </ul>
+        </div>
+
+        <div class="card card--ribbon">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chart"></use></svg></span>
+          <h3 class="card__title">Transcriptomics &amp; expression</h3>
+          <p class="card__text">Bulk RNA-seq for host response, pathogen transcriptomes and treatment studies, analysed with a design matrix that matches how the samples were actually collected.</p>
+          <ul class="card__list">
+            <li>Quality-controlled count matrices with library-size and PCA diagnostics</li>
+            <li>Differential expression from DESeq2 or edgeR with shrunken fold changes and adjusted p-values</li>
+            <li>GO and KEGG enrichment or GSEA, reported with the background set stated</li>
+          </ul>
+        </div>
+
+        <div class="card card--ribbon">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-bar-chart"></use></svg></span>
+          <h3 class="card__title">Biostatistics &amp; manuscript figures</h3>
+          <p class="card__text">The analysis around the sequencing: study design, epidemiological and clinical data, and the figures that have to survive peer review.</p>
+          <ul class="card__list">
+            <li>An analysis plan with the model, covariates and multiple-testing approach set out before results are seen</li>
+            <li>Publication-quality figures from scripts you keep, in ggplot2, matplotlib or ggtree</li>
+            <li>A methods paragraph with tool versions, parameters and references, ready for you to adapt</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNATURE: PIPELINES BY DATA TYPE ===================================== -->
+  <section class="section section--dark" id="pipelines" aria-labelledby="pipelines-title">
+    <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>How the analysis runs</p>
+        <h2 id="pipelines-title" data-reveal>Four data types. <span class="text-gradient">One standard of evidence.</span></h2>
+        <p class="lead mx-auto" data-reveal>Pick the data you have. Each route shows the real steps, the tools we reach for first, and what lands in your hands. Tools are chosen per project: these are our defaults, not the only option.</p>
+      </div>
+
+      <div class="tabs dt-tabs" data-tabs data-reveal>
+        <div class="tabs__list mx-auto" role="tablist" aria-label="Choose your data type">
+          <button class="tabs__tab" role="tab" id="tab-wgs" aria-controls="panel-wgs" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-dna"></use></svg>WGS</button>
+          <button class="tabs__tab" role="tab" id="tab-amp" aria-controls="panel-amp" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-test-tube"></use></svg>Amplicon</button>
+          <button class="tabs__tab" role="tab" id="tab-meta" aria-controls="panel-meta" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-layers"></use></svg>Metagenomics</button>
+          <button class="tabs__tab" role="tab" id="tab-rna" aria-controls="panel-rna" aria-selected="false"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chart"></use></svg>RNA-seq</button>
+        </div>
+
+        <!-- WGS -->
+        <div class="tabs__panel" role="tabpanel" id="panel-wgs" aria-labelledby="tab-wgs">
+          <ol class="pipeline" style="--nodes:6">
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-sliders"></use></svg></span><span class="pipeline__label">Read QC</span><span class="pipeline__sub">fastp · FastQC · MultiQC</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-layers"></use></svg></span><span class="pipeline__label">Assembly</span><span class="pipeline__sub">SPAdes · Shovill · Flye</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-check-circle"></use></svg></span><span class="pipeline__label">Assembly QC</span><span class="pipeline__sub">QUAST · CheckM · Kraken2</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-shield"></use></svg></span><span class="pipeline__label">Typing &amp; AMR</span><span class="pipeline__sub">MLST · AMRFinderPlus · ResFinder</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-git-branch"></use></svg></span><span class="pipeline__label">Variants &amp; tree</span><span class="pipeline__sub">Snippy · Gubbins · IQ-TREE</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span><span class="pipeline__label">Report</span><span class="pipeline__sub">tables · figures · interpretation</span></li>
+          </ol>
+
+          <div class="dt-grid">
+            <div class="dt-note">
+              <h3 class="h4">Bacterial and viral genomes, isolate by isolate</h3>
+              <p>Reads are trimmed and screened for contamination before anything is assembled. We assemble with SPAdes or Shovill for short reads and Flye with Medaka polishing for Nanopore, then check every assembly against size, contig count, completeness and contamination expectations for the species. Only genomes that pass carry forward into typing, resistance profiling and phylogenetics, and the ones that fail are listed with the reason.</p>
+              <ul class="chip-list mt-3">
+                <li class="chip chip--mono">Illumina</li><li class="chip chip--mono">Nanopore</li><li class="chip chip--mono">Hybrid</li><li class="chip chip--mono">Bakta / Prokka</li><li class="chip chip--mono">snp-dists</li><li class="chip chip--mono">Nextstrain-ready</li>
+              </ul>
+            </div>
+            <div class="card card--glass">
+              <p class="eyebrow eyebrow--plain">You receive</p>
+              <ul class="card__list mt-0">
+                <li>Assemblies, annotations and a per-sample QC table with pass or fail decisions</li>
+                <li>Sequence type, serotype or lineage per isolate</li>
+                <li>AMR and virulence determinants, with acquired genes and resistance mutations reported separately</li>
+                <li>A core-genome alignment, SNP distance matrix and annotated phylogeny</li>
+                <li>The repository that produced all of it, with versions pinned</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- AMPLICON -->
+        <div class="tabs__panel" role="tabpanel" id="panel-amp" aria-labelledby="tab-amp" hidden>
+          <ol class="pipeline" style="--nodes:6">
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-sliders"></use></svg></span><span class="pipeline__label">Primer trimming</span><span class="pipeline__sub">cutadapt · demultiplexing</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-zap"></use></svg></span><span class="pipeline__label">Quality filtering</span><span class="pipeline__sub">DADA2 filterAndTrim</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-grid"></use></svg></span><span class="pipeline__label">Denoising</span><span class="pipeline__sub">DADA2 ASVs · merge · chimeras</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-leaf"></use></svg></span><span class="pipeline__label">Taxonomy</span><span class="pipeline__sub">SILVA · GTDB · UNITE</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-chart"></use></svg></span><span class="pipeline__label">Diversity or variants</span><span class="pipeline__sub">phyloseq · vegan · SeekDeep</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span><span class="pipeline__label">Report</span><span class="pipeline__sub">tables · ordinations · stats</span></li>
+          </ol>
+
+          <div class="dt-grid">
+            <div class="dt-note">
+              <h3 class="h4">Community profiling and targeted panels</h3>
+              <p>Primers come off before denoising, because leaving them in produces spurious variants. For community work we build exact sequence variants with DADA2 rather than clustering at an arbitrary identity, assign taxonomy against SILVA, GTDB or UNITE, and report diversity with the test and the rarefaction decision stated. For targeted panels, including molecular inversion probes and tiled viral amplicons, the same reads are pushed through variant and haplotype calling instead, with per-locus coverage reported alongside every call.</p>
+              <ul class="chip-list mt-3">
+                <li class="chip chip--mono">16S / ITS</li><li class="chip chip--mono">QIIME 2</li><li class="chip chip--mono">DADA2</li><li class="chip chip--mono">SeekDeep</li><li class="chip chip--mono">MIP panels</li><li class="chip chip--mono">iVar</li>
+              </ul>
+            </div>
+            <div class="card card--glass">
+              <p class="eyebrow eyebrow--plain">You receive</p>
+              <ul class="card__list mt-0">
+                <li>An ASV or feature table with taxonomy, plus the read-tracking table from raw to final</li>
+                <li>Alpha and beta diversity results with ordinations and the statistical test applied</li>
+                <li>Differential abundance where the design supports it, with the method and its assumptions named</li>
+                <li>For targeted panels: per-sample haplotypes or variants with coverage and depth evidence</li>
+                <li>Negative and positive control results reported in the open</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- METAGENOMICS -->
+        <div class="tabs__panel" role="tabpanel" id="panel-meta" aria-labelledby="tab-meta" hidden>
+          <ol class="pipeline" style="--nodes:6">
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-sliders"></use></svg></span><span class="pipeline__label">QC &amp; host removal</span><span class="pipeline__sub">fastp · Bowtie2 vs host</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-database"></use></svg></span><span class="pipeline__label">Classification</span><span class="pipeline__sub">Kraken2 · Bracken</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-layers"></use></svg></span><span class="pipeline__label">Assembly</span><span class="pipeline__sub">MEGAHIT · metaSPAdes</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-box"></use></svg></span><span class="pipeline__label">Binning</span><span class="pipeline__sub">MetaBAT2 · CheckM2</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-shield"></use></svg></span><span class="pipeline__label">AMR &amp; function</span><span class="pipeline__sub">AMRFinderPlus · abricate · HUMAnN</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span><span class="pipeline__label">Report</span><span class="pipeline__sub">profiles · MAGs · caveats</span></li>
+          </ol>
+
+          <div class="dt-grid">
+            <div class="dt-note">
+              <h3 class="h4">Clinical, environmental and wastewater metagenomes</h3>
+              <p>Host reads are removed first, both for signal and for privacy. Classification with Kraken2 and abundance re-estimation with Bracken give the community profile, and we are explicit about what that profile can and cannot say: a hit at low read count in a complex sample is a hypothesis, not a detection. Where the question needs genomes rather than proportions, we assemble and bin, then report completeness and contamination for every bin we hand over.</p>
+              <ul class="chip-list mt-3">
+                <li class="chip chip--mono">Wastewater</li><li class="chip chip--mono">Clinical</li><li class="chip chip--mono">Nanopore</li><li class="chip chip--mono">MAGs</li><li class="chip chip--mono">Decontam</li><li class="chip chip--mono">Krona</li>
+              </ul>
+            </div>
+            <div class="card card--glass">
+              <p class="eyebrow eyebrow--plain">You receive</p>
+              <ul class="card__list mt-0">
+                <li>Host-depleted read sets, retained for you with the depletion statistics</li>
+                <li>Taxonomic profiles at the ranks the data supports, with thresholds documented</li>
+                <li>Assemblies and metagenome-assembled genomes with CheckM2 scores</li>
+                <li>Resistance gene and functional profiles, with abundance normalised and the method stated</li>
+                <li>A written limitations section you can lift into a manuscript</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- RNA-SEQ -->
+        <div class="tabs__panel" role="tabpanel" id="panel-rna" aria-labelledby="tab-rna" hidden>
+          <ol class="pipeline" style="--nodes:6">
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-sliders"></use></svg></span><span class="pipeline__label">Read QC</span><span class="pipeline__sub">fastp · FastQC · MultiQC</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-activity"></use></svg></span><span class="pipeline__label">Align or quantify</span><span class="pipeline__sub">STAR · Salmon</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-grid"></use></svg></span><span class="pipeline__label">Counts &amp; QC</span><span class="pipeline__sub">featureCounts · tximport · PCA</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-bar-chart"></use></svg></span><span class="pipeline__label">Differential expression</span><span class="pipeline__sub">DESeq2 · edgeR · limma-voom</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-target"></use></svg></span><span class="pipeline__label">Enrichment</span><span class="pipeline__sub">clusterProfiler · GSEA</span></li>
+            <li class="pipeline__node"><span class="pipeline__dot"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-file"></use></svg></span><span class="pipeline__label">Report</span><span class="pipeline__sub">DE tables · figures · methods</span></li>
+          </ol>
+
+          <div class="dt-grid">
+            <div class="dt-note">
+              <h3 class="h4">Host response, pathogen transcriptomes and treatment studies</h3>
+              <p>The design matrix is agreed before the first model runs, including batch effects and paired samples, because that decision shapes everything after it. We quantify with Salmon when a good transcriptome exists and align with STAR when the question needs genomic coordinates, then model counts in DESeq2 or edgeR. Fold changes are shrunk, p-values are adjusted, and the gene lists you receive come with the thresholds that produced them.</p>
+              <ul class="chip-list mt-3">
+                <li class="chip chip--mono">Bulk RNA-seq</li><li class="chip chip--mono">Dual RNA-seq</li><li class="chip chip--mono">Bacterial RNA-seq</li><li class="chip chip--mono">ggplot2</li><li class="chip chip--mono">ComplexHeatmap</li><li class="chip chip--mono">GEO-ready</li>
+              </ul>
+            </div>
+            <div class="card card--glass">
+              <p class="eyebrow eyebrow--plain">You receive</p>
+              <ul class="card__list mt-0">
+                <li>A count matrix with sample-level QC, PCA and outlier assessment</li>
+                <li>Differential expression tables with shrunken log2 fold changes and adjusted p-values</li>
+                <li>Volcano plots, heatmaps and enrichment figures as scripts plus vector files</li>
+                <li>Enrichment results with the background gene set and multiple-testing method stated</li>
+                <li>A submission-ready processed data bundle for GEO or ArrayExpress</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH SUPPORT ====================================================== -->
+  <section class="section" id="research-support" aria-labelledby="research-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Research support</p>
+          <h2 id="research-title" data-reveal>For MSc, MPhil and PhD researchers, <span class="text-gradient">and the labs behind them.</span></h2>
+        </div>
+        <p class="lead" data-reveal>Postgraduate research rarely fails for lack of effort. It stalls when a student is handed a dataset and a deadline with no analyst in the building. We sit on the other side of that gap, as a technical supervisor who teaches while the work gets done.</p>
+      </div>
+
+      <div class="grid grid--2" data-reveal-stagger=".08">
+        <div class="card">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span>
+          <h3 class="card__title">If you are the researcher</h3>
+          <p class="card__text">We work alongside you from study design to viva, at whatever depth your supervisor and institution agree to.</p>
+          <ul class="checklist mt-3">
+            <li><strong>Study design advice</strong> before sequencing: sample size, controls, batching and what the design will and will not let you claim</li>
+            <li><strong>A written analysis plan</strong> that you can take to your supervisor and your committee</li>
+            <li><strong>Analyses run transparently</strong>, with documented code you receive and can run yourself</li>
+            <li><strong>Statistics</strong> chosen for your design, explained in plain language until you can defend the choice</li>
+            <li><strong>Thesis and manuscript figures</strong> produced from scripts, redrawn as many times as the chapter needs</li>
+            <li><strong>Methods-writing support</strong>: we supply accurate technical descriptions, versions and parameters for you to write up in your own words</li>
+            <li><strong>Viva preparation for the analysis</strong>: a mock session on your own results, including the questions examiners ask about thresholds and assumptions</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-users"></use></svg></span>
+          <h3 class="card__title">If you lead the group</h3>
+          <p class="card__text">Principal investigators, departments and core facilities use us as surge capacity and as a second pair of eyes that does not compete for authorship.</p>
+          <ul class="checklist mt-3">
+            <li><strong>Analytical capacity for a grant</strong>, scoped to the work packages and the reporting dates</li>
+            <li><strong>A reusable analysis stack</strong> for the whole group, so every student does not rebuild the same scripts</li>
+            <li><strong>Methods and analysis sections</strong> drafted for grant applications, with realistic compute and time estimates</li>
+            <li><strong>Review before submission</strong>: an independent check of thresholds, statistics and figures while there is still time to fix them</li>
+            <li><strong>Onboarding for new students</strong> through short, hands-on sessions on your own data</li>
+            <li><strong>Reviewer-response support</strong> when a revision asks for new analyses at short notice</li>
+          </ul>
+          <p class="card__text mt-3"><a class="link-arrow" href="/services/training-support.html">See training and support plans </a></p>
+        </div>
+      </div>
+
+      <div class="integrity" data-reveal>
+        <div class="integrity__head">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-shield"></use></svg></span>
+          <div>
+            <h3 class="h3">Our academic integrity commitment</h3>
+            <p>Analytical support is not authorship. We are explicit about the line, with students and with supervisors, before any work begins.</p>
+          </div>
+        </div>
+        <ul class="starlist integrity__list">
+          <li><strong>The student stays the author.</strong> The research question, the interpretation, the argument and the writing are yours.</li>
+          <li><strong>We teach as we analyse.</strong> Nothing is a black box: you get the reasoning behind every threshold and model, and the sessions to understand them.</li>
+          <li><strong>Code is handed over, always.</strong> Scripts, environments and data provenance come to you so you can rerun and explain the work under examination.</li>
+          <li><strong>We do not write theses and we do not ghost-write.</strong> We will supply accurate methods text describing what was run, for you to adapt and cite. We will not draft your chapters, results narrative or discussion.</li>
+          <li><strong>Your institution comes first.</strong> We follow your university's rules on external analytical support, and we are happy to be declared in your acknowledgements or declaration of assistance.</li>
+          <li><strong>We say no when we should.</strong> If a request crosses into work that should be yours, we will tell you and offer the teaching version instead.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH ============================================================== -->
+  <section class="section section--mist" id="approach" aria-labelledby="approach-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>How an engagement runs</p>
+        <h2 id="approach-title" data-reveal>Four stages, no surprises.</h2>
+        <p class="lead" data-reveal>Durations below are typical for a single dataset of moderate size. Larger programmes and surveillance work run on their own schedule, agreed up front.</p>
+      </div>
+
+      <ol class="steps steps--row" style="--steps:4" data-reveal-stagger=".09">
+        <li class="step">
+          <h3 class="step__title">Scope and inspect</h3>
+          <p class="step__text">A call to understand the biological question, then a look at the actual files: read counts, quality profiles, metadata completeness and reference choice. You get an honest assessment of what the data can answer before you commit.</p>
+          <span class="step__meta">Typically 3 to 5 working days</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Plan and pilot</h3>
+          <p class="step__text">We write the analysis plan: tools, parameters, thresholds, statistical model and deliverables. Then we run a pilot on a subset so the approach is tested and costed on your data rather than assumed.</p>
+          <span class="step__meta">Typically 1 to 2 weeks</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Analyse and review</h3>
+          <p class="step__text">The full analysis runs in a version-controlled repository, with scheduled checkpoints where you see intermediate results. Changes of direction happen here, in the open, not in a surprise at the end.</p>
+          <span class="step__meta">Typically 2 to 8 weeks</span>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Hand over and teach</h3>
+          <p class="step__text">Final results, figures, a written interpretation and the repository, plus a recorded walkthrough and a live session where your team reruns the pipeline themselves. Optional support afterwards for reviewer questions.</p>
+          <span class="step__meta">Typically 1 week, plus agreed support</span>
+        </li>
+      </ol>
+
+      <div class="notice notice--green mt-4" data-reveal>
+        <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-info"></use></svg>
+        <p>Work can run on our infrastructure or entirely on yours, under your accounts and your data governance. For sensitive or regulated data we default to your environment and sign a data agreement before any transfer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO ==================================================================== -->
+  <section class="section" id="who" aria-labelledby="who-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Who it is for</p>
+          <h2 id="who-title" data-reveal>Built for the people who have the data.</h2>
+        </div>
+        <p class="lead" data-reveal>Most of our bioinformatics work starts in one of four places. Each one needs a different first conversation.</p>
+      </div>
+
+      <div class="grid grid--4" data-reveal-stagger=".07">
+        <div class="card card--flat">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span>
+          <h3 class="card__title">PhD and MPhil researchers</h3>
+          <p class="card__text">You have your data and a submission date. You need analysis you can run, explain and defend, and someone to teach you the parts you will be examined on.</p>
+          <p class="small muted mt-3"><strong>First ask:</strong> a scoping call with your supervisor present.</p>
+        </div>
+        <div class="card card--flat">
+          <span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-users"></use></svg></span>
+          <h3 class="card__title">Principal investigators and research groups</h3>
+          <p class="card__text">You need analytical capacity for a funded project, a second opinion before submission, or a shared analysis stack so every student is not starting from scratch.</p>
+          <p class="small muted mt-3"><strong>First ask:</strong> the work packages and their reporting dates.</p>
+        </div>
+        <div class="card card--flat">
+          <span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-heart-pulse"></use></svg></span>
+          <h3 class="card__title">Public health and surveillance laboratories</h3>
+          <p class="card__text">You sequence routinely and need the analysis to be routine too: the same answer every week, in a format epidemiologists and your ministry can act on.</p>
+          <p class="small muted mt-3"><strong>First ask:</strong> your current turnaround and reporting format.</p>
+        </div>
+        <div class="card card--flat">
+          <span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-building"></use></svg></span>
+          <h3 class="card__title">University departments and clinical labs</h3>
+          <p class="card__text">You are building a dry-lab service beside the bench, and you need working analyses now while your own people are trained to take them over.</p>
+          <p class="small muted mt-3"><strong>First ask:</strong> who on your team will own this in a year.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS ================================================================== -->
+  <section class="section section--dark" id="tools" aria-labelledby="tools-title">
+    <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Tools &amp; standards</p>
+          <h2 id="tools-title" data-reveal>Open tools your reviewers already trust.</h2>
+        </div>
+        <p class="lead" data-reveal>We work with community software so your results can be checked, repeated and taken over by anyone. The right tool is chosen per project and written into the analysis plan.</p>
+      </div>
+
+      <div class="tool-cloud" data-reveal-stagger=".06">
+        <div class="tool-group">
+          <h3 class="tool-group__title">Quality control &amp; preprocessing</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">fastp</li><li class="chip chip--mono">FastQC</li><li class="chip chip--mono">MultiQC</li><li class="chip chip--mono">cutadapt</li><li class="chip chip--mono">Trimmomatic</li><li class="chip chip--mono">Dorado</li><li class="chip chip--mono">NanoPlot</li><li class="chip chip--mono">Bowtie2</li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3 class="tool-group__title">Assembly, annotation &amp; typing</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">SPAdes</li><li class="chip chip--mono">Shovill</li><li class="chip chip--mono">Unicycler</li><li class="chip chip--mono">Flye</li><li class="chip chip--mono">Medaka</li><li class="chip chip--mono">QUAST</li><li class="chip chip--mono">CheckM / CheckM2</li><li class="chip chip--mono">Bakta</li><li class="chip chip--mono">Prokka</li><li class="chip chip--mono">MLST</li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3 class="tool-group__title">AMR, virulence &amp; surveillance</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">AMRFinderPlus</li><li class="chip chip--mono">ResFinder</li><li class="chip chip--mono">abricate</li><li class="chip chip--mono">CARD / RGI</li><li class="chip chip--mono">PlasmidFinder</li><li class="chip chip--mono">VFDB</li><li class="chip chip--mono">Pathogenwatch</li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3 class="tool-group__title">Variants, phylogenetics &amp; outbreaks</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">BWA-MEM</li><li class="chip chip--mono">minimap2</li><li class="chip chip--mono">GATK</li><li class="chip chip--mono">bcftools</li><li class="chip chip--mono">Snippy</li><li class="chip chip--mono">Gubbins</li><li class="chip chip--mono">IQ-TREE</li><li class="chip chip--mono">RAxML-NG</li><li class="chip chip--mono">snp-dists</li><li class="chip chip--mono">TreeTime</li><li class="chip chip--mono">Nextstrain</li><li class="chip chip--mono">Microreact</li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3 class="tool-group__title">Amplicons, metagenomes &amp; transcriptomes</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">DADA2</li><li class="chip chip--mono">QIIME 2</li><li class="chip chip--mono">SeekDeep</li><li class="chip chip--mono">iVar</li><li class="chip chip--mono">Kraken2</li><li class="chip chip--mono">Bracken</li><li class="chip chip--mono">MEGAHIT</li><li class="chip chip--mono">metaSPAdes</li><li class="chip chip--mono">MetaBAT2</li><li class="chip chip--mono">STAR</li><li class="chip chip--mono">Salmon</li><li class="chip chip--mono">DESeq2</li><li class="chip chip--mono">edgeR</li>
+          </ul>
+        </div>
+        <div class="tool-group">
+          <h3 class="tool-group__title">Statistics, figures &amp; reproducibility</h3>
+          <ul class="chip-list">
+            <li class="chip chip--mono">R / tidyverse</li><li class="chip chip--mono">ggplot2</li><li class="chip chip--mono">ggtree</li><li class="chip chip--mono">ComplexHeatmap</li><li class="chip chip--mono">Python / pandas</li><li class="chip chip--mono">Jupyter</li><li class="chip chip--mono">Quarto</li><li class="chip chip--mono">Nextflow</li><li class="chip chip--mono">nf-core</li><li class="chip chip--mono">Snakemake</li><li class="chip chip--mono">Conda / Mamba</li><li class="chip chip--mono">Docker</li><li class="chip chip--mono">Singularity</li><li class="chip chip--mono">Git</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="tool-cloud__foot" data-reveal>Metadata and data sharing follow community guidance, including FAIR principles and the standards your repository or surveillance network expects. <a class="link-arrow" href="/services/pipelines.html">See pipeline development </a></p>
+    </div>
+  </section>
+
+  <!-- EXAMPLE ================================================================ -->
+  <section class="section" id="example" aria-labelledby="example-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Example engagement</p>
+        <h2 id="example-title" data-reveal>What a surveillance batch looks like, week by week.</h2>
+        <p class="lead" data-reveal>A composite scenario built to show the shape of the work, the checkpoints and the handover.</p>
+        <p data-reveal><span class="chip chip--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-info"></use></svg>Illustrative example, not a client project</span></p>
+      </div>
+
+      <div class="split split--wide-left split--top">
+        <div data-reveal>
+          <p class="example__brief"><strong>The situation.</strong> A reference laboratory has sequenced 96 bacterial isolates collected over two outbreak seasons. The reads are on the sequencer's drive. The team needs to know which isolates are related, what resistance they carry, and whether the current season looks like the last one. Two staff members want to learn to run it themselves.</p>
+          <ol class="timeline mt-4">
+            <li>
+              <span class="timeline__when">Week 1</span>
+              <h3 class="timeline__title">Scope, transfer and triage</h3>
+              <p>Data agreement signed, reads transferred to the agreed environment with checksums. Read counts and quality profiles reviewed, metadata sheet cleaned against a shared schema, and four samples flagged as likely contaminated before anything expensive runs.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Week 2</span>
+              <h3 class="timeline__title">Analysis plan and pilot</h3>
+              <p>A written plan fixes the reference, assembly tool, QC thresholds, AMR databases and the SNP threshold for calling a cluster, with the reasoning for each. The plan is run end to end on twelve isolates and reviewed together.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Weeks 3 to 5</span>
+              <h3 class="timeline__title">Full analysis</h3>
+              <p>All 96 isolates assembled, assessed and typed. Resistance and virulence determinants profiled, core-genome alignment built with recombination accounted for, and a maximum-likelihood tree inferred with support values. Failures listed with reasons rather than dropped.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Week 6</span>
+              <h3 class="timeline__title">Interpretation and report</h3>
+              <p>Clusters described against the agreed threshold, resistance patterns summarised by season, and a short report written for the epidemiology team. Figures delivered as vector files plus the scripts that drew them.</p>
+            </li>
+            <li>
+              <span class="timeline__when">Week 7</span>
+              <h3 class="timeline__title">Handover and training</h3>
+              <p>The two named staff rerun the whole pipeline on the same data in a live session, then on a fresh batch unaided. The repository, containers and a recorded walkthrough are transferred to the laboratory's own accounts.</p>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="card card--dark example__card" data-reveal="right">
+          <p class="eyebrow eyebrow--plain">At the end, the laboratory holds</p>
+          <ul class="card__list mt-0">
+            <li>96 assemblies, annotations and a QC table with documented pass or fail calls</li>
+            <li>An AMR and virulence profile per isolate, with acquired genes and point mutations separated</li>
+            <li>A SNP distance matrix, cluster assignments and an annotated phylogeny</li>
+            <li>A surveillance report written for non-specialist readers</li>
+            <li>A version-controlled repository with pinned containers and a README</li>
+            <li>Two staff who have run the pipeline themselves, start to finish</li>
+          </ul>
+          <hr>
+          <p class="small muted">Timelines in this example assume reads are already available and metadata is reasonably complete. Real schedules are agreed in writing before work starts, and costs are quoted per project.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ==================================================================== -->
+  <section class="section section--mist" id="faq" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>Questions</p>
+        <h2 id="faq-title" data-reveal>Before you write to us.</h2>
+      </div>
+
+      <div class="faq" data-reveal>
+        <details>
+          <summary>What do you need from us to start?</summary>
+          <div>
+            <p>Four things: the biological or public health question in a sentence or two, the sequencing reads with their run details, a metadata sheet with one row per sample, and any reference genome, protocol or panel design you are committed to. If the metadata is messy, say so. Cleaning it against a shared schema is part of the first week, and it is usually where the most time is saved later.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Do we have to send you our data?</summary>
+          <div>
+            <p>No. We can work in your environment, under your accounts, on your HPC or cloud tenancy, which is our default for sensitive or regulated data. If you prefer us to host the analysis, we agree a data-sharing agreement first, transfer over an encrypted channel with checksums, and delete working copies on the schedule written into that agreement. Either way the data, the results and the code belong to you.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can you work with Nanopore data as well as Illumina?</summary>
+          <div>
+            <p>Yes, and with both together. For Nanopore we basecall or re-basecall with Dorado where the raw signal is available, assemble with Flye and polish with Medaka, and report the accuracy implications honestly, particularly for AMR point mutations and homopolymer regions. Hybrid assemblies combine the long-read scaffold with short-read accuracy where you have both. We will tell you when a platform is not suited to the question you are asking.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Will we actually be able to rerun the analysis ourselves?</summary>
+          <div>
+            <p>That is the point of the handover. You receive a version-controlled repository with the scripts or workflow, pinned container images or environment files, a README written for someone who was not in the meetings, and a recorded walkthrough. The final session is your team running the pipeline while we watch rather than the other way round. If something breaks six months later, there is a documented path back to a working state.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can you help with statistics and the methods section?</summary>
+          <div>
+            <p>Yes. We advise on design and sample size before data collection where we are brought in early, choose and justify the statistical approach, and supply an accurate technical description of what was run, including software versions, parameters, databases and their release dates. That text is raw material for you to adapt and cite. For student work we do not write the thesis itself, as set out in our academic integrity commitment above.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How long does a project take, and how is it priced?</summary>
+          <div>
+            <p>A single well-defined dataset usually runs six to eight weeks from scoping to handover, with the ranges on each stage above. Surveillance programmes and multi-dataset studies run longer and are planned around your reporting dates. Pricing is quoted per project after the scoping call, once the data and the deliverables are clear, and the quotation is fixed before work begins. Ongoing analytical support is arranged separately as a support plan.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED ================================================================ -->
+  <section class="section" id="related" aria-labelledby="related-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Related services</p>
+          <h2 id="related-title" data-reveal>Where this usually leads next.</h2>
+        </div>
+        <div class="cluster" style="justify-content:flex-end" data-reveal>
+          <a class="btn btn--ghost" href="/services.html">All seven pillars </a>
+        </div>
+      </div>
+
+      <div class="grid grid--3 grid--fixed" data-reveal-stagger=".08">
+        <a class="pillar" href="/services/pipelines.html">
+          <div class="pillar__top"><span class="card__icon card__icon--green"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-workflow"></use></svg></span><span class="pillar__num">04</span></div>
+          <h3 class="pillar__title">Pipeline &amp; Resource Development</h3>
+          <p class="pillar__text">When the same analysis has to run every week, we turn it into a production Nextflow or Snakemake pipeline with containers, tests and documentation.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+        <a class="pillar" href="/services/hpc-cloud.html">
+          <div class="pillar__top"><span class="card__icon card__icon--navy"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-server"></use></svg></span><span class="pillar__num">06</span></div>
+          <h3 class="pillar__title">HPC &amp; Cloud Infrastructure</h3>
+          <p class="pillar__text">When analyses outgrow a laptop: cluster architecture, schedulers, storage and cloud set-ups sized to your sequencing throughput.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+        <a class="pillar" href="/services/training-support.html">
+          <div class="pillar__top"><span class="card__icon card__icon--gold"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-graduation"></use></svg></span><span class="pillar__num">07</span></div>
+          <h3 class="pillar__title">Training &amp; Ongoing Support</h3>
+          <p class="pillar__text">Hands-on bootcamps in Linux, NGS analysis and phylogenetics for your team, plus support plans for the questions that come after handover.</p>
+          <span class="link-arrow">Explore </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA ==================================================================== -->
+  <section class="section section--flush-top" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band" data-reveal="zoom">
+        <canvas class="constellation" data-constellation="drift" aria-hidden="true"></canvas>
+        <img class="cta-band__mark" src="/assets/img/mark-dark.svg" alt="" width="420" height="420" loading="lazy">
+        <div class="cta-band__grid">
+          <div>
+            <p class="eyebrow">Let's talk</p>
+            <h2 id="cta-title">Tell us what your reads are hiding.</h2>
+            <p class="lead">Send the question, the platform and roughly how many samples. We will reply within two working days with an honest view of what the data can answer and what it cannot, at no cost and no obligation.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--gold btn--lg" href="/contact.html?topic=bioinformatics">Start a project </a>
+            <a class="btn btn--ghost btn--lg" href="mailto:justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg>justiceoheneamofa@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @footer:start -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/" aria-label="Nsoroma Biotech home">
+          <img class="brand__mark" src="/assets/img/mark-dark.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__word"><span class="brand__name">NSOROMA</span><span class="brand__sub">BIOTECH</span></span>
+        </a>
+        <p class="footer__tagline">Scientific Intelligence. Digital Innovation.</p>
+        <p>An African-led scientific technology partner. Like the star that guides navigators, we guide labs and research teams from raw biological and chemical data to reproducible workflows, custom software and lasting in-house capacity.</p>
+        <div class="footer__contact">
+          <a href="mailto:justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg>justiceoheneamofa@gmail.com</a>
+          <span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-map-pin"></use></svg>Accra, Ghana · working worldwide</span>
+          <a href="/contact.html#book"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-calendar"></use></svg>Book a discovery call</a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/NsoromaBiotech" aria-label="Nsoroma Biotech on GitHub"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-github"></use></svg></a>
+          <a href="mailto:justiceoheneamofa@gmail.com" aria-label="Email justiceoheneamofa@gmail.com"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-mail"></use></svg></a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer__heading">Services</h2>
+        <ul class="footer__links">
+          <li><a href="/services/strategic-consulting.html">Strategic Consulting</a></li>
+          <li><a href="/services/bioinformatics.html">Bioinformatics &amp; Research</a></li>
+          <li><a href="/services/cheminformatics.html">Cheminformatics &amp; Structural Biology</a></li>
+          <li><a href="/services/pipelines.html">Pipelines &amp; Resources</a></li>
+          <li><a href="/services/software-ai.html">Software, AI &amp; Data</a></li>
+          <li><a href="/services/hpc-cloud.html">HPC &amp; Cloud</a></li>
+          <li><a href="/services/training-support.html">Training &amp; Support</a></li>
+          <li><a href="/services.html">All services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Solutions</h2>
+        <ul class="footer__links">
+          <li><a href="/solutions/public-health.html">Public health labs</a></li>
+          <li><a href="/solutions/research-academia.html">Research &amp; academia</a></li>
+          <li><a href="/solutions/pharma-biotech.html">Pharma &amp; biotech R&amp;D</a></li>
+          <li><a href="/solutions/health-tech.html">Health-tech &amp; startups</a></li>
+        </ul>
+        <h2 class="footer__heading footer__heading--gap">Platforms</h2>
+        <ul class="footer__links">
+          <li><a href="/platforms/fluxlab.html">FluxLab</a></li>
+          <li><a href="/platforms/genoflow.html">GenoFlow</a></li>
+          <li><a href="/platforms/academy.html">Nsoroma Academy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Resources</h2>
+        <ul class="footer__links">
+          <li><a href="/insights.html">Insights</a></li>
+          <li><a href="/assessment.html">Readiness assessment</a></li>
+          <li><a href="/open-science.html">Open science &amp; tools</a></li>
+          <li><a href="/research.html">Research &amp; publications</a></li>
+          <li><a href="/glossary.html">Glossary</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__heading">Company</h2>
+        <ul class="footer__links">
+          <li><a href="/about.html">About us</a></li>
+          <li><a href="/how-we-work.html">How we work</a></li>
+          <li><a href="/partners.html">Partner with us</a></li>
+          <li><a href="/careers.html">Careers &amp; associates</a></li>
+          <li><a href="/brand.html">Brand &amp; press kit</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__art-credit">Illustrations by <a href="https://storyset.com/">Storyset</a> · Photography via <a href="https://www.pexels.com/">Pexels</a> &amp; <a href="https://unsplash.com/">Unsplash</a> · <a href="/credits.html">Asset credits</a></p>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Nsoroma Biotech. All rights reserved. · Rigorous · Computational · African-led · Collaborative · Trusted</span>
+      <ul>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__word" aria-hidden="true">NSOROMA</div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-up"></use></svg></button>
+
+<!-- @footer:end -->
+</body>
+</html>
