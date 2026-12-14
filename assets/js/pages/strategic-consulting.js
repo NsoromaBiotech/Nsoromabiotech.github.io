@@ -28,7 +28,8 @@
       });
     } else { help.innerHTML = '<h3 class="mm__title">Plot your organisation in five clicks.</h3><p>Choose a description in each row to map your current capacity and see a practical next step.</p><p class="small">Your answers stay in this page unless you choose to email them.</p>'; }
     const body = values.map((v, i) => `${names[i]}: ${v ? stages[v - 1] : "Not selected"}`).join("\n");
-    document.getElementById("mm-email").href = `mailto:justiceoheneamofa@gmail.com?subject=Genomics%20capacity%20profile&body=${encodeURIComponent(body)}`;
+    document.getElementById("mm-email").href = "/contact.html?topic=strategic-consulting&request=chat#project-form";
+    document.getElementById("mm-email").dataset.enquiryDraft = "Genomics capacity profile\n\n" + body;
   }
   form.addEventListener("change", update);
   form.addEventListener("reset", () => requestAnimationFrame(update));

@@ -43,6 +43,11 @@
 .contact-topics .choice-grid { margin-top: .8rem; grid-template-columns: 1fr 1fr; }
 .consent { display: flex; align-items: flex-start; gap: .75rem; font-size: .9rem; }
 .consent input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--blue-600); margin-top: 4px; }
+.field--full { grid-column: 1 / -1; }
+.meeting-fields { padding: 1.25rem; border: 1px solid var(--blue-200); background: var(--blue-50); border-radius: 16px; }
+.input[aria-invalid=true], .select[aria-invalid=true], .textarea[aria-invalid=true] { border-color: #b42318; }
+#registration-link { gap: 1.25rem; }
+#registration-link .btn { width: fit-content; }
 .brief-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; border-block: 1px solid var(--slate-200); padding-block: 2rem; }
 .article-layout { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 280px); gap: 5rem; }
 .article-toc { display: grid; align-content: start; gap: .8rem; position: sticky; top: 110px; height: fit-content; padding: 1.5rem; border-left: 2px solid var(--blue-600); background: var(--blue-50); border-radius: 0 12px 12px 0; font-size: .9rem; }

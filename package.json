@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "python3 tools/preview.py",
+    "dev": "node tools/dev.mjs",
+    "backend:check": "backend/.venv/bin/python backend/manage.py check",
+    "backend:test": "backend/.venv/bin/python backend/manage.py test mailing",
     "check": "node tools/check-links.mjs",
     "sync": "node tools/sync.mjs"
   }

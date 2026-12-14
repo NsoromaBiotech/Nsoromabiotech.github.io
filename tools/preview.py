@@ -8,10 +8,12 @@ import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 PREFIX = "/__nsoroma_preview/"
-SKIP = {"tools", "node_modules", "test-results", "playwright-report"}
+SKIP = {"tools", "node_modules", "test-results", "playwright-report", "backend"}
 EXTENSIONS = {".html", ".css", ".js", ".mjs", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".json", ".webmanifest"}
 
 
@@ -64,15 +66,71 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def public_path(self):
+        path = Path(self.translate_path(urlsplit(self.path).path)).resolve()
+        try:
+            parts = path.relative_to(ROOT).parts
+        except ValueError:
+            return None
+        if any(part.startswith(".") for part in parts) or (parts and parts[0] in {"backend", "tools", "node_modules"}):
+            return None
+        return path
+
+    def proxy_api(self):
+        length = int(self.headers.get("Content-Length", "0"))
+        if length > 32768:
+            self.respond(json.dumps({"error": "The message is too long."}), "application/json", 413)
+            return
+        headers = {name: self.headers[name] for name in ("Content-Type", "Origin", "Idempotency-Key") if name in self.headers}
+        port = int(os.getenv("NSOROMA_BACKEND_PORT", "8767"))
+        request = Request(f"http://127.0.0.1:{port}" + self.path, data=self.rfile.read(length) if length else None, headers=headers, method=self.command)
+        try:
+            result = urlopen(request, timeout=40)
+        except HTTPError as error:
+            result = error
+        except (URLError, TimeoutError):
+            self.respond(json.dumps({"error": "Online submission is temporarily unavailable. Please email justiceoheneamofa@gmail.com."}), "application/json", 503)
+            return
+        with result:
+            body = result.read()
+            self.send_response(result.code)
+            for header in ("Content-Type", "Access-Control-Allow-Origin", "Access-Control-Allow-Methods", "Access-Control-Allow-Headers", "Access-Control-Max-Age", "Vary"):
+                if header in result.headers:
+                    self.send_header(header, result.headers[header])
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    def do_POST(self):
+        if urlsplit(self.path).path.startswith("/api/"):
+            self.proxy_api()
+        else:
+            self.send_error(404)
+
+    def do_OPTIONS(self):
+        self.do_POST()
+
+    def do_HEAD(self):
+        if self.public_path() is None:
+            self.send_error(404)
+            return
+        super().do_HEAD()
+
     def do_GET(self):
         url_path = urlsplit(self.path).path
+        if url_path.startswith("/api/"):
+            self.proxy_api()
+            return
+        path = self.public_path()
+        if path is None:
+            self.send_error(404)
+            return
         if url_path == PREFIX + "status":
             self.respond(json.dumps({"revision": revision()}), "application/json")
             return
         if url_path == PREFIX + "client.js":
             self.respond(CLIENT, "text/javascript; charset=utf-8")
             return
-        path = Path(self.translate_path(url_path))
         if path.is_dir():
             path = path / "index.html"
         if path.is_file() and path.suffix.lower() == ".html":

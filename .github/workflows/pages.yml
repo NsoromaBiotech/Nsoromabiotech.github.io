@@ -27,6 +27,14 @@ jobs:
         run: find assets/js tools -name '*.js' -o -name '*.mjs' | xargs -n 1 node --check
       - name: Verify links, assets, anchors and accessibility references
         run: node tools/check-links.mjs
+      - name: Test mail backend without sending real emails
+        env:
+          NSOROMA_DEBUG: 'true'
+          FLUX_EMAIL_BACKEND: django.core.mail.backends.locmem.EmailBackend
+        run: |
+          python3 -m venv /tmp/nsoroma-backend-tests
+          /tmp/nsoroma-backend-tests/bin/pip install -r backend/requirements.lock.txt
+          /tmp/nsoroma-backend-tests/bin/python backend/manage.py test mailing
       - name: Prepare public files
         if: github.event_name != 'pull_request'
         run: |
@@ -34,6 +42,11 @@ jobs:
           cp -R assets services platforms insights solutions /tmp/nsoroma-pages/
           cp *.html *.xml *.txt *.ico *.webmanifest .nojekyll /tmp/nsoroma-pages/
           if [ -f CNAME ]; then cp CNAME /tmp/nsoroma-pages/; fi
+      - name: Set public backend endpoint
+        if: github.event_name != 'pull_request'
+        env:
+          NSOROMA_API_BASE_URL: ${{ vars.NSOROMA_API_BASE_URL }}
+        run: node tools/write-public-config.mjs /tmp/nsoroma-pages/assets/js/config.js
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4

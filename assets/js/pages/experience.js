@@ -19,7 +19,7 @@
     $("[data-download-brief]", form).addEventListener("click", () => {
       if (!form.reportValidity()) return;
       const data = new FormData(form);
-      const text = ["NSOROMA BIOTECH — PROJECT BRIEF", "", ...["name", "email", "organisation", "interests", "timeline", "engagement", "project"].map(key => `${key[0].toUpperCase() + key.slice(1)}: ${data.getAll(key).join(", ")}`), "", `Send this brief to ${email}.`].join("\n");
+      const text = ["NSOROMA BIOTECH — PROJECT BRIEF", "", ...["kind", "name", "email", "organisation", "interests", "timeline", "engagement", "preferred_date", "preferred_time", "timezone", "project"].map(key => `${key[0].toUpperCase() + key.slice(1)}: ${data.getAll(key).join(", ")}`), "", `Send this brief to ${email}.`].join("\n");
       downloadText("nsoroma-project-brief.txt", text);
       const status = $(".form__status", form);
       status.textContent = "Your brief has been prepared for download. Attach it to an email whenever you are ready.";
@@ -131,7 +131,8 @@
       });
       report = ["NSOROMA BIOTECH — LAB CAPACITY PROFILE", "", ...dimensions.map((d, i) => `${d[1]}: ${stages[vals[i] - 1]}\nSuggested next step: ${vals[i] < 3 ? d[2] : d[3]}`), "", "Informal self-assessment for planning; not an audit or certification.", `Discuss this profile: ${email}`].join("\n\n");
       $("#assessment-actions").hidden = false;
-      $("#assessment-email").href = `mailto:${email}?subject=Nsoroma%20lab%20capacity%20profile&body=${encodeURIComponent(report)}`;
+      $("#assessment-email").href = "/contact.html?request=chat#project-form";
+      $("#assessment-email").dataset.enquiryDraft = report;
       if (scroll && matchMedia("(max-width: 1000px)").matches) $("#assessment-result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     }
     form.addEventListener("change", () => { draw(); if (report) review(); });

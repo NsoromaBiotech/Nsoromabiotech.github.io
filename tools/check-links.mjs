@@ -16,7 +16,7 @@ import { join, relative, sep, dirname, posix } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
-const SKIP = new Set(["tools", "node_modules", ".git", "assets"]);
+const SKIP = new Set(["tools", "node_modules", ".git", "assets", "backend"]);
 const TOPICS = new Set(["strategic-consulting", "bioinformatics", "cheminformatics", "pipelines", "software-ai", "hpc-cloud", "training-support", "fluxlab", "genoflow", "academy", "general"]);
 
 function walk(dir, out = []) {

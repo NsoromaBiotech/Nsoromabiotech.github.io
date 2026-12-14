@@ -2,15 +2,15 @@
 
 **Scientific Intelligence. Digital Innovation.**
 
-A responsive, 37-page website for Nsoroma Biotech, an African-led scientific technology company based in Accra, Ghana. Built for the organisation’s GitHub Pages repository, with a later move to `nsoroma.bio` in mind.
+A responsive, 38-page website for Nsoroma Biotech, an African-led scientific technology company based in Accra, Ghana. Built for the organisation’s GitHub Pages repository, with a later move to `nsoroma.bio` in mind.
 
-The site uses HTML, CSS and JavaScript. Serving the static files requires no package installation, framework, application server or database. Node is used only for maintaining shared page components and checking the site.
+The public site uses static HTML, CSS and JavaScript suitable for GitHub Pages. A separate Django backend handles online enquiries, meeting requests and interest-registration emails through Gmail SMTP. The backend needs its own runtime and persistent database; it is not executed by GitHub Pages.
 
 ## Pages
 
 | Area | Pages |
 | --- | --- |
-| Main | Home, about, services, platforms, solutions, how we work, contact |
+| Main | Home, about, services, platforms, solutions, how we work, contact, register interest |
 | Seven service pillars | Strategy, bioinformatics and postgraduate research, cheminformatics, pipelines, software and AI, HPC and cloud, training and support |
 | Platforms | FluxLab, GenoFlow, Nsoroma Academy |
 | Sector solutions | Public health, research and academia, pharma and biotech, health-tech |
@@ -28,7 +28,7 @@ From the repository root:
 npm run dev
 ```
 
-Open `http://127.0.0.1:8766/` in your browser and keep the command running. Saved HTML, CSS, JavaScript and image changes refresh the page automatically. No package installation is required. You can also run `python3 tools/preview.py` directly; use `--port 8767` if the default port is occupied.
+Open `http://127.0.0.1:8766/` in your browser and keep the command running. Saved website changes refresh the page automatically. After the backend setup in `backend/README.md`, this command starts the Django API and mail worker too. `npm run dev -- --port 8770` uses a different preview port. For a static-only preview, run `python3 tools/preview.py`; online mail needs the backend.
 
 The preview server injects its refresh script only into local responses. GitHub Pages receives the original static files. Use the server rather than opening HTML files directly: the organisation site uses root-relative paths such as `/assets/...`.
 
@@ -54,7 +54,7 @@ The prepared workflow is `.github/workflows/pages.yml`. It validates pull reques
 
 Expected organisation-site address: `https://nsoromabiotech.github.io/`.
 
-Publication has not been performed from this workspace. At handover, GitHub CLI was not authenticated and the local repository had no commits. The prepared workflow does not require a personal access token; GitHub supplies its scoped Actions token at runtime.
+Source has been pushed to this GitHub repository. Check the Actions tab for each deployment’s outcome. The Pages workflow uses GitHub’s scoped runtime token and does not require a personal access token.
 
 For manual branch-based hosting instead, choose **Deploy from a branch**, `main`, `/ (root)` in Pages settings and remove or disable the deployment workflow to avoid competing deployment methods. `.nojekyll` is included.
 
@@ -65,21 +65,25 @@ See [GitHub’s Pages workflow documentation](https://docs.github.com/en/pages/g
 - Keyboard-accessible dropdowns and mobile navigation.
 - Site search through the Search button, `⌘K` / `Ctrl K`, or `/`.
 - Audience tabs, service and training filters, searchable scientific glossary.
-- Browser-only lab-readiness assessment with radar profile, recommendations, reset, email and text download.
+- Browser-only lab-readiness assessment with radar profile, recommendations, reset, enquiry prefill and text download.
+- Online quote/chat/meeting requests, receipt emails and owner notifications through the configured backend.
+- Interest registrations with branded welcome emails, signed confirmation links and removal links.
 - Interactive inventory concept, simulated genomics workflow and Academy curriculum tabs.
 - Project interests preselected through `?topic=hpc-cloud,training-support`.
 - SVG and high-resolution PNG logo downloads, full brand-kit ZIP and copyable palette values.
 - Reduced-motion support, focus styles, skip links, responsive layouts and print styles.
 
-## Contact behaviour
+## Mail and registration backend
 
-Contact links use the founder’s publicly listed address, `justiceoheneamofa@gmail.com`, until a company mailbox is confirmed. The enquiry form validates the brief and opens a prepared email in the visitor’s email app; the visitor still presses Send there. A separate download button creates a local text brief. The site does not claim that an email was sent.
+The backend sends from **Nsoroma Biotech** using `justiceoheneamofa@gmail.com` through `smtp.gmail.com:465` with SSL. It supports the supplied `FLUX_EMAIL_*` environment variable names. The working App Password lives only in ignored, private local configuration or the backend host’s secret settings. It must never enter frontend code or the Pages deployment artifact.
 
-To use a confirmed company mailbox, replace the address in the shared partials, page content, `assets/js/main.js` and `assets/js/pages/*.js`, then run the sync script.
+Project enquiries, quote requests, discovery chats and proposed meeting times are saved before email delivery. The owner receives a notification with the visitor’s email as Reply-To; the visitor receives a receipt. Meeting requests still require availability confirmation. Interest signup sends a welcome email and owner notification without creating product accounts. The welcome includes confirmation/removal links.
 
-To receive form submissions directly later, configure a real form endpoint using the existing `data-endpoint` option on `form[data-mailto-form]`, test delivery and failure handling, and update the privacy page to describe that processing. No endpoint or service credential is embedded in this version.
+See [backend setup, operation and deployment](backend/README.md). The local preview proxies the API so it can be tested at the same website URL. A background worker retries queued mail when SMTP is temporarily unavailable. SMTP connection and branded setup-test delivery were successfully checked locally on 14 December 2026.
 
-Assessment answers and preview interactions stay in the current page. There is no analytics platform, advertising tracker, login or browser-storage persistence. Hosting and font requests still reach GitHub Pages and Google Fonts.
+**Production connection:** GitHub Pages cannot run Django. Deploy the backend on an SMTP-capable host with persistent storage, then set the repository Actions variable `NSOROMA_API_BASE_URL` to that backend’s HTTPS origin and rebuild Pages. Only this public URL enters `assets/js/config.js`. No production backend server has been provisioned yet. Until one is connected, the public contact form prepares an email in the visitor’s mail app, and interest registration directs visitors to email us.
+
+The readiness assessment stays in the page until a visitor chooses to carry its profile to the contact form. A temporary browser-tab draft prefills that form; it is submitted only with the visitor’s completed contact details and consent. There is no advertising tracker or analytics platform. The public site has no user-login cookies; the backend administrator area has normal authentication/security cookies.
 
 ## Future domain and infrastructure
 
@@ -99,6 +103,8 @@ The existing supplied logo masters and brand-board palette are preserved: deep n
 Reference context: [Sequity](https://www.sequity.bio/) for the service model and [Justice Ohene Amofa’s public portfolio](https://iamamofa.github.io/) for founder background and project provenance. These references do not imply a commercial relationship or institutional endorsement.
 
 ## Verification completed
+
+Mail integration: all 38 pages passed the link and asset checks, and 23 backend tests passed without contacting real recipients. Chrome checks covered quote/meeting submission, interest registration, explicit email confirmation, responsive form layouts and blocked private preview paths. Browser API responses were simulated; the separate SMTP setup test was accepted by Gmail for delivery to the owner.
 
 All 37 pages passed the local link, asset, anchor, icon and ID checker. Chrome layout checks covered every page at 1440px and 390px, with no detected page-level horizontal overflow, broken loaded images or JavaScript errors. Interactive checks covered search, topic preselection, inventory filtering, workflow simulation, assessment submission and reset, the strategy maturity model, glossary empty states, training filtering and the mobile menu. Desktop and mobile screenshots were visually reviewed and dark-card contrast corrected.
 

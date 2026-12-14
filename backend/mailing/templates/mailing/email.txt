@@ -1,0 +1,15 @@
+{% autoescape off %}NSOROMA BIOTECH
+Scientific Intelligence. Digital Innovation.
+
+{{ title }}
+
+{% for paragraph in paragraphs %}{{ paragraph }}
+
+{% endfor %}{% for label, value in details %}{{ label }}: {{ value }}
+{% endfor %}
+{% if button %}{{ button.0 }}: {{ button.1 }}
+{% endif %}
+Questions? Reply to this email or contact {{ contact_email }}.
+{{ site_url }}
+
+{% if footer_link %}{{ footer_link.0 }}: {{ footer_link.1 }}{% endif %}{% endautoescape %}
