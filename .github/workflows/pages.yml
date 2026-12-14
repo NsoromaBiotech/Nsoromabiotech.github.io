@@ -35,6 +35,7 @@ jobs:
           python3 -m venv /tmp/nsoroma-backend-tests
           /tmp/nsoroma-backend-tests/bin/pip install -r backend/requirements.lock.txt
           /tmp/nsoroma-backend-tests/bin/python backend/manage.py test mailing
+          /tmp/nsoroma-backend-tests/bin/python tools/check-deployment.py
       - name: Prepare public files
         if: github.event_name != 'pull_request'
         run: |

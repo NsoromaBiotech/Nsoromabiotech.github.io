@@ -83,6 +83,8 @@ See [backend setup, operation and deployment](backend/README.md). The local prev
 
 **Production connection:** GitHub Pages cannot run Django. Deploy the backend on an SMTP-capable host with persistent storage, then set the repository Actions variable `NSOROMA_API_BASE_URL` to that backend’s HTTPS origin and rebuild Pages. Only this public URL enters `assets/js/config.js`. No production backend server has been provisioned yet. Until one is connected, the public contact form prepares an email in the visitor’s mail app, and interest registration directs visitors to email us.
 
+A ready-to-deploy `render.yaml` provisions one small API server with persistent storage. See [the Render deployment and cost estimate](backend/DEPLOY_RENDER.md). The Pages build also preserves a confirmed backend origin checked into `assets/js/config.js`; a non-empty Actions variable overrides it.
+
 The readiness assessment stays in the page until a visitor chooses to carry its profile to the contact form. A temporary browser-tab draft prefills that form; it is submitted only with the visitor’s completed contact details and consent. There is no advertising tracker or analytics platform. The public site has no user-login cookies; the backend administrator area has normal authentication/security cookies.
 
 ## Future domain and infrastructure
@@ -104,7 +106,7 @@ Reference context: [Sequity](https://www.sequity.bio/) for the service model and
 
 ## Verification completed
 
-Mail integration: all 38 pages passed the link and asset checks, and 23 backend tests passed without contacting real recipients. Chrome checks covered quote/meeting submission, interest registration, explicit email confirmation, responsive form layouts and blocked private preview paths. Browser API responses were simulated; the separate SMTP setup test was accepted by Gmail for delivery to the owner.
+Mail integration: all 38 pages passed the link and asset checks, and 25 backend tests passed without contacting real recipients. Chrome checks covered quote/meeting submission, interest registration, explicit email confirmation, responsive form layouts and blocked private preview paths. Browser API responses were simulated; the separate SMTP setup test was accepted by Gmail for delivery to the owner. The Render Blueprint passed the official schema, and the production process check verified startup, background delivery, restart persistence and recovery after a failed mail worker using a temporary database and simulated email.
 
 All 37 pages passed the local link, asset, anchor, icon and ID checker. Chrome layout checks covered every page at 1440px and 390px, with no detected page-level horizontal overflow, broken loaded images or JavaScript errors. Interactive checks covered search, topic preselection, inventory filtering, workflow simulation, assessment submission and reset, the strategy maturity model, glossary empty states, training filtering and the mobile menu. Desktop and mobile screenshots were visually reviewed and dark-card contrast corrected.
 

@@ -26,11 +26,16 @@ if not SECRET_KEY:
     SECRET_KEY = "local-preview-only-change-before-deploying-nsoroma"
 
 ALLOWED_HOSTS = values("NSOROMA_ALLOWED_HOSTS", "127.0.0.1,localhost" if DEBUG else "")
+RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 PUBLIC_SITE_URL = os.getenv("NSOROMA_PUBLIC_SITE_URL", "http://127.0.0.1:8766" if DEBUG else "https://nsoromabiotech.github.io").rstrip("/")
 API_ALLOWED_ORIGINS = values("NSOROMA_ALLOWED_ORIGINS", PUBLIC_SITE_URL)
 if DEBUG:
     API_ALLOWED_ORIGINS += ["http://127.0.0.1:8766", "http://localhost:8766"]
 CSRF_TRUSTED_ORIGINS = values("NSOROMA_CSRF_TRUSTED_ORIGINS")
+if RENDER_EXTERNAL_HOSTNAME:
+    CSRF_TRUSTED_ORIGINS.append("https://" + RENDER_EXTERNAL_HOSTNAME)
 ROOT_URLCONF = "nsoroma_backend.urls"
 WSGI_APPLICATION = "nsoroma_backend.wsgi.application"
 INSTALLED_APPS = [

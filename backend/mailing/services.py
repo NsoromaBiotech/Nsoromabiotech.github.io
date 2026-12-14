@@ -23,7 +23,7 @@ def consume_limit(request, email, category):
     hour = int(timezone.now().timestamp()) // 3600
     address = request.META.get("REMOTE_ADDR", "unknown")
     if settings.TRUST_PROXY:
-        forwarded = request.META.get("HTTP_X_REAL_IP") or request.META.get("HTTP_X_FORWARDED_FOR", "").split(",")[-1].strip()
+        forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "").split(",")[-1].strip()
         try:
             address = str(ipaddress.ip_address(forwarded))
         except ValueError:

@@ -86,12 +86,14 @@ Until that endpoint is configured, the public enquiry form prepares a message in
 
 ## Server deployment
 
+For the prepared single-server Render configuration, see [Render deployment](DEPLOY_RENDER.md). It keeps the API and worker together with a persistent SQLite disk for the initial low-volume installation.
+
 1. Install `requirements.lock.txt` or build the provided Dockerfile from this `backend/` directory.
 2. Set the private environment variables from `.env.example`. Use a strong, unique `NSOROMA_SECRET_KEY`, `NSOROMA_DEBUG=false`, the real backend hostname, the public site URL and exact allowed browser origins.
 3. Configure persistent storage: set `DATABASE_URL` to a PostgreSQL URL, or mount persistent storage at `/app/data` if using the container's SQLite default. Ephemeral container storage loses registrations and queued mail.
 4. Run `python manage.py migrate` and `python manage.py collectstatic --noinput`.
 5. Run the Gunicorn web process and a separate `deliver_mail` worker from the same code and database. The Docker web command listens on port 8000.
-6. Put the web process behind HTTPS. Set `NSOROMA_TRUST_PROXY=true` only behind a proxy that replaces untrusted forwarded HTTPS/IP headers. Supply the backend's origin through `NSOROMA_CSRF_TRUSTED_ORIGINS` for admin. Avoid exposing the development server publicly.
+6. Put the web process behind HTTPS. Set `NSOROMA_TRUST_PROXY=true` only behind a proxy that sets the HTTPS header and appends/replaces the client IP in `X-Forwarded-For`. The rightmost IP is used; `X-Real-IP` is ignored. Supply the backend's origin through `NSOROMA_CSRF_TRUSTED_ORIGINS` for admin. Avoid exposing the development server publicly.
 7. Verify SMTP from that host, set the frontend's public backend URL, and test an enquiry and interest registration before relying on live delivery.
 
 Backend source can remain in this GitHub repository, but it still needs that separate runtime. No production backend host has been provisioned by this implementation.

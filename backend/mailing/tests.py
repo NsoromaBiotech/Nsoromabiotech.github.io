@@ -178,6 +178,22 @@ class MailingTests(TestCase):
         self.assertEqual(self.request("/api/enquiries/", self.enquiry()).status_code, 429)
         self.assertEqual(Enquiry.objects.count(), 1)
 
+    @override_settings(TRUST_PROXY=True, API_IP_LIMIT=1)
+    def test_spoofed_real_ip_does_not_bypass_proxy_rate_limit(self):
+        for index, expected in enumerate((202, 429)):
+            response = self.client.post("/api/enquiries/", json.dumps(self.enquiry(email=f"person{index}@example.org")),
+                content_type="application/json", HTTP_ORIGIN=ORIGIN, HTTP_IDEMPOTENCY_KEY=str(uuid.uuid4()),
+                HTTP_X_FORWARDED_FOR="192.0.2.20", HTTP_X_REAL_IP=f"198.51.100.{index}")
+            self.assertEqual(response.status_code, expected)
+
+    @override_settings(TRUST_PROXY=False, API_IP_LIMIT=1)
+    def test_forwarded_ip_is_ignored_without_a_trusted_proxy(self):
+        for index, expected in enumerate((202, 429)):
+            response = self.client.post("/api/enquiries/", json.dumps(self.enquiry(email=f"person{index}@example.org")),
+                content_type="application/json", HTTP_ORIGIN=ORIGIN, HTTP_IDEMPOTENCY_KEY=str(uuid.uuid4()),
+                HTTP_X_FORWARDED_FOR=f"198.51.100.{index}")
+            self.assertEqual(response.status_code, expected)
+
     def test_html_message_content_is_escaped(self):
         self.request("/api/enquiries/", self.enquiry(message='<script>alert("example")</script> Please review this enquiry.'))
         owner = mail.outbox[0]
