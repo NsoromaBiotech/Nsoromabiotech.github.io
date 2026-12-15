@@ -1,0 +1,16 @@
+{
+  "indexes": [{
+    "collectionGroup": "mail",
+    "queryScope": "COLLECTION",
+    "fields": [
+      { "fieldPath": "status", "order": "ASCENDING" },
+      { "fieldPath": "nextAttemptAt", "order": "ASCENDING" }
+    ]
+  }],
+  "fieldOverrides": [
+    { "collectionGroup": "rateLimits", "fieldPath": "expiresAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "mail", "fieldPath": "html", "indexes": [] },
+    { "collectionGroup": "mail", "fieldPath": "text", "indexes": [] },
+    { "collectionGroup": "enquiries", "fieldPath": "message", "indexes": [] }
+  ]
+}

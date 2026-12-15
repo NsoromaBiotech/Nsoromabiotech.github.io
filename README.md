@@ -4,7 +4,7 @@
 
 A responsive, 38-page website for Nsoroma Biotech, an African-led scientific technology company based in Accra, Ghana. Built for the organisation’s GitHub Pages repository, with a later move to `nsoroma.bio` in mind.
 
-The public site uses static HTML, CSS and JavaScript suitable for GitHub Pages. A separate Django backend handles online enquiries, meeting requests and interest-registration emails through Gmail SMTP. The backend needs its own runtime and persistent database; it is not executed by GitHub Pages.
+The public site uses static HTML, CSS and JavaScript suitable for GitHub Pages. The Firebase project **nsoromabiotech** is the selected backend for enquiries, meeting scheduling, interest registrations and email automation. Cloud Firestore stores all backend records; Firebase Functions and Cloud Scheduler process submissions, delivery and reminders. Gmail supplies the email transport, with its credential in Secret Manager. See [Firebase setup](functions/README.md).
 
 ## Pages
 
@@ -28,7 +28,7 @@ From the repository root:
 npm run dev
 ```
 
-Open `http://127.0.0.1:8766/` in your browser and keep the command running. Saved website changes refresh the page automatically. After the backend setup in `backend/README.md`, this command starts the Django API and mail worker too. `npm run dev -- --port 8770` uses a different preview port. For a static-only preview, run `python3 tools/preview.py`; online mail needs the backend.
+Open `http://127.0.0.1:8766/` in your browser and keep the command running. Saved website changes refresh the page automatically. Run `npm ci` first, using Node 24.12+ and Java 21+. This command starts Firebase emulators with a demo project and simulated email, alongside the website. `npm run dev -- --port 8770` uses a different preview port. For a static-only preview, run `python3 tools/preview.py`; online submissions need the Firebase emulators or a configured production API.
 
 The preview server injects its refresh script only into local responses. GitHub Pages receives the original static files. Use the server rather than opening HTML files directly: the organisation site uses root-relative paths such as `/assets/...`.
 
@@ -73,19 +73,30 @@ See [GitHub’s Pages workflow documentation](https://docs.github.com/en/pages/g
 - SVG and high-resolution PNG logo downloads, full brand-kit ZIP and copyable palette values.
 - Reduced-motion support, focus styles, skip links, responsive layouts and print styles.
 
-## Mail and registration backend
+## Firebase database, scheduling and email
 
-The backend sends from **Nsoroma Biotech** using `justiceoheneamofa@gmail.com` through `smtp.gmail.com:465` with SSL. It supports the supplied `FLUX_EMAIL_*` environment variable names. The working App Password lives only in ignored, private local configuration or the backend host’s secret settings. It must never enter frontend code or the Pages deployment artifact.
+The active backend source is [`functions/`](functions/README.md), configured for Firebase project **nsoromabiotech**. It replaces the Django/SQLite and Render deployment path. The old source and private local configuration remain available under `backend/` for reference; local development and CI no longer run Django.
 
-Project enquiries, quote requests, discovery chats and proposed meeting times are saved before email delivery. The owner receives a notification with the visitor’s email as Reply-To; the visitor receives a receipt. Meeting requests still require availability confirmation. Interest signup sends a welcome email and owner notification without creating product accounts. The welcome includes confirmation/removal links.
+- **Cloud Firestore:** enquiries, meeting requests and confirmations, subscribers, consent, email jobs and rate limits.
+- **Firebase Functions:** validated form API, signed registration actions and transactional email generation.
+- **Firestore triggers and Cloud Scheduler:** immediate delivery, retries and due meeting reminders.
+- **Secret Manager:** Gmail App Password and registration signing secret, accessible only to the relevant Functions.
 
-See [backend setup, operation and deployment](backend/README.md). The local preview proxies the API so it can be tested at the same website URL. A background worker retries queued mail when SMTP is temporarily unavailable. SMTP connection and branded setup-test delivery were successfully checked locally on 14 December 2026.
+Meeting requests await operator confirmation. An authenticated operator command confirms, reschedules or cancels meetings and queues visitor notices. Confirmed meetings receive owner/visitor reminders 24 hours and 1 hour beforehand when those reminder times are still in the future. The website does not create video calls or Google Calendar events automatically.
 
-**Production connection:** GitHub Pages cannot run Django. Deploy the backend on an SMTP-capable host with persistent storage, then set the repository Actions variable `NSOROMA_API_BASE_URL` to that backend’s HTTPS origin and rebuild Pages. Only this public URL enters `assets/js/config.js`. No production backend server has been provisioned yet. Until one is connected, the public contact form prepares an email in the visitor’s mail app, and interest registration directs visitors to email us.
+**Production is not deployed yet.** The supplied Firebase console shows Spark. Firebase Functions and scheduling require Blaze billing and authenticated project access. Follow the [production setup steps](functions/README.md#production-setup) to enable the required services, store secrets and deploy. The deployment command verifies the API before enabling the public endpoint. Until connected, contact prepares an email in the visitor’s email app and registration shows the direct email address.
 
-A ready-to-deploy `render.yaml` provisions one small API server with persistent storage. See [the Render deployment and cost estimate](backend/DEPLOY_RENDER.md). The Pages build also preserves a confirmed backend origin checked into `assets/js/config.js`; a non-empty Actions variable overrides it.
+GitHub Pages continues hosting the public site. The Pages workflow only includes public assets; it excludes Functions, credentials, database files and development tools. A nonempty `NSOROMA_API_BASE_URL` Actions variable must point to this project’s Firebase Functions endpoint. No browser Firebase app registration or API key is required for the server API.
 
-The readiness assessment stays in the page until a visitor chooses to carry its profile to the contact form. A temporary browser-tab draft prefills that form; it is submitted only with the visitor’s completed contact details and consent. There is no advertising tracker or analytics platform. The public site has no user-login cookies; the backend administrator area has normal authentication/security cookies.
+The readiness assessment and synthetic product previews remain in the browser. Assessment data reaches Firestore only when the visitor chooses to include it in a completed enquiry. There is no advertising tracker or analytics platform.
+
+```bash
+npm run backend:test
+npm run check
+npm run firebase:deploy
+```
+
+The first command runs Firestore integration tests without real recipients. Deployment requires the one-time Firebase setup described above. SMTP credentials never enter browser code.
 
 ## Future domain and infrastructure
 
@@ -106,7 +117,9 @@ Reference context: [Sequity](https://www.sequity.bio/) for the service model and
 
 ## Verification completed
 
-Mail integration: all 38 pages passed the link and asset checks, and 25 backend tests passed without contacting real recipients. Chrome checks covered quote/meeting submission, interest registration, explicit email confirmation, responsive form layouts and blocked private preview paths. Browser API responses were simulated; the separate SMTP setup test was accepted by Gmail for delivery to the owner. The Render Blueprint passed the official schema, and the production process check verified startup, background delivery, restart persistence and recovery after a failed mail worker using a temporary database and simulated email.
+Firebase migration checks cover field validation, time zones, CORS, idempotent transactions, private Firestore rules, consent links and renewal, retry leases, reminder rescheduling and cancellation. All 16 tests passed against the Firestore emulator. Chrome checks also exercised the real meeting and registration forms through the Functions emulator, verified Firestore records and four simulated email deliveries, and followed confirmation and removal links in the same browser tab. Both forms passed desktop and mobile overflow checks with no JavaScript errors. Production deployment and real email delivery still require project access and Blaze setup; no live migration is claimed.
+
+The following layout checks describe the earlier website design validation:
 
 All 37 pages passed the local link, asset, anchor, icon and ID checker. Chrome layout checks covered every page at 1440px and 390px, with no detected page-level horizontal overflow, broken loaded images or JavaScript errors. Interactive checks covered search, topic preselection, inventory filtering, workflow simulation, assessment submission and reset, the strategy maturity model, glossary empty states, training filtering and the mobile menu. Desktop and mobile screenshots were visually reviewed and dark-card contrast corrected.
 

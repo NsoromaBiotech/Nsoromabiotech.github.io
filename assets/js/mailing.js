@@ -1,10 +1,11 @@
-/* Website forms use the backend; SMTP credentials never enter browser code. */
+/* Website forms use Firebase Functions; credentials never enter browser code. */
 (() => {
   "use strict";
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
-  const base = (window.NSOROMA_CONFIG?.apiBaseUrl || "").replace(/\/$/, "");
-  const online = !!base || ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+  const local = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+  const base = local ? "" : (window.NSOROMA_CONFIG?.apiBaseUrl || "").replace(/\/$/, "");
+  const online = !!base || local;
   const mail = "justiceoheneamofa@gmail.com";
   const uuid = () => crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 
@@ -82,7 +83,7 @@
         const topics = (new URLSearchParams(location.search).get("topic") || "").split(",");
         $$('[name="interests"]', form).forEach(input => { input.checked = topics.includes(input.value); });
       }
-      let key = uuid();
+      let key = uuid(), lastPayload = null;
       form.addEventListener("submit", async event => {
         event.preventDefault();
         if (!form.reportValidity()) return;
@@ -101,12 +102,15 @@
           return;
         }
         if (!online) return;
+        const serialized = JSON.stringify(payload);
+        if (lastPayload && lastPayload !== serialized) key = uuid();
+        lastPayload = serialized;
         const button = $('[type="submit"]', form);
         const label = button.textContent;
         button.disabled = true; button.textContent = "Sending…";
         try {
           const result = await post(form.dataset.apiForm === "enquiry" ? "/api/enquiries/" : "/api/interests/", payload, key);
-          form.reset(); key = uuid();
+          form.reset(); key = uuid(); lastPayload = null;
           let message = result.message;
           if (result.reference) message += ` Your reference is ${result.reference}.`;
           if (result.email_status === "sent") message += " A confirmation email has been sent.";
@@ -136,15 +140,21 @@
     $("h2", panel).textContent = action === "confirm" ? "Confirm your email address" : "Remove your interest registration";
     $("p", panel).textContent = action === "confirm" ? "Confirm that you registered your interest in Nsoroma Biotech." : "Choose below to stop receiving platform and training updates from this registration.";
     const button = $("button", panel);
+    button.hidden = false;
+    button.disabled = false;
     button.textContent = action === "confirm" ? "Confirm my email" : "Remove my registration";
-    button.addEventListener("click", async () => {
+    const status = $(".form__status", panel);
+    status.className = "form__status";
+    status.textContent = "";
+    button.onclick = async () => {
       button.disabled = true;
       try {
         const result = await post(`/api/interests/${action}/`, { token: params.get(action) });
         show(panel, result.message, true); button.hidden = true;
         history.replaceState(null, "", location.pathname);
       } catch (error) { show(panel, error.message, false); button.disabled = false; }
-    });
+    };
   }
+  window.addEventListener("hashchange", initEmailLink);
   initEnquiry(); initForms(); initEmailLink();
 })();

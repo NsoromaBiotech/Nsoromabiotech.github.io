@@ -1,3 +1,5 @@
+> Historical instructions only. The active backend is Firebase; see [Firebase setup](../functions/README.md). The Render blueprint has been removed.
+
 # Render deployment for Nsoroma mail
 
 The repository's `render.yaml` is ready for a single Render web service. It runs the Django API and delivery worker together, with a 1 GB persistent disk for SQLite records and the durable email outbox. The public website stays on GitHub Pages.

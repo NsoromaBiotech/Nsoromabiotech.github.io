@@ -1,2 +1,2 @@
-/* Public configuration only. Set apiBaseUrl to the deployed backend origin. */
-window.NSOROMA_CONFIG = {"apiBaseUrl":""};
+/* Firebase project selected. Deployment verifies the API before enabling online forms. */
+window.NSOROMA_CONFIG = {"backend":"firebase","firebaseProjectId":"nsoromabiotech","apiBaseUrl":""};

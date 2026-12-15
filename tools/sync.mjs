@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 const SITE_URL = "https://nsoromabiotech.github.io";
 const DEFAULT_OG = "/assets/img/og-image.png";
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
-const SKIP_DIRS = new Set(["tools", "node_modules", ".git", "assets", "backend"]);
+const SKIP_DIRS = new Set(["tools", "node_modules", ".git", "assets", "backend", "functions"]);
 
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const hash = (p) => createHash("md5").update(readFileSync(join(ROOT, p))).digest("hex").slice(0, 8);

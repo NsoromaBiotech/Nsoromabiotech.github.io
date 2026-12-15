@@ -2,11 +2,21 @@
   "name": "nsoroma-biotech-website",
   "version": "1.0.0",
   "private": true,
+  "engines": { "node": ">=24.12.0 <25" },
+  "workspaces": [
+    "functions"
+  ],
   "scripts": {
     "dev": "node tools/dev.mjs",
-    "backend:check": "backend/.venv/bin/python backend/manage.py check",
-    "backend:test": "backend/.venv/bin/python backend/manage.py test mailing",
+    "backend:check": "node --check functions/src/index.js",
+    "backend:test": "firebase emulators:exec --project demo-nsoromabiotech --only firestore 'node --test functions/test/*.test.js'",
+    "firebase:emulators": "firebase emulators:start --project demo-nsoromabiotech --only firestore,functions",
+    "firebase:deploy": "node tools/deploy-firebase.mjs",
+    "firebase:meeting": "node functions/tools/meeting.js",
     "check": "node tools/check-links.mjs",
     "sync": "node tools/sync.mjs"
+  },
+  "devDependencies": {
+    "firebase-tools": "15.40.0"
   }
 }

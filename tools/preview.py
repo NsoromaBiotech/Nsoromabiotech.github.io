@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 PREFIX = "/__nsoroma_preview/"
-SKIP = {"tools", "node_modules", "test-results", "playwright-report", "backend"}
+SKIP = {"tools", "node_modules", "test-results", "playwright-report", "backend", "functions"}
 EXTENSIONS = {".html", ".css", ".js", ".mjs", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".json", ".webmanifest"}
 
 
@@ -72,7 +72,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             parts = path.relative_to(ROOT).parts
         except ValueError:
             return None
-        if any(part.startswith(".") for part in parts) or (parts and parts[0] in {"backend", "tools", "node_modules"}):
+        if any(part.startswith(".") for part in parts) or (parts and parts[0] in {"backend", "functions", "tools", "node_modules"}) or (len(parts) == 1 and path.name in {"package.json", "package-lock.json", "firebase.json", "firestore.rules", "firestore.indexes.json", "render.yaml"}):
             return None
         return path
 
@@ -82,8 +82,8 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             self.respond(json.dumps({"error": "The message is too long."}), "application/json", 413)
             return
         headers = {name: self.headers[name] for name in ("Content-Type", "Origin", "Idempotency-Key") if name in self.headers}
-        port = int(os.getenv("NSOROMA_BACKEND_PORT", "8767"))
-        request = Request(f"http://127.0.0.1:{port}" + self.path, data=self.rfile.read(length) if length else None, headers=headers, method=self.command)
+        base = os.getenv("NSOROMA_API_PROXY_URL", "http://127.0.0.1:5001/demo-nsoromabiotech/europe-west1/api")
+        request = Request(base.rstrip("/") + self.path, data=self.rfile.read(length) if length else None, headers=headers, method=self.command)
         try:
             result = urlopen(request, timeout=40)
         except HTTPError as error:
