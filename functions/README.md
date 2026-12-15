@@ -6,10 +6,10 @@ Cloud Firestore is the sole active database. Firebase Functions handle form vali
 
 ## Production setup
 
-The source is prepared and tested locally, but production is **not deployed**. The supplied console shows Spark and no apps. Server-only HTTPS Functions do not require registering a browser app or exposing an API key. Functions and scheduled work require the [Blaze plan](https://firebase.google.com/docs/functions/faq-and-troubleshooting); [scheduled functions use Cloud Scheduler](https://firebase.google.com/docs/functions/schedule-functions). Enable billing yourself in the Firebase console and configure a budget alert before deployment. Instance limits in the code reduce concurrency; they are not a total spending cap.
+The default production Cloud Firestore database was created in **europe-west1** on 15 December 2026, and the private database rules were deployed successfully. Project access and the existing SMTP credentials have been verified; the SMTP check did not send a message. **Functions are not deployed yet:** the project is still on Spark and has no linked billing account. Server-only HTTPS Functions do not require registering a browser app or exposing an API key. Functions and scheduled work require the [Blaze plan](https://firebase.google.com/docs/functions/faq-and-troubleshooting); [scheduled functions use Cloud Scheduler](https://firebase.google.com/docs/functions/schedule-functions). Add a billing account in the Firebase console before deployment. Instance limits in the code reduce concurrency; they are not a total spending cap.
 
 1. Install Node **24.12+** and Java **21+**. Run `npm ci` from the repository root.
-2. In the [Firebase console](https://console.firebase.google.com/project/nsoromabiotech/overview), enable Blaze when ready, then create the **default Cloud Firestore database**, Standard edition / Native mode, in **europe-west1**. Choose production rules. Location is a lasting project choice; use an existing database location if already provisioned.
+2. In the [Firebase billing console](https://console.firebase.google.com/project/nsoromabiotech/usage/details), enable Blaze. The **default Cloud Firestore database**, Standard edition / Native mode, already exists in **europe-west1** with private rules; keep that database.
 3. Sign in locally and set the two secrets:
 
    ```bash
