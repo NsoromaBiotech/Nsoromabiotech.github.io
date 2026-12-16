@@ -1,16 +1,35 @@
 {
-  "indexes": [{
-    "collectionGroup": "mail",
-    "queryScope": "COLLECTION",
-    "fields": [
-      { "fieldPath": "status", "order": "ASCENDING" },
-      { "fieldPath": "nextAttemptAt", "order": "ASCENDING" }
-    ]
-  }],
+  "indexes": [],
   "fieldOverrides": [
-    { "collectionGroup": "rateLimits", "fieldPath": "expiresAt", "ttl": true, "indexes": [] },
-    { "collectionGroup": "mail", "fieldPath": "html", "indexes": [] },
-    { "collectionGroup": "mail", "fieldPath": "text", "indexes": [] },
-    { "collectionGroup": "enquiries", "fieldPath": "message", "indexes": [] }
+    {
+      "collectionGroup": "enquiries",
+      "fieldPath": "name",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "enquiries",
+      "fieldPath": "email",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "enquiries",
+      "fieldPath": "organisation",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "enquiries",
+      "fieldPath": "message",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "interests",
+      "fieldPath": "name",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "interests",
+      "fieldPath": "email",
+      "indexes": []
+    }
   ]
 }

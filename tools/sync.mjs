@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 const SITE_URL = "https://nsoromabiotech.github.io";
 const DEFAULT_OG = "/assets/img/og-image.png";
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
-const SKIP_DIRS = new Set(["tools", "node_modules", ".git", "assets", "backend", "functions"]);
+const SKIP_DIRS = new Set(["tools", "node_modules", ".git", "assets", "backend", "functions", "firebase"]);
 
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 const hash = (p) => createHash("md5").update(readFileSync(join(ROOT, p))).digest("hex").slice(0, 8);
@@ -49,7 +49,7 @@ const partials = {
   footer: read("tools/partials/footer.html"),
 };
 const CSS_V = hash("assets/css/main.css") + hash("assets/css/pages/experience.css") + hash("assets/css/pages/visuals.css");
-const JS_V = hash("assets/js/main.js") + hash("assets/js/pages/experience.js") + hash("assets/js/mailing.js") + hash("assets/js/config.js");
+const JS_V = hash("assets/js/main.js") + hash("assets/js/pages/experience.js") + hash("assets/js/mailing.js") + hash("assets/js/config.js") + hash("assets/js/firebase-spark.js");
 
 function urlFor(file) {
   if (file === "index.html") return "/";

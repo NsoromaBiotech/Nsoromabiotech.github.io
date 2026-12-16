@@ -24,15 +24,19 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - run: npm ci
+      - name: Build Firebase Spark browser client
+        run: npm run build:firebase
+      - name: Refresh public page assets
+        run: npm run sync
       - name: Check JavaScript syntax
-        run: find assets/js tools functions -not -path '*/node_modules/*' \( -name '*.js' -o -name '*.mjs' \) | xargs -n 1 node --check
+        run: find assets/js tools firebase -not -path '*/node_modules/*' \( -name '*.js' -o -name '*.mjs' \) | xargs -n 1 node --check
       - name: Verify links, assets, anchors and accessibility references
         run: node tools/check-links.mjs
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
-      - name: Test Firebase database, scheduling and email without real recipients
+      - name: Test Firebase Spark rules and form validation
         run: npm run backend:test
       - name: Prepare public files
         if: github.event_name != 'pull_request'
@@ -41,10 +45,8 @@ jobs:
           cp -R assets services platforms insights solutions /tmp/nsoroma-pages/
           cp *.html *.xml *.txt *.ico *.webmanifest .nojekyll /tmp/nsoroma-pages/
           if [ -f CNAME ]; then cp CNAME /tmp/nsoroma-pages/; fi
-      - name: Set public backend endpoint
+      - name: Verify public Firebase Spark configuration
         if: github.event_name != 'pull_request'
-        env:
-          NSOROMA_API_BASE_URL: ${{ vars.NSOROMA_API_BASE_URL }}
         run: node tools/write-public-config.mjs /tmp/nsoroma-pages/assets/js/config.js
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'

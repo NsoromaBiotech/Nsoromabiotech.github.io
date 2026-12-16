@@ -1,27 +1,31 @@
-import { spawnSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { build } from 'esbuild';
 
-const root = resolve(import.meta.dirname, "..");
-const cli = resolve(root, "node_modules/firebase-tools/lib/bin/firebase.js");
-const run = args => {
-  const result = spawnSync(process.execPath, [cli, ...args, "--project", "nsoromabiotech"], { cwd: root, stdio: "inherit" });
-  if (result.status !== 0) process.exit(result.status || 1);
-};
-run(["deploy", "--only", "firestore,functions"]);
-const base = "https://europe-west1-nsoromabiotech.cloudfunctions.net/api";
-let healthy = false;
-for (let attempt = 0; attempt < 6; attempt++) {
-  try {
-    const response = await fetch(`${base}/api/health/`, { signal: AbortSignal.timeout(10000) });
-    const data = await response.json();
-    healthy = response.ok && data.service === "Nsoroma Biotech Firebase" && data.database === "firestore";
-  } catch { /* Newly deployed functions can take a moment to become reachable. */ }
-  if (healthy) break;
-  await new Promise(resolve => setTimeout(resolve, 2000));
+const root = resolve(import.meta.dirname, '..');
+const require = createRequire(import.meta.url);
+const { getProjectDefaultAccount } = require('firebase-tools/lib/auth');
+const { requireAuth } = require('firebase-tools/lib/requireAuth');
+const { checkBillingEnabled } = require('firebase-tools/lib/gcp/cloudbilling');
+const { getConfig, updateConfig } = require('firebase-tools/lib/gcp/identityPlatform');
+const project = 'nsoromabiotech';
+const account = getProjectDefaultAccount(root);
+if (!account) throw new Error('Sign in with npx firebase login before deploying.');
+await requireAuth({ project, ...account, nonInteractive: true });
+if (await checkBillingEnabled(project)) throw new Error('This deployment requires the no-billing Spark project. Billing was detected; no deployment was started.');
+await build({ entryPoints: [resolve(root, 'firebase/client.mjs')], bundle: true, format: 'esm', minify: true,
+  outfile: resolve(root, 'assets/js/firebase-spark.js'), target: 'es2022', legalComments: 'eof' });
+const cli = resolve(root, 'node_modules/firebase-tools/lib/bin/firebase.js');
+const deployed = spawnSync(process.execPath, [cli, 'deploy', '--only', 'auth,firestore', '--project', project, '--non-interactive'], { cwd: root, stdio: 'inherit' });
+if (deployed.status !== 0) process.exit(deployed.status || 1);
+let config = await getConfig(project);
+if (!config.signIn?.anonymous?.enabled) throw new Error('Anonymous Authentication is not enabled; check the Firebase console.');
+const domain = 'nsoromabiotech.github.io';
+if (!config.authorizedDomains?.includes(domain)) {
+  await updateConfig(project, { authorizedDomains: [...(config.authorizedDomains || []), domain] }, 'authorizedDomains');
 }
-if (!healthy) throw new Error("Deployment finished but the API health check failed. Public configuration has not been changed.");
-writeFileSync(resolve(root, "assets/js/config.js"), "/* Public Firebase endpoint. Credentials belong in Secret Manager. */\nwindow.NSOROMA_CONFIG = " + JSON.stringify({ backend: "firebase", firebaseProjectId: "nsoromabiotech", apiBaseUrl: base }) + ";\n");
-const sync = spawnSync(process.execPath, ["tools/sync.mjs"], { cwd: root, stdio: "inherit" });
-if (sync.status !== 0) process.exit(sync.status || 1);
-console.log("Firebase API verified and public configuration updated. Publish the website changes through GitHub Pages.");
+if (await checkBillingEnabled(project, true)) throw new Error('Billing unexpectedly changed; verify the Firebase project plan.');
+const synced = spawnSync(process.execPath, ['tools/sync.mjs'], { cwd: root, stdio: 'inherit' });
+if (synced.status !== 0) process.exit(synced.status || 1);
+console.log('Firebase Spark Authentication and Firestore deployed. No Functions, Scheduler, SMTP or billing changes were used. Publish the website through GitHub Pages.');

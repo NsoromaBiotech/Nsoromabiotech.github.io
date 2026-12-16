@@ -1,5 +1,7 @@
 # Nsoroma Biotech Firebase backend
 
+> **Inactive reference implementation.** The active website uses [Firebase Spark forms](../firebase/README.md). The root deployment command deploys only Authentication and Firestore; it does not deploy this Functions code. The instructions below describe the earlier, uncompleted server design and are not the current deployment procedure. Automated email and reminders are unavailable in the active Spark setup.
+
 Project: **nsoromabiotech** (project number **3171320506**). Functions run on Node 24 in **europe-west1**. GitHub Pages continues serving the website.
 
 Cloud Firestore is the sole active database. Firebase Functions handle form validation, consent, idempotency, registration links and queued email. A Firestore trigger sends new email jobs; a Firebase scheduled function processes due reminders and retries every minute. Gmail remains the mail transport because Firebase does not provide a general-purpose SMTP mailbox. The Gmail App Password lives in Google Secret Manager.

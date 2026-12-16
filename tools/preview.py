@@ -8,12 +8,10 @@ import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 PREFIX = "/__nsoroma_preview/"
-SKIP = {"tools", "node_modules", "test-results", "playwright-report", "backend", "functions"}
+SKIP = {"tools", "node_modules", "test-results", "playwright-report", "backend", "functions", "firebase"}
 EXTENSIONS = {".html", ".css", ".js", ".mjs", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".json", ".webmanifest"}
 
 
@@ -72,43 +70,9 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             parts = path.relative_to(ROOT).parts
         except ValueError:
             return None
-        if any(part.startswith(".") for part in parts) or (parts and parts[0] in {"backend", "functions", "tools", "node_modules"}) or (len(parts) == 1 and path.name in {"package.json", "package-lock.json", "firebase.json", "firestore.rules", "firestore.indexes.json", "render.yaml"}):
+        if any(part.startswith(".") for part in parts) or (parts and parts[0] in {"backend", "functions", "firebase", "tools", "node_modules"}) or (len(parts) == 1 and path.name in {"package.json", "package-lock.json", "firebase.json", "firestore.rules", "firestore.indexes.json", "render.yaml"}):
             return None
         return path
-
-    def proxy_api(self):
-        length = int(self.headers.get("Content-Length", "0"))
-        if length > 32768:
-            self.respond(json.dumps({"error": "The message is too long."}), "application/json", 413)
-            return
-        headers = {name: self.headers[name] for name in ("Content-Type", "Origin", "Idempotency-Key") if name in self.headers}
-        base = os.getenv("NSOROMA_API_PROXY_URL", "http://127.0.0.1:5001/demo-nsoromabiotech/europe-west1/api")
-        request = Request(base.rstrip("/") + self.path, data=self.rfile.read(length) if length else None, headers=headers, method=self.command)
-        try:
-            result = urlopen(request, timeout=40)
-        except HTTPError as error:
-            result = error
-        except (URLError, TimeoutError):
-            self.respond(json.dumps({"error": "Online submission is temporarily unavailable. Please email justiceoheneamofa@gmail.com."}), "application/json", 503)
-            return
-        with result:
-            body = result.read()
-            self.send_response(result.code)
-            for header in ("Content-Type", "Access-Control-Allow-Origin", "Access-Control-Allow-Methods", "Access-Control-Allow-Headers", "Access-Control-Max-Age", "Vary"):
-                if header in result.headers:
-                    self.send_header(header, result.headers[header])
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-
-    def do_POST(self):
-        if urlsplit(self.path).path.startswith("/api/"):
-            self.proxy_api()
-        else:
-            self.send_error(404)
-
-    def do_OPTIONS(self):
-        self.do_POST()
 
     def do_HEAD(self):
         if self.public_path() is None:
@@ -118,9 +82,6 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         url_path = urlsplit(self.path).path
-        if url_path.startswith("/api/"):
-            self.proxy_api()
-            return
         path = self.public_path()
         if path is None:
             self.send_error(404)

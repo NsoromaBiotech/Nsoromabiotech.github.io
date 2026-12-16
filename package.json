@@ -2,21 +2,26 @@
   "name": "nsoroma-biotech-website",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=24.12.0 <25" },
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
   "workspaces": [
     "functions"
   ],
   "scripts": {
     "dev": "node tools/dev.mjs",
-    "backend:check": "node --check functions/src/index.js",
-    "backend:test": "firebase emulators:exec --project demo-nsoromabiotech --only firestore 'node --test functions/test/*.test.js'",
-    "firebase:emulators": "firebase emulators:start --project demo-nsoromabiotech --only firestore,functions",
+    "backend:check": "node --check firebase/client.mjs && node --check firebase/validation.mjs",
+    "backend:test": "firebase emulators:exec --project demo-nsoromabiotech --only auth,firestore 'node --test --test-concurrency=1 firebase/test/*.test.mjs'",
+    "firebase:emulators": "firebase emulators:start --project demo-nsoromabiotech --only auth,firestore",
     "firebase:deploy": "node tools/deploy-firebase.mjs",
-    "firebase:meeting": "node functions/tools/meeting.js",
     "check": "node tools/check-links.mjs",
-    "sync": "node tools/sync.mjs"
+    "sync": "node tools/sync.mjs",
+    "build:firebase": "esbuild firebase/client.mjs --bundle --format=esm --minify --outfile=assets/js/firebase-spark.js --target=es2022 --legal-comments=eof"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "esbuild": "0.28.2",
+    "firebase": "13.5.1",
     "firebase-tools": "15.40.0"
   }
 }

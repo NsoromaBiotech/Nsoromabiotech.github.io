@@ -1,30 +1,21 @@
-/* Website forms use Firebase Functions; credentials never enter browser code. */
+/* Website forms use Firebase Spark Authentication and Firestore. */
 (() => {
   "use strict";
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
-  const local = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
-  const base = local ? "" : (window.NSOROMA_CONFIG?.apiBaseUrl || "").replace(/\/$/, "");
-  const online = !!base || local;
+  const online = window.NSOROMA_CONFIG?.backend === "firebase-spark" && !!window.NSOROMA_CONFIG?.firebase?.appId;
+  const version = new URL(document.currentScript.src).search;
   const mail = "justiceoheneamofa@gmail.com";
   const uuid = () => crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 
-  async function post(path, payload, key) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45000);
+  async function post(form, payload, key) {
+    if (payload._gotcha) return { message: "Thank you. Your submission has been received." };
+    let timer;
     try {
-      const headers = { "Content-Type": "application/json" };
-      if (key) headers["Idempotency-Key"] = key;
-      const response = await fetch(base + path, { method: "POST", headers, body: JSON.stringify(payload), signal: controller.signal, credentials: "omit" });
-      const json = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        const error = new Error(json.error || `Online submission is unavailable right now. Please email ${mail}.`);
-        error.fields = json.fields || {};
-        throw error;
-      }
-      return json;
+      const saving = import("./firebase-spark.js" + version).then(client => client.submit(form, payload, key));
+      return await Promise.race([saving, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`We could not confirm the submission. Please retry, or email ${mail}.`)), 45000); })]);
     } catch (error) {
-      if (error.name === "AbortError" || error instanceof TypeError) throw new Error(`We could not confirm the submission. Please try again, or email ${mail}.`);
+      if (error instanceof TypeError) throw new Error(`Online submission is unavailable. Please retry, or email ${mail}.`);
       throw error;
     } finally { clearTimeout(timer); }
   }
@@ -44,7 +35,7 @@
     const params = new URLSearchParams(location.search);
     if (["quote", "chat", "meeting", "general"].includes(params.get("request"))) kind.value = params.get("request");
     const zone = $('[name="timezone"]', form);
-    zone.value = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Accra";
+    zone.defaultValue = zone.value = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Accra";
     function toggle() {
       const asksForTime = ["meeting", "chat"].includes(kind.value);
       meeting.hidden = !asksForTime;
@@ -109,17 +100,16 @@
         const label = button.textContent;
         button.disabled = true; button.textContent = "Sending…";
         try {
-          const result = await post(form.dataset.apiForm === "enquiry" ? "/api/enquiries/" : "/api/interests/", payload, key);
+          const result = await post(form.dataset.apiForm === "enquiry" ? "enquiries" : "interests", payload, key);
           form.reset(); key = uuid(); lastPayload = null;
           let message = result.message;
           if (result.reference) message += ` Your reference is ${result.reference}.`;
-          if (result.email_status === "sent") message += " A confirmation email has been sent.";
-          else if (result.email_status === "queued") message += " Your email confirmation is queued for delivery.";
           show(form, message, true);
         } catch (error) {
           const notes = [];
           Object.entries(error.fields || {}).forEach(([name, messages]) => {
-            const input = $(`[name="${CSS.escape(name === "message" ? "project" : name)}"]`, form);
+            const field = name === "message" ? "project" : name === "consent" ? "_consent" : name;
+            const input = $(`[name="${CSS.escape(field)}"]`, form);
             if (input) input.setAttribute("aria-invalid", "true");
             notes.push(...messages);
           });
@@ -134,26 +124,8 @@
     if (!panel) return;
     const params = new URLSearchParams(location.hash.slice(1));
     const action = params.has("confirm") ? "confirm" : params.has("unsubscribe") ? "unsubscribe" : null;
-    if (!action) return;
-    $("#interest-form-section").hidden = true;
-    panel.hidden = false;
-    $("h2", panel).textContent = action === "confirm" ? "Confirm your email address" : "Remove your interest registration";
-    $("p", panel).textContent = action === "confirm" ? "Confirm that you registered your interest in Nsoroma Biotech." : "Choose below to stop receiving platform and training updates from this registration.";
-    const button = $("button", panel);
-    button.hidden = false;
-    button.disabled = false;
-    button.textContent = action === "confirm" ? "Confirm my email" : "Remove my registration";
-    const status = $(".form__status", panel);
-    status.className = "form__status";
-    status.textContent = "";
-    button.onclick = async () => {
-      button.disabled = true;
-      try {
-        const result = await post(`/api/interests/${action}/`, { token: params.get(action) });
-        show(panel, result.message, true); button.hidden = true;
-        history.replaceState(null, "", location.pathname);
-      } catch (error) { show(panel, error.message, false); button.disabled = false; }
-    };
+    $("#interest-form-section").hidden = !!action;
+    panel.hidden = !action;
   }
   window.addEventListener("hashchange", initEmailLink);
   initEnquiry(); initForms(); initEmailLink();

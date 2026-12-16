@@ -4,7 +4,7 @@
 
 A responsive, 38-page website for Nsoroma Biotech, an African-led scientific technology company based in Accra, Ghana. Built for the organisation’s GitHub Pages repository, with a later move to `nsoroma.bio` in mind.
 
-The public site uses static HTML, CSS and JavaScript suitable for GitHub Pages. The Firebase project **nsoromabiotech** is the selected backend for enquiries, meeting scheduling, interest registrations and email automation. Cloud Firestore stores all backend records; Firebase Functions and Cloud Scheduler process submissions, delivery and reminders. Gmail supplies the email transport, with its credential in Secret Manager. See [Firebase setup](functions/README.md).
+The public site uses static HTML, CSS and JavaScript suitable for GitHub Pages. The Firebase project **nsoromabiotech** supplies anonymous Authentication and Cloud Firestore on the **Spark** plan for enquiries, proposed meeting times and interest registrations. Submissions are reviewed and answered manually; automatic email and reminders are unavailable. See [Firebase Spark setup](firebase/README.md).
 
 ## Pages
 
@@ -28,13 +28,14 @@ From the repository root:
 npm run dev
 ```
 
-Open `http://127.0.0.1:8766/` in your browser and keep the command running. Saved website changes refresh the page automatically. Run `npm ci` first, using Node 24.12+ and Java 21+. This command starts Firebase emulators with a demo project and simulated email, alongside the website. `npm run dev -- --port 8770` uses a different preview port. For a static-only preview, run `python3 tools/preview.py`; online submissions need the Firebase emulators or a configured production API.
+Open `http://127.0.0.1:8766/` in your browser and keep the command running. Saved website changes refresh the page automatically. Run `npm ci` first, using Node 24.12+ and Java 21+. This command builds and watches the Firebase browser client, starts Authentication and Firestore emulators with a demo project, and serves the website. `npm run dev -- --port 8770` uses a different preview port. For a static-only preview, run `python3 tools/preview.py`; online submissions on localhost need the Firebase emulators.
 
 The preview server injects its refresh script only into local responses. GitHub Pages receives the original static files. Use the server rather than opening HTML files directly: the organisation site uses root-relative paths such as `/assets/...`.
 
 ## Edit and validate
 
 ```bash
+npm run build:firebase
 node tools/sync.mjs
 node tools/check-links.mjs
 ```
@@ -66,37 +67,41 @@ See [GitHub’s Pages workflow documentation](https://docs.github.com/en/pages/g
 - Site search through the Search button, `⌘K` / `Ctrl K`, or `/`.
 - Audience tabs, service and training filters, searchable scientific glossary.
 - Browser-only lab-readiness assessment with radar profile, recommendations, reset, enquiry prefill and text download.
-- Online quote/chat/meeting requests, receipt emails and owner notifications through the configured backend.
-- Interest registrations with branded welcome emails, signed confirmation links and removal links.
+- Online quote/chat/meeting requests saved for manual review and email follow-up.
+- Interest registrations saved with consent and selected topics; updates and removals are handled by email.
 - Interactive inventory concept, simulated genomics workflow and Academy curriculum tabs.
 - Project interests preselected through `?topic=hpc-cloud,training-support`.
 - SVG and high-resolution PNG logo downloads, full brand-kit ZIP and copyable palette values.
 - Reduced-motion support, focus styles, skip links, responsive layouts and print styles.
 
-## Firebase database, scheduling and email
+## Firebase Spark database and forms
 
-The active backend source is [`functions/`](functions/README.md), configured for Firebase project **nsoromabiotech**. It replaces the Django/SQLite and Render deployment path. The old source and private local configuration remain available under `backend/` for reference; local development and CI no longer run Django.
+The active backend source is [`firebase/`](firebase/README.md), configured for Firebase project **nsoromabiotech**. The previous Functions and Django/Render implementations remain under `functions/` and `backend/` as inactive reference code. Local development, tests and deployment use only Authentication and Firestore.
 
-- **Cloud Firestore:** enquiries, meeting requests and confirmations, subscribers, consent, email jobs and rate limits.
-- **Firebase Functions:** validated form API, signed registration actions and transactional email generation.
-- **Firestore triggers and Cloud Scheduler:** immediate delivery, retries and due meeting reminders.
-- **Secret Manager:** Gmail App Password and registration signing secret, accessible only to the relevant Functions.
+- **Anonymous Authentication:** identifies the submitting browser, retaining the sign-in in local storage with an in-memory fallback.
+- **Cloud Firestore:** stores enquiries, preferred meeting times, interest registrations, consent and per-form submission limits.
+- **Security rules:** validate bounded records, enforce atomic per-UID limits and prevent browser listing, editing, deletion or access to another visitor's records.
+- **Manual operations:** review submissions in the Firebase console, reply through Gmail, agree meetings and handle registration changes or removals.
 
-Meeting requests await operator confirmation. An authenticated operator command confirms, reschedules or cancels meetings and queues visitor notices. Confirmed meetings receive owner/visitor reminders 24 hours and 1 hour beforehand when those reminder times are still in the future. The website does not create video calls or Google Calendar events automatically.
+There are no automatic receipts, welcome emails, owner notifications, reminders, calendar events or video calls. Registrations remain unverified until an operator verifies the email address. Review the console regularly because submissions do not generate notifications.
 
-**Firebase Functions are not deployed yet.** The default production Firestore database is provisioned in europe-west1 and its private rules are deployed. Project access and the saved SMTP credentials have been verified. The project remains on Spark without a linked billing account; Functions and scheduling require Blaze billing. Follow the [production setup steps](functions/README.md#production-setup) to link billing, store secrets and deploy. The deployment command verifies the API before enabling the public endpoint. Until connected, contact prepares an email in the visitor’s email app and registration shows the direct email address.
+The default production Firestore database is in **europe-west1**. The checked-in public web configuration identifies this project's Firebase app; it does not grant administrator access. Deployment verifies that billing is disabled and deploys only Authentication and Firestore. It does not link billing, deploy Functions, enable Scheduler or use SMTP credentials. See the [production setup](firebase/README.md#production-deployment) for deployment and verification. Local checks alone do not establish production readiness.
 
-GitHub Pages continues hosting the public site. The Pages workflow only includes public assets; it excludes Functions, credentials, database files and development tools. A nonempty `NSOROMA_API_BASE_URL` Actions variable must point to this project’s Firebase Functions endpoint. No browser Firebase app registration or API key is required for the server API.
+Production Authentication, Firestore rules and indexes were deployed successfully on **16 December 2026**. Anonymous sign-in is enabled and `nsoromabiotech.github.io` is authorized. Billing was verified disabled before and after deployment.
+
+GitHub Pages continues hosting the public site. Its workflow builds the Firebase client, refreshes asset hashes, runs demo-project tests and publishes only public files. The former `NSOROMA_API_BASE_URL` variable is unused. Development tools, server implementations and private credentials are excluded from the deployment artifact.
 
 The readiness assessment and synthetic product previews remain in the browser. Assessment data reaches Firestore only when the visitor chooses to include it in a completed enquiry. There is no advertising tracker or analytics platform.
 
 ```bash
 npm run backend:test
+npm run build:firebase
+npm run sync
 npm run check
 npm run firebase:deploy
 ```
 
-The first command runs Firestore integration tests without real recipients. Deployment requires the one-time Firebase setup described above. SMTP credentials never enter browser code.
+Tests run only against demo emulators. Spark quotas and anonymous sign-up limits apply; the per-UID submission limit does not prevent a visitor from creating a new anonymous identity. The forms retain a direct email fallback when submissions cannot be confirmed.
 
 ## Future domain and infrastructure
 
@@ -117,7 +122,7 @@ Reference context: [Sequity](https://www.sequity.bio/) for the service model and
 
 ## Verification completed
 
-Firebase migration checks cover field validation, time zones, CORS, idempotent transactions, private Firestore rules, consent links and renewal, retry leases, reminder rescheduling and cancellation. All 16 tests passed against the Firestore emulator. Chrome checks also exercised the real meeting and registration forms through the Functions emulator, verified Firestore records and four simulated email deliveries, and followed confirmation and removal links in the same browser tab. Both forms passed desktop and mobile overflow checks with no JavaScript errors. Production deployment and real email delivery still require project access and Blaze setup; no live migration is claimed.
+The Spark migration passes 18 tests against the Authentication and Firestore emulators. Coverage includes real anonymous sign-in, both form types, retry detection, altered retries, per-UID submission limits, field validation, time-zone conversion, daylight-saving gaps, private reads and blocked listing, editing, deletion and legacy collections. These tests use only the demo project and send no email. Chrome checks also saved a desktop meeting request and a mobile interest registration, verified their demo Firestore records, checked the repeat-submission error and legacy registration links, and preserved the browser time zone after resetting the form. Both form pages passed desktop and mobile overflow checks with no JavaScript errors or production Firebase requests. Emulator and local browser success do not verify the live service; production deployment remains a separate step.
 
 The following layout checks describe the earlier website design validation:
 
